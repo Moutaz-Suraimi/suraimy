@@ -6,12 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink, ShoppingCart, CheckCircle2, Zap, Globe, Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 import { readyWebsitesData } from "@/data/readyWebsites";
-
-
+import { usePagination } from "@/hooks/usePagination";
+import { PaginationControls } from "@/components/common/PaginationControls";
 
 const ReadyWebsitesSection = () => {
   const { lang } = useLanguage();
   const isAr = lang === "ar";
+  const pagination = usePagination(readyWebsitesData, { pageSize: 20 });
 
   return (
     <section id="ready-websites" className="section-padding relative overflow-hidden">
@@ -83,7 +84,7 @@ const ReadyWebsitesSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {readyWebsitesData.map((product, index) => (
+          {pagination.currentItems.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 30 }}
@@ -107,6 +108,8 @@ const ReadyWebsitesSection = () => {
                 <img 
                   src={product.image} 
                   alt={product.title} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 relative z-0"
                 />
               </div>
@@ -166,6 +169,17 @@ const ReadyWebsitesSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Pagination controls with LIMIT 20 */}
+        <PaginationControls
+          currentPage={pagination.currentPage}
+          totalPages={pagination.totalPages}
+          onPageChange={pagination.goToPage}
+          totalItems={pagination.totalItems}
+          startIndex={pagination.startIndex}
+          endIndex={pagination.endIndex}
+          pageSize={pagination.pageSize}
+        />
       </div>
     </section>
   );

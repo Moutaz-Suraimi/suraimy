@@ -65,6 +65,10 @@ const FooterSection = () => {
             <img
               src="/favicon-192x192.png"
               alt="Suriix Logo"
+              loading="lazy"
+              decoding="async"
+              width="56"
+              height="56"
               className="w-14 h-14 rounded-full object-cover border border-primary/20 shadow-sm"
             />
             <div>

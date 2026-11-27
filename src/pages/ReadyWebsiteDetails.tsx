@@ -151,6 +151,8 @@ const ReadyWebsiteDetails = () => {
               <img 
                 src={product.image} 
                 alt={product.title} 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto rounded-xl shadow-2xl object-cover"
               />
               <Badge 

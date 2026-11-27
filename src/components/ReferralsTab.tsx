@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Copy, Gift, Link as LinkIcon, CheckCircle2, Share2, TrendingUp, Users } from 'lucide-react';
 import { supabase } from "@/lib/supabase";
+import { appCache } from "@/lib/cache";
 
 export const ReferralsTab = ({ storeData }: { storeData: any }) => {
   const [referralCode, setReferralCode] = useState<string>('');
@@ -13,16 +14,29 @@ export const ReferralsTab = ({ storeData }: { storeData: any }) => {
       if (storeData && storeData.id && String(storeData.id).includes('-')) { // Valid UUID implies Supabase
         const uid = (storeData as any).owner_id || storeData.id;
         try {
-          const { data, error } = await supabase.from('users').select('referral_code, pending_wallet_balance').eq('id', uid).single();
-          if (data) {
-            let code = data.referral_code;
-            if (!code) {
-              const baseName = (storeData.name || 'store').replace(/\s+/g, '').slice(0, 3).toUpperCase();
-              code = `${baseName}${Math.floor(Math.random() * 90000) + 10000}`;
-              await supabase.from('users').update({ referral_code: code }).eq('id', uid);
-            }
-            setReferralCode(code);
-            setStats(prev => ({ ...prev, pendingBalance: data.pending_wallet_balance || 0 }));
+          const cacheKey = `user_referral_${uid}`;
+          const referralData = await appCache.getOrSet(
+            cacheKey,
+            async () => {
+              const { data } = await supabase.from('users').select('referral_code, pending_wallet_balance').eq('id', uid).single();
+              if (data) {
+                let code = data.referral_code;
+                if (!code) {
+                  const baseName = (storeData.name || 'store').replace(/\s+/g, '').slice(0, 3).toUpperCase();
+                  code = `${baseName}${Math.floor(Math.random() * 90000) + 10000}`;
+                  await supabase.from('users').update({ referral_code: code }).eq('id', uid);
+                }
+                return { code, pendingBalance: data.pending_wallet_balance || 0 };
+              }
+              return null;
+            },
+            10 * 60 * 1000,
+            true
+          );
+
+          if (referralData) {
+            setReferralCode(referralData.code);
+            setStats(prev => ({ ...prev, pendingBalance: referralData.pendingBalance }));
           }
         } catch (e) {
           console.error(e);

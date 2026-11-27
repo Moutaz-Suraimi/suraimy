@@ -23,6 +23,10 @@ const ReadyWebsites = () => {
           <img
             src="/favicon-192x192.png"
             alt="Suriix Logo"
+            width="36"
+            height="36"
+            loading="lazy"
+            decoding="async"
             className="w-9 h-9 rounded-full object-cover border border-primary/20 shadow-sm"
           />
           <span className="font-bold text-xl gradient-text tracking-wide hidden sm:block">Suriix</span>

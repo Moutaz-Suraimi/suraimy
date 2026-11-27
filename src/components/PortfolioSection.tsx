@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, MessageCircle, Globe, ShoppingBag, Palette, Megaphone, LayoutGrid, ArrowRight } from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import ScrollReveal from "./ScrollReveal";
+import { usePagination } from "@/hooks/usePagination";
+import { PaginationControls } from "@/components/common/PaginationControls";
 import sluiswebImg from "@/img/sluisweb.webp";
 import alislahImg from "@/img/alislah.webp";
 
@@ -119,22 +121,48 @@ const projects: Project[] = [
     ],
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
-  {
-    id: 4,
-    category: "ecommerce",
-    emoji: "🍕",
-    image: "/img/Screenshot 2026-03-16 043621.webp",
-    gradient: "from-[hsl(265,90%,30%)] to-[hsl(230,85%,25%)]",
-    title: { ar: "نظام إدارة مطاعم", en: "Restaurant Management System", zh: "餐厅管理系统" },
-    subtitle: { ar: "نظام مخصص", en: "Custom System", zh: "定制系统" },
-    description: { ar: "نظام شامل لإدارة الطلبات والمخزون والموظفين مع تطبيق توصيل", en: "Comprehensive system for order, inventory, staff management with delivery app", zh: "综合订单、库存、员工管理系统，含配送应用" },
-    results: [
-      { ar: "تقليل وقت الطلب بنسبة 60%", en: "60% reduction in order time", zh: "订单时间减少60%" },
-      { ar: "إدارة 500+ طلب يومياً", en: "500+ daily orders managed", zh: "每日管理500+订单" },
-      { ar: "ROI 280% في 6 أشهر", en: "280% ROI in 6 months", zh: "6个月内ROI达280%" },
-    ],
-    tech: ["Vue.js", "Laravel", "MySQL", "Firebase"],
+  
+   
+{
+  id: 4,
+  category: "website",
+  emoji: "",
+  image: "/img/connectbv.webp",
+  gradient: "from-[hsl(210,85%,30%)] to-[hsl(195,90%,25%)]",
+  title: {
+    ar: "موقع Connect BV",
+    en: "Connect BV Corporate Website",
+    zh: "Connect BV 企业官方网站"
   },
+  subtitle: {
+    ar: "تصميم وتطوير موقع شركة احترافي",
+    en: "Professional Corporate Website",
+    zh: "专业企业网站设计与开发"
+  },
+  description: {
+    ar: "تصميم وتطوير موقع إلكتروني متكامل لشركة Connect BV المتخصصة في التركيبات الكهربائية وأنظمة التكييف والتدفئة والسباكة والاستدامة والسلامة من الحرائق، مع تصميم عصري ومتجاوب وتجربة مستخدم احترافية.",
+    en: "Designed and developed a modern corporate website for Connect BV, showcasing its expertise in electrical installations, climate control, plumbing, sustainability, and fire safety, with a responsive design and professional user experience.",
+    zh: "为 Connect BV 设计并开发现代化企业网站，展示其在电气安装、暖通空调、管道工程、可持续发展及消防安全领域的专业服务，并提供响应式设计和专业用户体验。"
+  },
+  results: [
+    {
+      ar: "واجهة مستخدم عصرية ومتجاوبة مع جميع الأجهزة",
+      en: "Modern responsive interface for all devices",
+      zh: "适配所有设备的现代响应式界面"
+    },
+    {
+      ar: "عرض احترافي لخدمات الشركة ومشاريعها",
+      en: "Professional presentation of services and projects",
+      zh: "专业展示公司服务与项目"
+    },
+    {
+      ar: "تحسين تجربة المستخدم وسهولة التواصل مع الشركة",
+      en: "Improved user experience and contact accessibility",
+      zh: "优化用户体验，方便客户联系"
+    }
+  ],
+  tech: ["React", "Vite", "JavaScript", "Tailwind CSS"]
+},
   // {
   //   id: 5,
   //   category: "branding",
@@ -260,6 +288,8 @@ const LightboxModal = ({
             <img
               src={project.image}
               alt={project.title[lang]}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
             />
           ) : (
@@ -384,6 +414,8 @@ const ProjectCard = ({
           <img
             src={project.image}
             alt={project.title[lang]}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
         ) : (
@@ -463,6 +495,9 @@ const PortfolioSection = ({ isHome = false }: { isHome?: boolean }) => {
   const filtered = activeFilter === "all"
     ? projects
     : projects.filter(p => p.category === activeFilter);
+
+  const pagination = usePagination(filtered, { pageSize: 20 });
+  const displayItems = isHome ? projects.slice(0, 3) : pagination.currentItems;
 
   return (
     <section id="portfolio" className="section-padding relative overflow-hidden">
@@ -549,7 +584,7 @@ const PortfolioSection = ({ isHome = false }: { isHome?: boolean }) => {
             transition={{ duration: 0.3 }}
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {(isHome ? projects.slice(0, 3) : filtered).map((project, i) => (
+            {displayItems.map((project, i) => (
               <ScrollReveal key={project.id} delay={i * 0.07}>
                 <ProjectCard
                   project={project}
@@ -560,6 +595,19 @@ const PortfolioSection = ({ isHome = false }: { isHome?: boolean }) => {
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {/* Pagination controls with LIMIT 20 */}
+        {!isHome && (
+          <PaginationControls
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+            onPageChange={pagination.goToPage}
+            totalItems={pagination.totalItems}
+            startIndex={pagination.startIndex}
+            endIndex={pagination.endIndex}
+            pageSize={pagination.pageSize}
+          />
+        )}
 
         {isHome && (
           <ScrollReveal delay={0.2}>

@@ -31,23 +31,14 @@ const Blog              = lazy(() => import("./pages/Blog"));
 const NotFound          = lazy(() => import("./pages/NotFound"));
 const SuriixStore       = lazy(() => import("./pages/SuriixStore"));
 const Subscriptions     = lazy(() => import("./pages/Subscriptions"));
-
-// Minimal fallback — avoids layout shift while lazy chunk loads.
-// Uses the same background color as the page so no flash occurs.
-const PageFallback = memo(() => (
-  <div
-    className="min-h-screen w-full bg-background"
-    aria-hidden="true"
-  />
-));
-PageFallback.displayName = "PageFallback";
+import { PageSkeleton } from "./components/skeletons/PageSkeleton";
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: false,
       staleTime: 5 * 60 * 1000,   // 5 minutes — data stays fresh
-      gcTime: 10 * 60 * 1000,     // 10 minutes — garbage collect
+      gcTime: 30 * 60 * 1000,     // 30 minutes — garbage collect
       retry: 1,
     },
   },
@@ -62,9 +53,8 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <PageBackground>
-              {/* Suspense boundary wraps ALL routes.
-                  Index renders immediately (eager). All others stream in lazily. */}
-              <Suspense fallback={<PageFallback />}>
+              {/* Suspense boundary wraps ALL routes with skeleton loading */}
+              <Suspense fallback={<PageSkeleton />}>
                 <Routes>
                   <Route path="/"                    element={<Index />} />
                   <Route path="/store"               element={<SuriixStore />} />

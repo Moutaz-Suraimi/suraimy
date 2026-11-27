@@ -91,7 +91,7 @@ export const InvoiceModal = ({ isOpen, onClose, transactions, currentSettings, s
                    <p className="text-slate-500 text-sm font-medium">فاتورة إلكترونية معتمدة</p>
                 </div>
                 <div className="order-1 sm:order-2 shrink-0">
-                   <img src="/img/logo.png" alt="SURIIX Logo" className="h-[50px] object-contain" />
+                   <img src="/img/logo.webp" alt="SURIIX Logo" loading="lazy" decoding="async" className="h-[50px] object-contain" />
                 </div>
              </div>
 
@@ -109,7 +109,7 @@ export const InvoiceModal = ({ isOpen, onClose, transactions, currentSettings, s
                       </div>
                    </div>
                    <div className="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center shrink-0 ml-auto overflow-hidden">
-                      <img src="/img/logo.png" className="w-full h-full object-contain drop-shadow-xl" />
+                      <img src="/img/logo.webp" alt="Store Logo" loading="lazy" decoding="async" className="w-full h-full object-contain drop-shadow-xl" />
                    </div>
                 </div>
 
@@ -220,7 +220,7 @@ export const InvoiceModal = ({ isOpen, onClose, transactions, currentSettings, s
              <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                    <div className="w-20 h-20 bg-white p-1 rounded-xl border border-slate-200 shrink-0">
-                      <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://suriix.com/verify/INV-2025`} alt="QR" className="w-full h-full opacity-80" />
+                      <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://suriix.com/verify/INV-2025`} alt="QR" loading="lazy" decoding="async" className="w-full h-full opacity-80" />
                    </div>
                    <div className="space-y-1">
                       <p className="text-xs text-slate-400 font-bold">للتحقق من صحة الفاتورة</p>

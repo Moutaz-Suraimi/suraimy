@@ -19,6 +19,10 @@ const HomeCTA = lazy(() => import("@/components/HomeCTA"));
 const FooterSection = lazy(() => import("@/components/FooterSection"));
 const ChatbotWidget = lazy(() => import("@/components/ChatbotWidget"));
 
+import { ReadyWebsitesGridSkeleton } from "@/components/skeletons/ReadyWebsiteSkeleton";
+import { PortfolioGridSkeleton } from "@/components/skeletons/PortfolioCardSkeleton";
+import { BlogGridSkeleton } from "@/components/skeletons/BlogCardSkeleton";
+
 // ── Cinematic section wrapper: fade + slide-up on scroll entry ────────────
 // memo prevents re-renders when parent re-renders (e.g. lang change)
 const SectionReveal = memo(
@@ -39,7 +43,15 @@ SectionReveal.displayName = "SectionReveal";
 // ── High-Performance Scroll-driven dynamic component loader ───────────────
 // Uses IntersectionObserver to defer network fetching, JS evaluation, and DOM insertion 
 // for off-screen components, cutting initial network requests by ~80% and DOM size.
-const ScrollLazyContainer = memo(({ children, placeholderHeight = "350px" }: { children: React.ReactNode; placeholderHeight?: string }) => {
+const ScrollLazyContainer = memo(({ 
+  children, 
+  placeholderHeight = "350px",
+  fallback
+}: { 
+  children: React.ReactNode; 
+  placeholderHeight?: string;
+  fallback?: React.ReactNode;
+}) => {
   const [shouldRender, setShouldRender] = useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
 
@@ -72,14 +84,18 @@ const ScrollLazyContainer = memo(({ children, placeholderHeight = "350px" }: { c
     };
   }, []);
 
+  const defaultFallback = fallback || (
+    <div style={{ minHeight: placeholderHeight }} className="w-full flex items-center justify-center bg-transparent" />
+  );
+
   return (
     <div ref={ref} className="w-full">
       {shouldRender ? (
-        <Suspense fallback={<div style={{ minHeight: placeholderHeight }} className="w-full flex items-center justify-center bg-transparent" />}>
+        <Suspense fallback={defaultFallback}>
           {children}
         </Suspense>
       ) : (
-        <div style={{ minHeight: placeholderHeight }} className="w-full bg-transparent" />
+        defaultFallback
       )}
     </div>
   );
@@ -281,11 +297,11 @@ const Index = () => {
           <SectionReveal><PackagesSection isHome={true} /></SectionReveal>
         </ScrollLazyContainer>
 
-        <ScrollLazyContainer placeholderHeight="450px">
+        <ScrollLazyContainer placeholderHeight="450px" fallback={<div className="container mx-auto px-6 py-12"><ReadyWebsitesGridSkeleton count={3} /></div>}>
           <SectionReveal><ReadyWebsitesSection /></SectionReveal>
         </ScrollLazyContainer>
 
-        <ScrollLazyContainer placeholderHeight="600px">
+        <ScrollLazyContainer placeholderHeight="600px" fallback={<div className="container mx-auto px-6 py-12"><PortfolioGridSkeleton count={3} /></div>}>
           <SectionReveal><PortfolioSection isHome={true} /></SectionReveal>
         </ScrollLazyContainer>
 
@@ -293,7 +309,7 @@ const Index = () => {
           <SectionReveal><FAQSection isHome={true} /></SectionReveal>
         </ScrollLazyContainer>
 
-        <ScrollLazyContainer placeholderHeight="450px">
+        <ScrollLazyContainer placeholderHeight="450px" fallback={<div className="container mx-auto px-6 py-12"><BlogGridSkeleton count={3} /></div>}>
           <SectionReveal><BlogSection isHome={true} /></SectionReveal>
         </ScrollLazyContainer>
 

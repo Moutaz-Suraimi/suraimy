@@ -236,10 +236,10 @@ const I18N: Record<Lang, LangT> = {
 /* ─── Brand SVG Logos ────────────────────────────────────────────────────── */
 const LOGOS: Record<string, JSX.Element> = {
   netflix: (
-    <img src="/img/netflix.svg" alt="Netflix" className="h-9 w-auto object-contain drop-shadow-sm select-none" />
+    <img src="/img/netflix.svg" alt="Netflix" loading="lazy" decoding="async" className="h-9 w-auto object-contain drop-shadow-sm select-none" />
   ),
   chatgpt: (
-    <img src="/img/chatgpt.svg" alt="ChatGPT" className="w-10 h-10 object-contain rounded-xl select-none" />
+    <img src="/img/chatgpt.svg" alt="ChatGPT" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-xl select-none" />
   ),
   gemini: (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-10 h-10">
@@ -254,25 +254,25 @@ const LOGOS: Record<string, JSX.Element> = {
     </svg>
   ),
   disney: (
-    <img src="/img/disney-plus.svg" alt="Disney+" className="w-11 h-auto object-contain select-none" />
+    <img src="/img/disney-plus.svg" alt="Disney+" loading="lazy" decoding="async" className="w-11 h-auto object-contain select-none" />
   ),
   crunchyroll: (
-    <img src="/img/crunchyroll.svg" alt="Crunchyroll" className="w-10 h-10 object-contain select-none" />
+    <img src="/img/crunchyroll.svg" alt="Crunchyroll" loading="lazy" decoding="async" className="w-10 h-10 object-contain select-none" />
   ),
   grok: (
-    <img src="/img/grok.svg" alt="Grok" className="w-10 h-10 object-contain select-none" />
+    <img src="/img/grok.svg" alt="Grok" loading="lazy" decoding="async" className="w-10 h-10 object-contain select-none" />
   ),
   wps: (
-    <img src="/img/wps.png" alt="WPS Office" className="w-10 h-10 object-contain rounded-lg shadow-xs select-none" />
+    <img src="/img/wps.webp" alt="WPS Office" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-lg shadow-xs select-none" />
   ),
   steam: (
-    <img src="/img/steam.svg" alt="Steam" className="w-10 h-10 object-contain select-none" />
+    <img src="/img/steam.svg" alt="Steam" loading="lazy" decoding="async" className="w-10 h-10 object-contain select-none" />
   ),
   seedance: (
-    <img src="/img/seedance_logo.webp" alt="SeeDance 2.0 AI" className="w-10 h-10 object-contain rounded-xl shadow-xs select-none" />
+    <img src="/img/seedance_logo.webp" alt="SeeDance 2.0 AI" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-xl shadow-xs select-none" />
   ),
   higgsfield: (
-    <img src="/img/higgsfield.svg" alt="Higgsfield AI" className="w-10 h-10 object-contain rounded-xl shadow-xs select-none" />
+    <img src="/img/higgsfield.svg" alt="Higgsfield AI" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-xl shadow-xs select-none" />
   ),
   microsoft: (
     <svg viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg" className="w-10 h-10">
@@ -296,7 +296,7 @@ const LOGOS: Record<string, JSX.Element> = {
   ),
   github: (
     <div className="w-10 h-10 rounded-full bg-[#181717] flex items-center justify-center p-1.5 shadow-sm">
-      <img src="/img/github-light.svg" alt="GitHub" className="w-full h-full object-contain select-none" />
+      <img src="/img/github-light.svg" alt="GitHub" loading="lazy" decoding="async" className="w-full h-full object-contain select-none" />
     </div>
   ),
   figma: (
@@ -359,7 +359,7 @@ const LOGOS: Record<string, JSX.Element> = {
     </svg>
   ),
   claude: (
-    <img src="/img/claude.svg" alt="Claude AI" className="w-10 h-10 object-contain select-none" />
+    <img src="/img/claude.svg" alt="Claude AI" loading="lazy" decoding="async" className="w-10 h-10 object-contain select-none" />
   ),
 };
 

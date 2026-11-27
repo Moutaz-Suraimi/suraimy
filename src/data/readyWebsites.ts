@@ -39,7 +39,7 @@ export const readyWebsitesData: ReadyWebsite[] = [
   //   category: "Landing Page",
   //   categoryAr: "صفحة هبوط",
   //   price: 149,
-  //   image: "/mockups/landing.png",
+  //   image: "/mockups/landing.webp",
   //   status: "Limited",
   //   statusAr: "محدود",
   //   features: ["High Conversion", "Dark & Light Mode", "Interactive Animations", "Lead Generation"],

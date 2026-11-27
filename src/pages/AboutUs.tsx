@@ -234,8 +234,12 @@ const AboutUs = () => {
             <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0">
               <div className="w-full h-full rounded-full p-1 bg-gradient-to-tr from-primary via-purple-500 to-accent shadow-xl shadow-purple-500/30 border border-primary/30 overflow-hidden group">
                 <img
-                  src="/moutaz-al-suraimi.jpg"
+                  src="/moutaz-al-suraimi.webp"
                   alt="Eng. Moutaz Wael Nabeel Al-Suraimi — Founder & CEO of SURIix"
+                  loading="lazy"
+                  decoding="async"
+                  width="160"
+                  height="160"
                   className="w-full h-full rounded-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>

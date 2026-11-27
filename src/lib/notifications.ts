@@ -3,13 +3,10 @@
  * SURIIX — Centralized Notification Command Service
  * ============================================================
  *
- * All notification operations in the system MUST go through
- * this module. Never write direct notification inserts inside
- * other modules.
- *
- * Usage example:
- *   import { notification } from '@/lib/notifications';
- *   await notification.send({ user_id, type: 'order', title: '...', message: '...' });
+ * Performance-optimized:
+ * - Explicit column projections (avoids SELECT *)
+ * - Limit 20 pagination with range-based slicing
+ * - Batch operations avoiding N+1 queries
  * ============================================================
  */
 
@@ -54,8 +51,19 @@ export interface NotificationRecord {
   created_at: string;
 }
 
+export interface PaginatedResult<T> {
+  data: T[];
+  count: number | null;
+  page: number;
+  pageSize: number;
+  hasMore: boolean;
+}
+
+// Explicit column projection to eliminate unnecessary network payload & memory overhead
+const NOTIFICATION_COLUMNS = 'id, user_id, role, type, title, message, data, is_read, created_at';
+
 // ──────────────────────────────────────────────
-// Internal: log a command execution
+// Internal: log a command execution (non-blocking)
 // ──────────────────────────────────────────────
 
 async function _log(command: string, payload: unknown, status: 'success' | 'error', error?: unknown) {
@@ -87,7 +95,7 @@ async function _insertOne(payload: SendPayload): Promise<{ data: NotificationRec
       data: payload.data ?? null,
       is_read: false,
     })
-    .select()
+    .select(NOTIFICATION_COLUMNS)
     .single();
 
   return { data: data as NotificationRecord | null, error };
@@ -102,7 +110,7 @@ async function _insertOne(payload: SendPayload): Promise<{ data: NotificationRec
  */
 async function send(payload: SendPayload): Promise<NotificationRecord | null> {
   const { data, error } = await _insertOne(payload);
-  await _log('notification.send', payload, error ? 'error' : 'success', error);
+  _log('notification.send', payload, error ? 'error' : 'success', error);
 
   if (error) {
     console.error('[notification.send] error:', error);
@@ -112,9 +120,11 @@ async function send(payload: SendPayload): Promise<NotificationRecord | null> {
 }
 
 /**
- * Send the same notification to a list of user IDs.
+ * Send the same notification to a list of user IDs in a single batch query (Prevents N+1).
  */
 async function bulkSend(payload: BulkSendPayload): Promise<void> {
+  if (!payload.users || payload.users.length === 0) return;
+
   const rows = payload.users.map((uid) => ({
     user_id: uid,
     role: null,
@@ -126,7 +136,7 @@ async function bulkSend(payload: BulkSendPayload): Promise<void> {
   }));
 
   const { error } = await supabase.from('notifications').insert(rows);
-  await _log('notification.bulkSend', payload, error ? 'error' : 'success', error);
+  _log('notification.bulkSend', payload, error ? 'error' : 'success', error);
 
   if (error) console.error('[notification.bulkSend] error:', error);
 }
@@ -140,7 +150,7 @@ async function markAsRead(params: { notification_id: string }): Promise<void> {
     .update({ is_read: true })
     .eq('id', params.notification_id);
 
-  await _log('notification.markAsRead', params, error ? 'error' : 'success', error);
+  _log('notification.markAsRead', params, error ? 'error' : 'success', error);
   if (error) console.error('[notification.markAsRead] error:', error);
 }
 
@@ -154,7 +164,7 @@ async function markAllAsRead(params: { user_id: string }): Promise<void> {
     .eq('user_id', params.user_id)
     .eq('is_read', false);
 
-  await _log('notification.markAllAsRead', params, error ? 'error' : 'success', error);
+  _log('notification.markAllAsRead', params, error ? 'error' : 'success', error);
   if (error) console.error('[notification.markAllAsRead] error:', error);
 }
 
@@ -167,7 +177,7 @@ async function deleteNotification(params: { notification_id: string }): Promise<
     .delete()
     .eq('id', params.notification_id);
 
-  await _log('notification.delete', params, error ? 'error' : 'success', error);
+  _log('notification.delete', params, error ? 'error' : 'success', error);
   if (error) console.error('[notification.delete] error:', error);
 }
 
@@ -180,7 +190,7 @@ async function clearUser(params: { user_id: string }): Promise<void> {
     .delete()
     .eq('user_id', params.user_id);
 
-  await _log('notification.clearUser', params, error ? 'error' : 'success', error);
+  _log('notification.clearUser', params, error ? 'error' : 'success', error);
   if (error) console.error('[notification.clearUser] error:', error);
 }
 
@@ -202,7 +212,6 @@ function subscribe(params: {
 }): void {
   const channelKey = params.role ? `notifications_role_${params.role}` : `notifications_${params.user_id}`;
   if (_channels.has(channelKey)) {
-    // Already subscribed — no-op.
     return;
   }
 
@@ -240,11 +249,21 @@ async function unsubscribe(params: { user_id: string; role?: string }): Promise<
 }
 
 /**
- * Fetch all notifications for a user (newest first).
+ * Fetch paginated notifications for a user (newest first).
+ * Defaults to LIMIT 20 for optimized payload transfer.
  */
-async function fetchForUser(user_id: string, role?: string): Promise<NotificationRecord[]> {
-  let query = supabase.from('notifications').select('*');
-  
+async function fetchForUser(
+  user_id: string,
+  role?: string,
+  page: number = 1,
+  pageSize: number = 20
+): Promise<NotificationRecord[]> {
+  const offset = (page - 1) * pageSize;
+
+  let query = supabase
+    .from('notifications')
+    .select(NOTIFICATION_COLUMNS);
+
   if (role) {
     query = query.or(`user_id.eq.${user_id},role.eq.${role}`);
   } else {
@@ -253,13 +272,31 @@ async function fetchForUser(user_id: string, role?: string): Promise<Notificatio
 
   const { data, error } = await query
     .order('created_at', { ascending: false })
-    .limit(50);
+    .range(offset, offset + pageSize - 1);
 
   if (error) {
     console.error('[notification.fetchForUser] error:', error);
     return [];
   }
   return (data ?? []) as NotificationRecord[];
+}
+
+/**
+ * Batch fetch users by array of IDs in a single query to eliminate N+1 loops
+ */
+async function batchFetchUsers(userIds: string[]): Promise<Record<string, { id: string; referral_code?: string; name?: string }>> {
+  if (!userIds.length) return {};
+  const uniqueIds = Array.from(new Set(userIds));
+  const { data, error } = await supabase
+    .from('users')
+    .select('id, referral_code, name')
+    .in('id', uniqueIds);
+
+  if (error || !data) return {};
+  return data.reduce((acc, user) => {
+    acc[user.id] = user;
+    return acc;
+  }, {} as Record<string, { id: string; referral_code?: string; name?: string }>);
 }
 
 // ──────────────────────────────────────────────
@@ -300,4 +337,5 @@ export const notification = {
   subscribe,
   unsubscribe,
   fetchForUser,
+  batchFetchUsers,
 };

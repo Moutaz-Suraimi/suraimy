@@ -4,6 +4,8 @@ import { useLocation, Link } from "react-router-dom";
 import ScrollReveal from "./ScrollReveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Clock, ArrowRight, X, BookOpen } from "lucide-react";
+import { usePagination } from "@/hooks/usePagination";
+import { PaginationControls } from "@/components/common/PaginationControls";
 
 const WHATSAPP = "https://wa.me/967780930635";
 
@@ -84,7 +86,8 @@ const BlogSection = ({ isHome = false }: { isHome?: boolean }) => {
 
   const location = useLocation();
   const isDedicatedPage = location.pathname === "/blog" || !isHome;
-  const displayPosts = isHome ? blogPosts.slice(0, 3) : blogPosts;
+  const pagination = usePagination(blogPosts, { pageSize: 20 });
+  const displayPosts = isHome ? blogPosts.slice(0, 3) : pagination.currentItems;
 
   return (
     <section id="blog" className="section-padding relative">
@@ -150,6 +153,19 @@ const BlogSection = ({ isHome = false }: { isHome?: boolean }) => {
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Pagination controls with LIMIT 20 */}
+        {!isHome && (
+          <PaginationControls
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+            onPageChange={pagination.goToPage}
+            totalItems={pagination.totalItems}
+            startIndex={pagination.startIndex}
+            endIndex={pagination.endIndex}
+            pageSize={pagination.pageSize}
+          />
+        )}
 
         {isHome && (
           <motion.div 
