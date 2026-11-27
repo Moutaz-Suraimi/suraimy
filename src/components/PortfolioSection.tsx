@@ -126,8 +126,9 @@ const projects: Project[] = [
 {
   id: 4,
   category: "website",
-  emoji: "",
+  emoji: "🏢",
   image: "/img/connectbv.webp",
+  url: "https://connectbv.nl/",
   gradient: "from-[hsl(210,85%,30%)] to-[hsl(195,90%,25%)]",
   title: {
     ar: "موقع Connect BV",
