@@ -5,7 +5,7 @@ import {
   Search, SlidersHorizontal, X, ChevronDown,
   Grid3X3, Cpu, Briefcase, PlayCircle, Code2, Palette,
   MoreHorizontal, Calendar, TrendingUp, MessageCircle,
-  Sparkles, ShieldCheck, Zap, ArrowUpDown, Check, Info
+  ShieldCheck, Zap, ArrowUpDown, Check, Info
 } from "lucide-react";
 
 const WA_BASE = "https://wa.me/967780930635";
@@ -1322,8 +1322,7 @@ const SubscriptionDetailModal = ({
                   {t.cats[sub.category] ?? sub.category}
                 </span>
                 {sub.popular && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-500 shadow-xs">
-                    <Sparkles className="w-3 h-3 text-amber-300" />
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-500 shadow-xs">
                     {t.popularBadge}
                   </span>
                 )}
@@ -1346,8 +1345,7 @@ const SubscriptionDetailModal = ({
 
           {/* Benefits Box */}
           <div className="mb-6">
-            <div className="flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
+            <div className="flex items-center mb-3">
               <h3 className="text-sm sm:text-base font-extrabold text-foreground">
                 {t.toolBenefitsTitle}
               </h3>
@@ -1394,8 +1392,8 @@ const SubscriptionDetailModal = ({
             </div>
 
             <div className="p-2.5 rounded-xl bg-secondary/40 border border-border/30 flex flex-col gap-0.5 text-center sm:text-start">
-              <span className="text-muted-foreground text-[11px] flex items-center justify-center sm:justify-start gap-1">
-                <Sparkles className="w-3 h-3 text-primary" /> {t.guaranteeTitle}
+              <span className="text-muted-foreground text-[11px] flex items-center justify-center sm:justify-start">
+                {t.guaranteeTitle}
               </span>
               <span className="font-bold text-foreground truncate">{t.guaranteeDesc}</span>
             </div>
@@ -1465,8 +1463,7 @@ const SubCard = ({
         {/* Badges container */}
         <div className="w-full flex items-center justify-between mb-3">
           {sub.popular ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-500 shadow-sm shadow-purple-500/20">
-              <Sparkles className="w-3 h-3 text-amber-300" />
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-500 shadow-sm shadow-purple-500/20">
               {t.popularBadge}
             </span>
           ) : (
@@ -1656,9 +1653,8 @@ const SubscriptionsSection: React.FC<Props> = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/25 text-xs font-bold text-primary mb-5 shadow-sm"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-full glass border border-primary/25 text-xs font-bold text-primary mb-5 shadow-sm"
             >
-              <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
               <span>{t.badge}</span>
             </motion.div>
 
@@ -2005,8 +2001,7 @@ const SubscriptionsSection: React.FC<Props> = () => {
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 text-start">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               {t.customServiceBadge}
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-foreground mb-2">

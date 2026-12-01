@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, X, Share } from "lucide-react";
+import { X, Share } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function InstallPWA() {
@@ -232,11 +232,6 @@ export default function InstallPWA() {
               alt="Suriix App Icon"
               className="w-full h-full object-cover rounded-full group-hover:rotate-6 transition-transform duration-300 pointer-events-none"
             />
-
-            {/* Micro Badge Sparkle */}
-            <span className="absolute -top-0.5 -right-0.5 p-0.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm pointer-events-none">
-              <Sparkles className="w-2.5 h-2.5 text-purple-200" />
-            </span>
           </div>
         </button>
       </div>

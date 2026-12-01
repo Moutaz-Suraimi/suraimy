@@ -10,7 +10,11 @@ import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";
-import { supabase } from "@/lib/supabase";
+import {
+  getContactFormStrings,
+  submitContactMessage,
+  validateContactFields,
+} from "@/lib/contact";
 
 const WHATSAPP_NUMBER = "967780930635";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
@@ -25,138 +29,36 @@ const ContactUs = () => {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState("");
   const [isSending, setIsSending] = useState(false);
 
   const isRtl = lang === "ar";
   const l = lang as "ar" | "en" | "zh";
 
-  // Local translations
-  const f = {
-    ar: {
-      nameLabel: "الاسم الكامل",
-      namePlaceholder: "الاسم الكامل",
-      emailLabel: "البريد الإلكتروني",
-      emailPlaceholder: "البريد الإلكتروني",
-      messageLabel: "الرسالة",
-      messagePlaceholder: "الرسالة",
-      send: "إرسال",
-      sending: "جاري الإرسال...",
-      nameRequired: "يرجى إدخال اسمك الكامل",
-      emailRequired: "يرجى إدخال بريدك الإلكتروني",
-      emailInvalid: "يرجى إدخال بريد إلكتروني صحيح",
-      messageRequired: "يرجى كتابة رسالتك",
-      waHello: "*طلب تواصل جديد من الموقع* 🚀",
-      waName: "*الاسم الكامل:*",
-      waEmail: "*البريد الإلكتروني:*",
-      waMsg: "*الرسالة:*",
-      subtitle: "تواصل معنا مباشرة عبر النموذج أو واتساب",
-    },
-    en: {
-      nameLabel: "Full Name",
-      namePlaceholder: "Full Name",
-      emailLabel: "Email Address",
-      emailPlaceholder: "Email Address",
-      messageLabel: "Message",
-      messagePlaceholder: "Message",
-      send: "Send",
-      sending: "Sending...",
-      nameRequired: "Full name is required",
-      emailRequired: "Email address is required",
-      emailInvalid: "Please enter a valid email address",
-      messageRequired: "Message content is required",
-      waHello: "*New Contact Request* 🚀",
-      waName: "*Full Name:*",
-      waEmail: "*Email:*",
-      waMsg: "*Message:*",
-      subtitle: "Contact us directly via the form or WhatsApp",
-    },
-    zh: {
-      nameLabel: "完整姓名",
-      namePlaceholder: "完整姓名",
-      emailLabel: "电子邮件",
-      emailPlaceholder: "电子邮件",
-      messageLabel: "留言",
-      messagePlaceholder: "留言",
-      send: "发送",
-      sending: "发送中...",
-      nameRequired: "请输入您的完整姓名",
-      emailRequired: "请输入您的电子邮件",
-      emailInvalid: "请输入有效的电子邮件地址",
-      messageRequired: "请输入留言内容",
-      waHello: "*来自网站的新联络请求* 🚀",
-      waName: "*全名:*",
-      waEmail: "*电子邮件:*",
-      waMsg: "*留言:*",
-      subtitle: "直接通过表单或 WhatsApp 与我们联系",
-    }
-  }[lang as "ar" | "en" | "zh"] || {
-    nameLabel: "Full Name",
-    namePlaceholder: "Full Name",
-    emailLabel: "Email Address",
-    emailPlaceholder: "Email Address",
-    messageLabel: "Message",
-    messagePlaceholder: "Message",
-    send: "Send",
-    sending: "Sending...",
-    nameRequired: "Full name is required",
-    emailRequired: "Email address is required",
-    emailInvalid: "Please enter a valid email address",
-    messageRequired: "Message content is required",
-    waHello: "*New Contact Request* 🚀",
-    waName: "*Full Name:*",
-    waEmail: "*Email:*",
-    waMsg: "*Message:*",
-    subtitle: "Contact us directly via the form or WhatsApp",
-  };
+  const f = getContactFormStrings(lang);
 
   const validate = (): boolean => {
-    const errs: Record<string, string> = {};
-    if (!name.trim()) errs.name = f.nameRequired;
-    
-    if (!email.trim()) {
-      errs.email = f.emailRequired;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errs.email = f.emailInvalid;
-    }
-    
-    if (!message.trim()) errs.message = f.messageRequired;
-    
+    const errs = validateContactFields({ name, email, message }, f);
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (isSending || !validate()) return;
 
+    setSubmitError("");
     setIsSending(true);
 
-    // Save to database
     try {
-      await supabase.from('support_messages').insert({
-        name,
-        email,
-        message
-      });
-    } catch(err) {
-      console.error('Failed to save message:', err);
+      await submitContactMessage({ name, email, message });
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Failed to send contact email:", err);
+      setSubmitError(f.sendFailed);
+    } finally {
+      setIsSending(false);
     }
-
-    // Format WhatsApp message
-    const waText = [
-      f.waHello,
-      `${f.waName} ${name}`,
-      `${f.waEmail} ${email}`,
-      f.waMsg,
-      message
-    ].join("\n");
-
-    setSubmitted(true);
-    setIsSending(false);
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`,
-      "_blank"
-    );
   };
 
   useEffect(() => {
@@ -364,7 +266,12 @@ const ContactUs = () => {
                     </div>
 
                     {/* Submit Button */}
-                    <div className="pt-2 relative z-10">
+                    <div className="pt-2 relative z-10 space-y-3">
+                      {submitError && (
+                        <p role="alert" className="text-destructive text-xs text-center px-2">
+                          {submitError}
+                        </p>
+                      )}
                       <motion.button
                         type="submit"
                         disabled={isSending}

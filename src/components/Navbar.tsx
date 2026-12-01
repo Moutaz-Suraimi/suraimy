@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Globe, ChevronDown, Menu, X, Sparkles } from "lucide-react";
+import { Globe, ChevronDown, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const WHATSAPP = "https://wa.me/967780930635";
@@ -130,14 +130,13 @@ const Navbar = memo(() => {
               rel="noopener noreferrer"
               className="relative inline-flex items-center gap-1.5 px-3.5 xl:px-4 2xl:px-5 py-1.5 xl:py-2 rounded-full font-bold text-xs xl:text-sm text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-500 border border-purple-400/30 shadow-md hover:shadow-lg hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 cursor-pointer overflow-hidden group shrink-0"
             >
-              <span className="relative z-10 flex items-center gap-1.5 whitespace-nowrap">
+              <span className="relative z-10 flex items-center justify-center whitespace-nowrap">
                 <span className="hidden xl:inline">
                   {lang === "ar" ? "ابدأ مشروعك الآن" : lang === "zh" ? "立即启动项目" : "Start Project"}
                 </span>
                 <span className="xl:hidden">
                   {lang === "ar" ? "ابدأ الآن" : lang === "zh" ? "启动项目" : "Start"}
                 </span>
-                <Sparkles className="w-3.5 h-3.5 text-purple-200 group-hover:rotate-12 transition-transform" />
               </span>
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             </a>

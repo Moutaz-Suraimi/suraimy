@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send, Headset, Sparkles, Loader2 } from "lucide-react";
+import { MessageCircle, X, Send, Headset, Loader2 } from "lucide-react";
 
 const WHATSAPP_NUMBER = "967780930635";
 const API_KEY = "AIzaSyAeyaCMVKNtZeonXdq5hYgqQes1xlBzru4";
@@ -318,9 +318,6 @@ const ChatbotWidget = () => {
                         : "glass neon-border text-foreground rounded-bl-sm"
                     }`}
                   >
-                    {msg.role === "bot" && (
-                      <Sparkles className="w-3 h-3 text-primary inline mr-1 mb-0.5" />
-                    )}
                     {msg.text}
                   </div>
                 </motion.div>

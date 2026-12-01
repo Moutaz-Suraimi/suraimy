@@ -6,7 +6,7 @@ import React, { memo } from "react";
  * Provides a unified visual identity for SURIix across all pages:
  * - Light Mode: Soft white-purple base (#FAF9FF) with soft purple, violet & blue aurora gradients.
  * - Dark Mode: Deep tech night base (#070711) with subtle glowing cyber gradients.
- * - Tech Layers: Low-opacity tech grid, flowing data waves, PCB circuit trace lines, dot matrices, and micro sparkles.
+ * - Tech Layers: Low-opacity tech grid, flowing data waves, PCB circuit trace lines, and dot matrices.
  * - Performance: 100% GPU composited, pure SVG & CSS keyframe animations, zero JS runtime overhead.
  */
 const PageBackground = memo(({ children }: { children: React.ReactNode }) => {
@@ -65,7 +65,7 @@ const PageBackground = memo(({ children }: { children: React.ReactNode }) => {
           }}
         />
 
-        {/* 3. High-Tech SVG Vectors: Flowing Data Waves, PCB Circuits, Dot Matrix & Sparkles */}
+        {/* 3. High-Tech SVG Vectors: Flowing Data Waves, PCB Circuits & Dot Matrix */}
         <svg
           className="absolute w-full h-full opacity-80 dark:opacity-50 transition-opacity duration-500"
           viewBox="0 0 1440 900"
@@ -96,29 +96,12 @@ const PageBackground = memo(({ children }: { children: React.ReactNode }) => {
               <stop offset="100%" stopColor="#818cf8" stopOpacity="0.15" />
             </linearGradient>
 
-            {/* Subtle glow filter for sparkles */}
-            <filter id="sparkleGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
-              <feMerge>
-                <feMergeNode in="coloredBlur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-
-            {/* Keyframe animation inline styles for floating waves & subtle sparkles */}
+            {/* Keyframe animation inline styles for floating waves */}
             <style>{`
-              @keyframes subtlePulse {
-                0%, 100% { opacity: 0.4; transform: scale(1); }
-                50% { opacity: 0.95; transform: scale(1.15); }
-              }
               @keyframes floatSlow {
                 0%, 100% { transform: translateY(0px); }
                 50% { transform: translateY(-8px); }
               }
-              .animate-sparkle-1 { animation: subtlePulse 4s ease-in-out infinite; transform-origin: 140px 120px; }
-              .animate-sparkle-2 { animation: subtlePulse 5s ease-in-out 1.5s infinite; transform-origin: 1260px 180px; }
-              .animate-sparkle-3 { animation: subtlePulse 4.5s ease-in-out 0.8s infinite; transform-origin: 1320px 760px; }
-              .animate-sparkle-4 { animation: subtlePulse 6s ease-in-out 2.2s infinite; transform-origin: 160px 780px; }
             `}</style>
           </defs>
 
@@ -252,39 +235,7 @@ const PageBackground = memo(({ children }: { children: React.ReactNode }) => {
             )}
           </g>
 
-          {/* ── E. SPARKLES & TECH MICRO PARTICLES ──────────────────────────── */}
-          {/* Top-Left 4-Point Sparkle */}
-          <g className="animate-sparkle-1" filter="url(#sparkleGlow)">
-            <path
-              d="M 140 112 Q 140 120 148 120 Q 140 120 140 128 Q 140 120 132 120 Q 140 120 140 112 Z"
-              fill="#c084fc"
-            />
-          </g>
-
-          {/* Top-Right 4-Point Sparkle */}
-          <g className="animate-sparkle-2" filter="url(#sparkleGlow)">
-            <path
-              d="M 1260 172 Q 1260 180 1268 180 Q 1260 180 1260 188 Q 1260 180 1252 180 Q 1260 180 1260 172 Z"
-              fill="#a855f7"
-            />
-          </g>
-
-          {/* Bottom-Right 4-Point Sparkle */}
-          <g className="animate-sparkle-3" filter="url(#sparkleGlow)">
-            <path
-              d="M 1320 752 Q 1320 760 1328 760 Q 1320 760 1320 768 Q 1320 760 1312 760 Q 1320 760 1320 752 Z"
-              fill="#c084fc"
-            />
-          </g>
-
-          {/* Bottom-Left 4-Point Sparkle */}
-          <g className="animate-sparkle-4" filter="url(#sparkleGlow)">
-            <path
-              d="M 160 772 Q 160 780 168 780 Q 160 780 160 788 Q 160 780 152 780 Q 160 780 160 772 Z"
-              fill="#60a5fa"
-            />
-          </g>
-
+          {/* ── E. TECH MICRO PARTICLES ──────────────────────────────────────── */}
           {/* Micro Ambient Particles */}
           <circle cx="280" cy="90" r="1.5" fill="#e9d5ff" opacity="0.6" />
           <circle cx="450" cy="220" r="1.5" fill="#c084fc" opacity="0.5" />

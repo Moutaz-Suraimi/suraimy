@@ -487,9 +487,9 @@ export const translations: Translations = {
     zh: "发送成功！",
   },
   "contact.success.message": {
-    ar: "سيتم فتح واتساب لإرسال رسالتك...",
-    en: "WhatsApp will open to send your message...",
-    zh: "WhatsApp将打开以发送您的消息...",
+    ar: "تم إرسال رسالتك إلى بريدنا الإلكتروني بنجاح، وسنتواصل معك قريباً.",
+    en: "Your message has been sent to our email successfully. We will get back to you soon.",
+    zh: "您的留言已成功发送至我们的电子邮箱，我们会尽快与您联系。",
   },
   "contact.select.services": {
     ar: "اختر الخدمات المطلوبة",

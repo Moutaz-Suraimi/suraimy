@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Star, MessageCircle, Sparkles, ArrowRight } from "lucide-react";
+import { Check, Star, MessageCircle, ArrowRight } from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import ScrollReveal from "./ScrollReveal";
 
@@ -393,9 +393,8 @@ const PricingHeader = ({ lang, isDedicatedPage }: { lang: LangKey; isDedicatedPa
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20 text-xs font-bold text-primary mb-5"
+          className="inline-flex items-center justify-center px-4 py-2 rounded-full glass border border-primary/20 text-xs font-bold text-primary mb-5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-primary" />
           {badgeLabel}
         </motion.span>
 
