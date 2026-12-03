@@ -1,13 +1,11 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  ArrowLeft, MessageSquare, Send, CheckCircle2, Mail, 
-  User, Shield, Clock
+import {
+  MessageSquare, Send, CheckCircle2, Mail,
+  User, Clock, MessageCircle
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
 import FooterSection from "@/components/FooterSection";
 import { useEffect, useState } from "react";
-import ThemeToggle from "@/components/ThemeToggle";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";
 import {
@@ -20,8 +18,7 @@ const WHATSAPP_NUMBER = "967780930635";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 const ContactUs = () => {
-  const { t, lang, setLang, langLabels, langOrder } = useLanguage();
-  const navigate = useNavigate();
+  const { t, lang } = useLanguage();
 
   // Form State
   const [name, setName] = useState("");
@@ -115,73 +112,56 @@ const ContactUs = () => {
   return (
     <div className="min-h-screen bg-transparent flex flex-col">
       <SEO />
-      {/* Floating Dark Pill Navbar */}
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-6 pt-24 pb-12">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6 group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          {t("privacy.back")}
-        </Link>
-
-        {/* Cinematic Header matching Mockup */}
+      <main className="flex-1 w-full max-w-5xl mx-auto px-6 pt-28 pb-16">
+        {/* Header */}
         <div className="flex flex-col items-center text-center mb-12">
-          {/* Glowing Speech Bubble Icon Container */}
-          <div className="w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-tr from-primary to-accent shadow-xl shadow-purple-500/20 flex items-center justify-center mb-6 animate-glow-pulse">
-            <MessageSquare className="w-10 h-10 md:w-12 md:h-12 text-white" />
+          <div className="w-12 h-12 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center mb-5">
+            <MessageSquare className="w-6 h-6" strokeWidth={1.5} />
           </div>
 
-          {/* Pill Email link */}
           <a
             href="mailto:info@suriix.com"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-border/50 bg-secondary/50 hover:bg-secondary/80 text-sm font-semibold text-muted-foreground hover:text-primary transition-all duration-300 mb-6"
+            dir="ltr"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl border border-border bg-card hover:bg-secondary text-xs font-mono text-muted-foreground hover:text-foreground transition-colors mb-5"
           >
-            <Mail className="w-4 h-4" />
-            info@suriix.com
+            <Mail className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
+            <span>info@suriix.com</span>
           </a>
 
-          {/* Heading title */}
-          <h1 className="text-4xl md:text-5xl font-extrabold gradient-text tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
             {currentTexts.title}
           </h1>
-          
-          {/* Subtitle */}
-          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+
+          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             {currentTexts.subtitle}
           </p>
         </div>
 
-        {/* Premium Layout Card */}
-        <div className="glass-strong rounded-[2.5rem] p-6 md:p-8 lg:p-10 shadow-2xl neon-border relative overflow-hidden">
-          {/* Background mesh lighting */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12">
-            
-            {/* Left Column: Contact Form (Col Span 7) */}
+        {/* Main Card */}
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
+            {/* Contact Form */}
             <div className="md:col-span-7 flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 {!submitted ? (
                   <motion.form
                     key="form"
                     onSubmit={handleSubmit}
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -24 }}
+                    exit={{ opacity: 0, y: -12 }}
                     className="flex flex-col h-full gap-5 text-start"
                   >
                     {/* Full Name input */}
-                    <div className="space-y-2 relative z-10">
-                      <label className="block text-sm font-bold text-foreground/90">
+                    <div className="space-y-2">
+                      <label className="block text-sm font-medium text-foreground">
                         {f.nameLabel}
                       </label>
                       <div className="relative">
-                        <User className={`absolute top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/60 ${isRtl ? "right-4" : "left-4"}`} />
+                        <User className="absolute top-1/2 -translate-y-1/2 start-3.5 w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                         <input
                           type="text"
                           value={name}
@@ -191,12 +171,11 @@ const ContactUs = () => {
                           }}
                           placeholder={f.namePlaceholder}
                           dir={isRtl ? "rtl" : "ltr"}
-                          className={`w-full py-4 rounded-2xl bg-secondary/40 border transition-all duration-300 text-foreground placeholder:text-muted-foreground/45 text-base
-                            ${isRtl ? "pr-12 pl-4" : "pl-12 pr-4"}
+                          className={`w-full py-3 ps-10 pe-4 rounded-xl bg-secondary/50 border transition-colors text-foreground placeholder:text-muted-foreground text-sm
                             ${
                               errors.name
-                                ? "border-destructive/60 focus:border-destructive focus:ring-2 focus:ring-destructive/20"
-                                : "border-border/50 hover:border-primary/45 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:shadow-[0_0_20px_hsl(var(--neon-purple)/0.15)]"
+                                ? "border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20"
+                                : "border-border hover:border-foreground/30 focus:border-primary focus:ring-2 focus:ring-ring/20"
                             } focus:outline-none`}
                         />
                       </div>
@@ -206,12 +185,12 @@ const ContactUs = () => {
                     </div>
 
                     {/* Email input */}
-                    <div className="space-y-2 relative z-10">
-                      <label className="block text-sm font-bold text-foreground/90">
+                    <div className="space-y-2">
+                      <label className="block text-sm font-medium text-foreground">
                         {f.emailLabel}
                       </label>
                       <div className="relative">
-                        <Mail className={`absolute top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/60 ${isRtl ? "right-4" : "left-4"}`} />
+                        <Mail className="absolute top-1/2 -translate-y-1/2 start-3.5 w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                         <input
                           type="text"
                           value={email}
@@ -221,12 +200,11 @@ const ContactUs = () => {
                           }}
                           placeholder={f.emailPlaceholder}
                           dir="ltr"
-                          className={`w-full py-4 rounded-2xl bg-secondary/40 border transition-all duration-300 text-foreground placeholder:text-muted-foreground/45 text-base text-start
-                            ${isRtl ? "pr-12 pl-4" : "pl-12 pr-4"}
+                          className={`w-full py-3 ps-10 pe-4 rounded-xl bg-secondary/50 border transition-colors text-foreground placeholder:text-muted-foreground text-sm text-start
                             ${
                               errors.email
-                                ? "border-destructive/60 focus:border-destructive focus:ring-2 focus:ring-destructive/20"
-                                : "border-border/50 hover:border-primary/45 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:shadow-[0_0_20px_hsl(var(--neon-purple)/0.15)]"
+                                ? "border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20"
+                                : "border-border hover:border-foreground/30 focus:border-primary focus:ring-2 focus:ring-ring/20"
                             } focus:outline-none`}
                         />
                       </div>
@@ -236,12 +214,12 @@ const ContactUs = () => {
                     </div>
 
                     {/* Message textarea */}
-                    <div className="space-y-2 relative z-10">
-                      <label className="block text-sm font-bold text-foreground/90">
+                    <div className="space-y-2">
+                      <label className="block text-sm font-medium text-foreground">
                         {f.messageLabel}
                       </label>
                       <div className="relative">
-                        <MessageSquare className={`absolute top-5 w-5 h-5 text-muted-foreground/60 ${isRtl ? "right-4" : "left-4"}`} />
+                        <MessageSquare className="absolute top-3.5 start-3.5 w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                         <textarea
                           rows={5}
                           value={message}
@@ -251,12 +229,11 @@ const ContactUs = () => {
                           }}
                           placeholder={f.messagePlaceholder}
                           dir={isRtl ? "rtl" : "ltr"}
-                          className={`w-full py-4 rounded-2xl bg-secondary/40 border transition-all duration-300 text-foreground placeholder:text-muted-foreground/45 text-base resize-none
-                            ${isRtl ? "pr-12 pl-4" : "pl-12 pr-4"}
+                          className={`w-full py-3 ps-10 pe-4 rounded-xl bg-secondary/50 border transition-colors text-foreground placeholder:text-muted-foreground text-sm resize-none
                             ${
                               errors.message
-                                ? "border-destructive/60 focus:border-destructive focus:ring-2 focus:ring-destructive/20"
-                                : "border-border/50 hover:border-primary/45 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:shadow-[0_0_20px_hsl(var(--neon-purple)/0.15)]"
+                                ? "border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20"
+                                : "border-border hover:border-foreground/30 focus:border-primary focus:ring-2 focus:ring-ring/20"
                             } focus:outline-none`}
                         />
                       </div>
@@ -266,195 +243,134 @@ const ContactUs = () => {
                     </div>
 
                     {/* Submit Button */}
-                    <div className="pt-2 relative z-10 space-y-3">
+                    <div className="pt-1 space-y-3">
                       {submitError && (
                         <p role="alert" className="text-destructive text-xs text-center px-2">
                           {submitError}
                         </p>
                       )}
-                      <motion.button
+                      <button
                         type="submit"
                         disabled={isSending}
-                        whileHover={{
-                          scale: 1.02,
-                          boxShadow: "0 0 30px hsl(var(--neon-purple)/0.4)",
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                        className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-base gradient-purple text-primary-foreground neon-glow transition-all disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
+                        className="w-full h-11 flex items-center justify-center gap-2 rounded-xl font-medium text-sm bg-[#39218B] hover:bg-[#492BA8] text-white border border-[#2878D5]/25 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                       >
                         {isSending ? (
                           <span>{f.sending}</span>
                         ) : (
                           <>
-                            <Send className="w-5 h-5" />
+                            <Send className="w-4 h-4 rtl:-scale-x-100" strokeWidth={1.5} />
                             <span>{f.send}</span>
                           </>
                         )}
-                      </motion.button>
+                      </button>
                     </div>
                   </motion.form>
                 ) : (
-                  /* Success State */
                   <motion.div
                     key="success"
-                    initial={{ opacity: 0, scale: 0.88 }}
+                    initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ type: "spring", bounce: 0.35 }}
-                    className="glass-strong rounded-3xl p-8 neon-border text-center flex flex-col items-center justify-center h-full w-full relative overflow-hidden"
+                    className="rounded-2xl p-8 border border-border bg-secondary/40 text-center flex flex-col items-center justify-center h-full w-full"
                   >
-                    {/* Subtle inner glow */}
-                    <div
-                      className="absolute inset-0 rounded-3xl pointer-events-none"
-                      style={{
-                        background:
-                          "radial-gradient(ellipse at 50% 0%, hsl(var(--neon-purple)/0.07) 0%, transparent 70%)",
-                      }}
-                    />
-                    <div className="relative w-20 h-20 mx-auto mb-6 relative z-10">
-                      <motion.div
-                        initial={{ scale: 0.5, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ type: "spring", bounce: 0.5, delay: 0.15 }}
-                        className="absolute inset-0 rounded-full gradient-purple neon-glow-strong flex items-center justify-center"
-                      >
-                        <CheckCircle2 className="w-10 h-10 text-primary-foreground" />
-                      </motion.div>
-                      <motion.div
-                        initial={{ scale: 1.5, opacity: 0 }}
-                        animate={{ scale: 2.2, opacity: 0 }}
-                        transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
-                        className="absolute inset-0 rounded-full border-2 border-primary/60"
-                      />
+                    <div className="w-14 h-14 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center mb-5">
+                      <CheckCircle2 className="w-7 h-7" strokeWidth={1.5} />
                     </div>
-
-                    <motion.h3
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.4 }}
-                      className="text-2xl font-bold gradient-text mb-2 relative z-10"
-                    >
+                    <h3 className="text-xl font-bold text-foreground mb-2">
                       {t("contact.success.title")}
-                    </motion.h3>
-                    <motion.p
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.55 }}
-                      className="text-muted-foreground text-xs max-w-sm mx-auto relative z-10"
-                    >
+                    </h3>
+                    <p className="text-muted-foreground text-sm max-w-sm mx-auto">
                       {t("contact.success.message")}
-                    </motion.p>
+                    </p>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            {/* Right Column: Contact Channels & Info Sidebar (Col Span 5) */}
-            <div className="md:col-span-5 flex flex-col gap-6 md:border-l rtl:md:border-l-0 rtl:md:border-r border-border/30 md:pl-8 rtl:md:pr-8">
-              
-              {/* Sidebar subtitle */}
-              <h2 className="text-lg font-extrabold text-primary dark:text-[#a78bfa] text-start mb-2">
+            {/* Right Column: Contact Channels & Info Sidebar */}
+            <div className="md:col-span-5 flex flex-col gap-5 md:border-s border-border md:ps-8">
+              <h2 className="text-base font-semibold text-foreground text-start">
                 {currentTexts.contactVia}
               </h2>
 
-              {/* Channels Grid / Stack */}
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3">
                 {/* Channel 1: WhatsApp */}
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-5 rounded-2xl border-2 border-emerald-500/10 hover:border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 cursor-pointer shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 group"
+                  className="flex items-center justify-between p-4 rounded-xl border border-border bg-secondary/40 hover:border-[#39218B]/50 dark:hover:border-[#2878D5]/50 transition-colors cursor-pointer"
                 >
                   <div className="text-start">
-                    <p className="text-emerald-600 dark:text-emerald-400 font-extrabold text-base">
+                    <p className="text-foreground font-semibold text-sm">
                       {currentTexts.whatsapp}
                     </p>
-                    <p className="text-muted-foreground text-sm font-semibold mt-0.5">
+                    <p className="text-muted-foreground text-xs mt-0.5">
                       {currentTexts.whatsappSub}
                     </p>
                   </div>
-                  {/* WhatsApp SVG Icon */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-9 h-9 text-emerald-500 shrink-0 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                  </svg>
+                  <div className="w-10 h-10 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-5 h-5" strokeWidth={1.5} />
+                  </div>
                 </a>
 
                 {/* Channel 2: Email Direct */}
                 <a
                   href="mailto:info@suriix.com"
-                  className="flex items-center justify-between p-5 rounded-2xl border-2 border-primary/10 hover:border-primary/30 bg-primary/5 hover:bg-primary/10 cursor-pointer shadow-lg hover:shadow-primary/5 transition-all duration-300 group"
+                  className="flex items-center justify-between p-4 rounded-xl border border-border bg-secondary/40 hover:border-[#39218B]/50 dark:hover:border-[#2878D5]/50 transition-colors cursor-pointer"
                 >
                   <div className="text-start">
-                    <p className="text-primary font-extrabold text-base">
+                    <p className="text-foreground font-semibold text-sm">
                       {currentTexts.emailDirect}
                     </p>
-                    <p className="text-muted-foreground text-sm font-semibold mt-0.5">
+                    <p className="text-muted-foreground text-xs mt-0.5">
                       {currentTexts.emailDirectSub}
                     </p>
                   </div>
-                  <Mail className="w-9 h-9 text-primary shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                  <div className="w-10 h-10 rounded-xl bg-card border border-border text-primary flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5" strokeWidth={1.5} />
+                  </div>
                 </a>
               </div>
 
-              {/* Decorative dotted detailed list */}
-              <div className="flex flex-col gap-5 mt-4">
-                
-                {/* Detail 1: Email Row */}
-                <div className="border-t border-dashed border-border/50 pt-5 flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-secondary/50 flex items-center justify-center border border-border/50">
-                      <Mail className="w-4 h-4 text-muted-foreground" />
-                    </div>
-                    <span className="font-semibold text-muted-foreground">
+              {/* Meta rows */}
+              <div className="flex flex-col gap-4 mt-2">
+                <div className="border-t border-border pt-4 flex items-center justify-between text-xs sm:text-sm">
+                  <div className="flex items-center gap-2.5">
+                    <Mail className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                    <span className="text-muted-foreground">
                       {currentTexts.emailDirect}
                     </span>
                   </div>
-                  <span className="font-bold text-foreground">info@suriix.com</span>
+                  <span className="font-mono font-medium text-foreground" dir="ltr">
+                    info@suriix.com
+                  </span>
                 </div>
 
-                {/* Detail 2: Response time */}
-                <div className="border-t border-dashed border-border/50 pt-5 flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-secondary/50 flex items-center justify-center border border-border/50">
-                      <Clock className="w-4 h-4 text-muted-foreground" />
-                    </div>
-                    <span className="font-semibold text-muted-foreground">
+                <div className="border-t border-border pt-4 flex items-center justify-between text-xs sm:text-sm">
+                  <div className="flex items-center gap-2.5">
+                    <Clock className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                    <span className="text-muted-foreground">
                       {currentTexts.responseTime}
                     </span>
                   </div>
-                  <span className="font-bold text-foreground">
+                  <span className="font-medium text-foreground">
                     {currentTexts.responseHours}
                   </span>
                 </div>
 
-                {/* Detail 3: Follow us */}
-                <div className="border-t border-dashed border-border/50 pt-5 flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-secondary/50 flex items-center justify-center border border-border/50">
-                      <Send className="w-4 h-4 text-muted-foreground" />
-                    </div>
-                    <span className="font-semibold text-muted-foreground">
+                <div className="border-t border-border pt-4 flex items-center justify-between text-xs sm:text-sm">
+                  <div className="flex items-center gap-2.5">
+                    <Send className="w-4 h-4 text-muted-foreground rtl:-scale-x-100" strokeWidth={1.5} />
+                    <span className="text-muted-foreground">
                       {currentTexts.followUs}
                     </span>
                   </div>
-                  <span className="font-bold text-foreground">
+                  <span className="font-medium text-foreground">
                     {currentTexts.stayInTouch}
                   </span>
                 </div>
-
               </div>
-
             </div>
-
           </div>
         </div>
       </main>

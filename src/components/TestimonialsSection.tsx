@@ -69,53 +69,45 @@ const TestimonialsSection = ({ isHome = false }: { isHome?: boolean }) => {
       id="testimonials"
       className="section-padding relative overflow-hidden"
     >
-      <div className="absolute top-1/3 left-1/4 w-80 h-80 rounded-full bg-primary/5 blur-[100px]" />
-      <div className="absolute bottom-1/4 right-1/3 w-60 h-60 rounded-full bg-accent/5 blur-[80px]" />
-
       <div className="max-w-6xl mx-auto relative z-10">
         <ScrollReveal>
-          <h2 className="text-3xl md:text-5xl font-bold text-center gradient-text mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-center text-foreground mb-4">
             {t("testimonials.title")}
           </h2>
         </ScrollReveal>
-        <ScrollReveal delay={0.1}>
-          <p className="text-center text-muted-foreground mb-16 max-w-xl mx-auto">
+        <ScrollReveal delay={0.05}>
+          <p className="text-center text-muted-foreground mb-14 max-w-xl mx-auto">
             {t("testimonials.subtitle")}
           </p>
         </ScrollReveal>
 
         <div className={`grid gap-6 ${isHome ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}>
           {displayTestimonials.map((item, i) => (
-            <ScrollReveal
-              key={i}
-              delay={i * 0.12}
-              direction={i % 2 === 0 ? "left" : "right"}
-            >
-              <motion.div
-                whileHover={{ y: -6, scale: 1.02 }}
-                className="glass rounded-2xl p-6 neon-border card-3d relative group h-full"
-              >
-                {/* Quote icon */}
-                <Quote className="absolute top-4 end-4 w-8 h-8 text-primary/30 group-hover:text-primary/50 transition-colors" />
+            <ScrollReveal key={i} delay={i * 0.06}>
+              <div className="rounded-2xl border border-border bg-card p-6 relative h-full flex flex-col justify-between hover:border-[#39218B]/40 dark:hover:border-[#2878D5]/50 transition-colors text-start">
+                <div>
+                  <Quote className="absolute top-4 end-4 w-7 h-7 text-border" strokeWidth={1.5} />
 
-                {/* Stars */}
-                <div className="flex gap-0.5 mb-4">
-                  {Array.from({ length: item.rating }).map((_, s) => (
-                    <Star
-                      key={s}
-                      className="w-4 h-4 fill-primary text-primary drop-shadow-sm"
-                    />
-                  ))}
+                  {/* Stars */}
+                  <div className="flex gap-0.5 mb-4">
+                    {Array.from({ length: item.rating }).map((_, s) => (
+                      <Star
+                        key={s}
+                        className="w-4 h-4 fill-[#39218B] text-[#39218B] dark:fill-[#B52BD2] dark:text-[#B52BD2]"
+                        strokeWidth={1.5}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Review text */}
+                  <p className="text-foreground leading-relaxed mb-6 text-sm md:text-base">
+                    "{item.text[l] || item.text.en}"
+                  </p>
                 </div>
 
-                {/* Review text */}
-                <p className="text-foreground/90 leading-relaxed mb-6 text-sm md:text-base">
-                  "{item.text[l] || item.text.en}"
-                </p>
-
                 {/* Author */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full gradient-purple flex items-center justify-center text-primary-foreground font-bold text-sm neon-glow">
+                <div className="flex items-center gap-3 pt-4 border-t border-border">
+                  <div className="w-10 h-10 rounded-full bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center font-semibold text-sm shrink-0">
                     {(item.name[l] || item.name.en).charAt(0)}
                   </div>
                   <div>
@@ -127,26 +119,26 @@ const TestimonialsSection = ({ isHome = false }: { isHome?: boolean }) => {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </ScrollReveal>
           ))}
         </div>
 
         {isHome && (
-          <ScrollReveal delay={0.2}>
-            <div className="flex justify-center mt-12">
+          <ScrollReveal delay={0.1}>
+            <div className="flex justify-center mt-10">
               <Link
                 to="/testimonials"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-primary to-accent hover:shadow-[0_12px_24px_rgba(139,92,246,0.3)] hover:opacity-98 transition-all scale-100 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg border border-white/10"
+                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-xl font-medium text-sm text-white bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors cursor-pointer"
               >
                 <span>
-                  {lang === "ar" 
-                    ? "عرض جميع آراء العملاء" 
-                    : lang === "zh" 
-                    ? "查看所有客户评价" 
+                  {lang === "ar"
+                    ? "عرض جميع آراء العملاء"
+                    : lang === "zh"
+                    ? "查看所有客户评价"
                     : "View All Reviews"}
                 </span>
-                <ArrowRight className="w-5 h-5 rtl:rotate-180" />
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" strokeWidth={1.5} />
               </Link>
             </div>
           </ScrollReveal>

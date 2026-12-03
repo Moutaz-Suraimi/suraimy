@@ -1,5 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Mail, MessageCircle } from "lucide-react";
 
 const FooterSection = () => {
   const { t, lang } = useLanguage();
@@ -20,93 +21,233 @@ const FooterSection = () => {
   };
 
   return (
-    <footer className="border-t border-border/30 py-12 px-6">
+    <footer className="border-t border-border py-12 px-6 bg-card/50">
       <div className="max-w-6xl mx-auto">
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
           <div>
             <h4 className="font-semibold text-foreground mb-4">{t("footer.services")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li onClick={() => handleNav("/solutions")} className="hover:text-primary transition-colors cursor-pointer">{t("sol.digital")}</li>
-              <li onClick={() => handleNav("/solutions")} className="hover:text-primary transition-colors cursor-pointer">{t("sol.ecommerce")}</li>
-              <li onClick={() => handleNav("/solutions")} className="hover:text-primary transition-colors cursor-pointer">{t("sol.brand")}</li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/solutions")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("sol.digital")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/solutions")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("sol.ecommerce")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/solutions")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("sol.brand")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/ready-websites")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {lang === "ar" ? "مواقع جاهزة" : lang === "zh" ? "成品网站" : "Ready Websites"}
+                </button>
+              </li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold text-foreground mb-4">{t("footer.company")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li onClick={() => handleNav("/about")} className="hover:text-primary transition-colors cursor-pointer">{t("nav.about")}</li>
-              <li onClick={() => handleNav("/contact")} className="hover:text-primary transition-colors cursor-pointer">{t("nav.contact")}</li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/about")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("nav.about")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/portfolio")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("nav.portfolio")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/contact")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("nav.contact")}
+                </button>
+              </li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold text-foreground mb-4">{t("footer.packages")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li onClick={() => handleNav("/packages")} className="hover:text-primary transition-colors cursor-pointer">{t("packages.websites")}</li>
-              <li onClick={() => handleNav("/packages")} className="hover:text-primary transition-colors cursor-pointer">{t("packages.ecommerce")}</li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/packages")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("packages.websites")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/packages")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("packages.ecommerce")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/subscriptions")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {lang === "ar" ? "الاشتراكات الرقمية" : lang === "zh" ? "数字订阅" : "Subscriptions"}
+                </button>
+              </li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold text-foreground mb-4">{t("footer.resources")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li onClick={() => handleNav("/faq")} className="hover:text-primary transition-colors cursor-pointer">{t("nav.faq")}</li>
-              <li onClick={() => handleNav("/blog")} className="hover:text-primary transition-colors cursor-pointer">{t("nav.blog")}</li>
               <li>
-                <Link to="/privacy" className="hover:text-primary transition-colors">{t("footer.privacy")}</Link>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/faq")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("nav.faq")}
+                </button>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-primary transition-colors">{lang === "ar" ? "شروط الاستخدام" : lang === "zh" ? "使用条款" : "Terms of Use"}</Link>
+                <button
+                  type="button"
+                  onClick={() => handleNav("/blog")}
+                  className="hover:text-primary transition-colors cursor-pointer text-start"
+                >
+                  {t("nav.blog")}
+                </button>
+              </li>
+              <li>
+                <Link to="/privacy" className="hover:text-primary transition-colors">
+                  {t("footer.privacy")}
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-primary transition-colors">
+                  {lang === "ar" ? "شروط الاستخدام" : lang === "zh" ? "使用条款" : "Terms of Use"}
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-border/20 pt-8 pb-4 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="border-t border-border pt-8 pb-2 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <img
               src="/favicon-192x192.png"
               alt="Suriix Logo"
               loading="lazy"
               decoding="async"
-              width="56"
-              height="56"
-              className="w-14 h-14 rounded-full object-cover border border-primary/20 shadow-sm"
+              width="44"
+              height="44"
+              className="w-11 h-11 rounded-full object-cover border border-border bg-white dark:bg-[#111114]"
             />
             <div>
-               <p className="font-bold text-2xl tracking-wide leading-tight gradient-text">Suriix</p>
-               <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest hidden sm:block">Digital Agency</p>
+              <p className="font-display font-bold text-xl leading-tight text-foreground">
+                Suriix
+              </p>
+              <p className="text-xs text-muted-foreground font-medium hidden sm:block">
+                Software Engineering & Digital Solutions
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {/* Facebook */}
-            <a href="https://www.facebook.com/share/1HT2PRwNYJ/" target="_blank" rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-foreground/60 border border-border/40 bg-white/5 backdrop-blur-sm social-icon-btn" aria-label="Facebook">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <a
+              href="https://www.facebook.com/share/1HT2PRwNYJ/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-muted-foreground border border-border bg-secondary/40 social-icon-btn"
+              aria-label="Facebook"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
             </a>
             {/* Instagram */}
-            <a href="https://www.instagram.com/sur_iix_?igsh=MWVxdjF4dGcyMjV6Nw==" target="_blank" rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-foreground/60 border border-border/40 bg-white/5 backdrop-blur-sm social-icon-btn" aria-label="Instagram">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            <a
+              href="https://www.instagram.com/sur_iix_?igsh=MWVxdjF4dGcyMjV6Nw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-muted-foreground border border-border bg-secondary/40 social-icon-btn"
+              aria-label="Instagram"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
             </a>
             {/* WhatsApp */}
-            <a href="https://wa.me/967780930635" target="_blank" rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-foreground/60 border border-border/40 bg-white/5 backdrop-blur-sm social-icon-btn" aria-label="WhatsApp">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <a
+              href="https://wa.me/967780930635"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-muted-foreground border border-border bg-secondary/40 social-icon-btn"
+              aria-label="WhatsApp"
+            >
+              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
             </a>
             {/* Email */}
-            <a href="mailto:info@suriix.com"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-foreground/60 border border-border/40 bg-white/5 backdrop-blur-sm social-icon-btn" aria-label="Email">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a
+              href="mailto:info@suriix.com"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-muted-foreground border border-border bg-secondary/40 social-icon-btn"
+              aria-label="Email"
+            >
+              <Mail className="w-4 h-4" strokeWidth={1.5} />
             </a>
-            {/* LinkedIn — Founder: Eng. Moutaz Wael Nabeel Al-Suraimi */}
-            <a href="https://www.linkedin.com/in/eng-moutaz-wael-9566962bb/" target="_blank" rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-foreground/60 border border-border/40 bg-white/5 backdrop-blur-sm social-icon-btn" aria-label="LinkedIn - Moutaz Al-Suraimi">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            {/* LinkedIn */}
+            <a
+              href="https://www.linkedin.com/in/eng-moutaz-wael-9566962bb/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-muted-foreground border border-border bg-secondary/40 social-icon-btn"
+              aria-label="LinkedIn - Moutaz Al-Suraimi"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
             </a>
           </div>
 
-          <p className="text-sm text-muted-foreground flex items-center justify-center">
-            © {new Date().getFullYear()} Suriix. {t("footer.rights")}
+          <p className="text-xs sm:text-sm text-muted-foreground text-center">
+            © <span className="font-mono tabular-nums">{new Date().getFullYear()}</span> Suriix. {t("footer.rights")}
           </p>
         </div>
       </div>

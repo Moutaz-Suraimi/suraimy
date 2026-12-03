@@ -1,254 +1,101 @@
-import React, { memo } from "react";
+import React, { memo, useEffect, useState } from "react";
+import Antigravity from "./Antigravity";
+
+const DARK_COLORS = ["#39218B", "#2878D5", "#B52BD2"];
+const LIGHT_COLORS = ["#39218B", "#2878D5", "#B52BD2"];
 
 /**
- * Global Tech Aurora Background Component
- * 
- * Provides a unified visual identity for SURIix across all pages:
- * - Light Mode: Soft white-purple base (#FAF9FF) with soft purple, violet & blue aurora gradients.
- * - Dark Mode: Deep tech night base (#070711) with subtle glowing cyber gradients.
- * - Tech Layers: Low-opacity tech grid, flowing data waves, PCB circuit trace lines, and dot matrices.
- * - Performance: 100% GPU composited, pure SVG & CSS keyframe animations, zero JS runtime overhead.
+ * Global Architectural Background Component
+ *
+ * Provides the unified Suriix visual canvas across all pages:
+ * - Light Mode: Clean White (#FFFFFF) base with a subtle 1px architectural grid, restrained #39218B/#2878D5 top wash, and tuned Antigravity particle field.
+ * - Dark Mode: Primary Black (#000000) base with a subtle dark hairline grid, restrained brand ambient top wash, and tuned Antigravity particle field.
  */
 const PageBackground = memo(({ children }: { children: React.ReactNode }) => {
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof document === "undefined") return false;
+    return document.documentElement.classList.contains("dark");
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncTheme = () => setIsDark(root.classList.contains("dark"));
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="relative min-h-screen bg-[#FAF9FF] dark:bg-[#070711] text-foreground transition-colors duration-500">
-
-      {/* ── Fixed Background Visual Atmosphere ───────────────────────────────── */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-
-        {/* 1. Soft Aurora Mesh Gradient Orbs (Corner Diffused Illumination) */}
-        {/* Top-Left Aurora Sphere (Purple / Violet) */}
+    <div className="relative min-h-screen bg-[#FFFFFF] dark:bg-[#000000] text-foreground transition-colors duration-200">
+      {/* ── Fixed Architectural Background Canvas ─────────────────────────────── */}
+      <div
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
+        aria-hidden="true"
+      >
+        {/* 1. Subtle 1px Architectural Grid */}
         <div
-          className="absolute -top-32 -left-32 w-[650px] h-[650px] sm:w-[850px] sm:h-[850px] rounded-full opacity-70 dark:opacity-40 blur-[90px] sm:blur-[130px] transition-opacity duration-500"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, rgba(192, 132, 252, 0.18) 40%, rgba(216, 180, 254, 0.05) 65%, transparent 80%)",
-          }}
-        />
-
-        {/* Bottom-Left Aurora Sphere (Cyan / Blue Accent) */}
-        <div
-          className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] sm:w-[800px] sm:h-[800px] rounded-full opacity-65 dark:opacity-35 blur-[80px] sm:blur-[120px] transition-opacity duration-500"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(59, 130, 246, 0.30) 0%, rgba(147, 197, 253, 0.15) 45%, transparent 75%)",
-          }}
-        />
-
-        {/* Top-Right Aurora Sphere (Violet / Indigo Accent) */}
-        <div
-          className="absolute -top-20 -right-20 w-[550px] h-[550px] sm:w-[750px] sm:h-[750px] rounded-full opacity-60 dark:opacity-30 blur-[90px] sm:blur-[130px] transition-opacity duration-500"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, rgba(168, 85, 247, 0.12) 50%, transparent 80%)",
-          }}
-        />
-
-        {/* Bottom-Right Aurora Sphere (Vibrant Tech Purple) */}
-        <div
-          className="absolute -bottom-28 -right-28 w-[700px] h-[700px] sm:w-[900px] sm:h-[900px] rounded-full opacity-75 dark:opacity-45 blur-[100px] sm:blur-[140px] transition-opacity duration-500"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(147, 51, 234, 0.35) 0%, rgba(168, 85, 247, 0.20) 40%, rgba(99, 102, 241, 0.08) 70%, transparent 85%)",
-          }}
-        />
-
-        {/* 2. Ultra-Subtle Technical Grid Overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06] transition-opacity duration-500"
+          className="absolute inset-0 opacity-[0.04] dark:opacity-[0.055]"
           style={{
             backgroundImage: `
-              linear-gradient(to right, rgba(124, 58, 237, 0.6) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(124, 58, 237, 0.6) 1px, transparent 1px)
+              linear-gradient(to right, currentColor 1px, transparent 1px),
+              linear-gradient(to bottom, currentColor 1px, transparent 1px)
             `,
-            backgroundSize: "56px 56px",
+            backgroundSize: "64px 64px",
+            maskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%)",
           }}
         />
 
-        {/* 3. High-Tech SVG Vectors: Flowing Data Waves, PCB Circuits & Dot Matrix */}
-        <svg
-          className="absolute w-full h-full opacity-80 dark:opacity-50 transition-opacity duration-500"
-          viewBox="0 0 1440 900"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <defs>
-            {/* Top-Left Wave Line Gradient */}
-            <linearGradient id="waveTopLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.65" />
-              <stop offset="40%" stopColor="#c084fc" stopOpacity="0.40" />
-              <stop offset="80%" stopColor="#60a5fa" stopOpacity="0.30" />
-              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.0" />
-            </linearGradient>
+        {/* 2. Restrained Antigravity Particle Field (@react-bits/Antigravity-JS-CSS) */}
+        <div className="absolute inset-0">
+          <Antigravity
+            count={isDark ? 520 : 480}
+            magnetRadius={8}
+            ringRadius={6.5}
+            waveSpeed={0.3}
+            waveAmplitude={0.8}
+            particleSize={isDark ? 0.72 : 0.74}
+            lerpSpeed={0.05}
+            colors={isDark ? DARK_COLORS : LIGHT_COLORS}
+            colorMode="radial"
+            colorSpeed={0.03}
+            autoAnimate={true}
+            particleVariance={0.8}
+            pulseSpeed={1.8}
+            particleShape="capsule"
+            fieldStrength={10}
+            ambient={isDark ? 0.2 : 0.28}
+            interactive={true}
+            clickBurst={false}
+            lightMode={!isDark}
+            opacity={isDark ? 0.45 : 0.48}
+            maxDevicePixelRatio={1.5}
+          />
+        </div>
 
-            {/* Bottom-Right Wave Line Gradient */}
-            <linearGradient id="waveBottomRightGrad" x1="100%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#9333ea" stopOpacity="0.70" />
-              <stop offset="35%" stopColor="#a855f7" stopOpacity="0.45" />
-              <stop offset="70%" stopColor="#818cf8" stopOpacity="0.30" />
-              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
-            </linearGradient>
-
-            {/* PCB Trace Gradient */}
-            <linearGradient id="pcbTraceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#c084fc" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#818cf8" stopOpacity="0.15" />
-            </linearGradient>
-
-            {/* Keyframe animation inline styles for floating waves */}
-            <style>{`
-              @keyframes floatSlow {
-                0%, 100% { transform: translateY(0px); }
-                50% { transform: translateY(-8px); }
-              }
-            `}</style>
-          </defs>
-
-          {/* ── A. FLOWING DATA WAVE LINES (Top-Left Corner) ───────────────── */}
-          <g opacity="0.85">
-            <path
-              d="M -120 40 Q 150 120, 320 280 T 600 520"
-              stroke="url(#waveTopLeftGrad)"
-              strokeWidth="1.8"
-              fill="none"
-            />
-            <path
-              d="M -100 80 Q 170 160, 350 320 T 640 560"
-              stroke="url(#waveTopLeftGrad)"
-              strokeWidth="1.2"
-              strokeDasharray="4 4"
-              fill="none"
-            />
-            <path
-              d="M -80 120 Q 190 200, 380 360 T 680 600"
-              stroke="url(#waveTopLeftGrad)"
-              strokeWidth="1"
-              fill="none"
-            />
-            <path
-              d="M -60 160 Q 210 240, 410 400 T 720 640"
-              stroke="url(#waveTopLeftGrad)"
-              strokeWidth="0.8"
-              strokeOpacity="0.6"
-              fill="none"
-            />
-          </g>
-
-          {/* ── B. FLOWING DATA WAVE LINES (Bottom-Right Corner) ───────────── */}
-          <g opacity="0.85">
-            <path
-              d="M 1560 860 Q 1290 780, 1120 620 T 840 380"
-              stroke="url(#waveBottomRightGrad)"
-              strokeWidth="2"
-              fill="none"
-            />
-            <path
-              d="M 1540 820 Q 1270 740, 1090 580 T 800 340"
-              stroke="url(#waveBottomRightGrad)"
-              strokeWidth="1.2"
-              strokeDasharray="5 5"
-              fill="none"
-            />
-            <path
-              d="M 1520 780 Q 1250 700, 1060 540 T 760 300"
-              stroke="url(#waveBottomRightGrad)"
-              strokeWidth="1"
-              fill="none"
-            />
-            <path
-              d="M 1500 740 Q 1230 660, 1030 500 T 720 260"
-              stroke="url(#waveBottomRightGrad)"
-              strokeWidth="0.7"
-              strokeOpacity="0.5"
-              fill="none"
-            />
-          </g>
-
-          {/* ── C. PCB CIRCUIT TRACE LINES & CONNECTION NODES ─────────────── */}
-          {/* Top-Left Circuit Traces */}
-          <g stroke="url(#pcbTraceGrad)" strokeWidth="1.2" fill="none">
-            <path d="M 60 140 H 220 L 280 200 V 290" />
-            <path d="M 120 90 H 260 L 330 160 H 420" />
-            <path d="M 180 340 V 240 L 240 180" />
-          </g>
-
-          {/* Top-Left Node Dots */}
-          <g fill="#c084fc">
-            <circle cx="220" cy="140" r="3" />
-            <circle cx="280" cy="200" r="2.5" />
-            <circle cx="290" cy="290" r="3.5" />
-            <circle cx="420" cy="160" r="3" />
-            <circle cx="180" cy="340" r="2.5" />
-          </g>
-
-          {/* Bottom-Right Circuit Traces */}
-          <g stroke="url(#pcbTraceGrad)" strokeWidth="1.2" fill="none">
-            <path d="M 1380 760 H 1220 L 1160 700 V 610" />
-            <path d="M 1320 810 H 1180 L 1110 740 H 1020" />
-            <path d="M 1260 560 V 660 L 1200 720" />
-          </g>
-
-          {/* Bottom-Right Node Dots */}
-          <g fill="#a855f7">
-            <circle cx="1220" cy="760" r="3" />
-            <circle cx="1160" cy="700" r="2.5" />
-            <circle cx="1160" cy="610" r="3.5" />
-            <circle cx="1020" cy="740" r="3" />
-            <circle cx="1260" cy="560" r="2.5" />
-          </g>
-
-          {/* ── D. DOT MATRIX CLUSTERS ─────────────────────────────────────── */}
-          {/* Top-Left Dot Matrix (4x4) */}
-          <g fill="#a855f7" opacity="0.35">
-            {[0, 1, 2, 3].map((row) =>
-              [0, 1, 2, 3].map((col) => (
-                <circle key={`tl-${row}-${col}`} cx={130 + col * 12} cy={130 + row * 12} r="1.5" />
-              ))
-            )}
-          </g>
-
-          {/* Top-Right Dot Matrix (3x3) */}
-          <g fill="#818cf8" opacity="0.30">
-            {[0, 1, 2].map((row) =>
-              [0, 1, 2].map((col) => (
-                <circle key={`tr-${row}-${col}`} cx={1240 + col * 14} cy={220 + row * 14} r="1.5" />
-              ))
-            )}
-          </g>
-
-          {/* Bottom-Left Dot Matrix (4x4) */}
-          <g fill="#60a5fa" opacity="0.30">
-            {[0, 1, 2, 3].map((row) =>
-              [0, 1, 2, 3].map((col) => (
-                <circle key={`bl-${row}-${col}`} cx={200 + col * 12} cy={720 + row * 12} r="1.5" />
-              ))
-            )}
-          </g>
-
-          {/* Bottom-Right Dot Matrix (4x4) */}
-          <g fill="#a855f7" opacity="0.35">
-            {[0, 1, 2, 3].map((row) =>
-              [0, 1, 2, 3].map((col) => (
-                <circle key={`br-${row}-${col}`} cx={1270 + col * 12} cy={740 + row * 12} r="1.5" />
-              ))
-            )}
-          </g>
-
-          {/* ── E. TECH MICRO PARTICLES ──────────────────────────────────────── */}
-          {/* Micro Ambient Particles */}
-          <circle cx="280" cy="90" r="1.5" fill="#e9d5ff" opacity="0.6" />
-          <circle cx="450" cy="220" r="1.5" fill="#c084fc" opacity="0.5" />
-          <circle cx="1150" cy="140" r="1.5" fill="#a855f7" opacity="0.5" />
-          <circle cx="980" cy="800" r="1.5" fill="#818cf8" opacity="0.6" />
-          <circle cx="1350" cy="680" r="1.5" fill="#e9d5ff" opacity="0.5" />
-        </svg>
+        {/* 3. Subtle Black/White Architectural Depth Kiss with Minimal Brand Perimeter */}
+        <div
+          className="absolute inset-x-0 top-0 h-[420px] dark:hidden"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 45% at 50% 0%, rgba(57, 33, 139, 0.04) 0%, rgba(40, 120, 213, 0.025) 45%, transparent 75%)",
+          }}
+        />
+        <div
+          className="hidden dark:block absolute inset-x-0 top-0 h-[480px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 45% at 50% 0%, rgba(57, 33, 139, 0.18) 0%, rgba(181, 43, 210, 0.05) 42%, transparent 75%)",
+          }}
+        />
       </div>
 
-      {/* ── Main Page Content Container ─────────────────────────────────────── */}
-      <div className="relative z-10">
-        {children}
-      </div>
+      {/* ── Main Page Content Container ──────────────────────────────────────── */}
+      <div className="relative z-10">{children}</div>
     </div>
   );
 });

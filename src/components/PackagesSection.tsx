@@ -1,7 +1,25 @@
 import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Star, MessageCircle, ArrowRight } from "lucide-react";
+import {
+  Check,
+  Star,
+  MessageCircle,
+  ArrowRight,
+  PenTool,
+  Layers,
+  Gem,
+  TrendingUp,
+  Crown,
+  Compass,
+  Zap,
+  ShieldCheck,
+  ShoppingBag,
+  Award,
+  Building2,
+  Info,
+  type LucideIcon,
+} from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import ScrollReveal from "./ScrollReveal";
 
@@ -11,7 +29,7 @@ type LangKey = "ar" | "en" | "zh";
 interface PackageData {
   id: string;
   category: "design" | "web" | "store";
-  icon: string;
+  icon: LucideIcon;
   name: { ar: string; en: string; zh: string };
   desc: { ar: string; en: string; zh: string };
   price: string;
@@ -28,7 +46,7 @@ const packagesData: PackageData[] = [
   {
     id: "design-single",
     category: "design",
-    icon: "🎨",
+    icon: PenTool,
     name: {
       ar: "باقة التصميم المفردة",
       en: "Single Design Package",
@@ -52,7 +70,7 @@ const packagesData: PackageData[] = [
   {
     id: "design-double",
     category: "design",
-    icon: "✨",
+    icon: Layers,
     name: {
       ar: "باقة التصميم المزدوجة",
       en: "Double Design Package",
@@ -76,7 +94,7 @@ const packagesData: PackageData[] = [
   {
     id: "design-basic",
     category: "design",
-    icon: "💎",
+    icon: Gem,
     name: {
       ar: "الباقة الأساسية",
       en: "Basic Package",
@@ -100,7 +118,7 @@ const packagesData: PackageData[] = [
   {
     id: "design-advanced",
     category: "design",
-    icon: "🔥",
+    icon: TrendingUp,
     name: {
       ar: "الباقة المتقدمة",
       en: "Advanced Package",
@@ -114,7 +132,7 @@ const packagesData: PackageData[] = [
     price: "45,000",
     oldPrice: "55,000",
     currency: { ar: "ريال يمني", en: "YER", zh: "YER" },
-    badge: { ar: "الأكثر طلباً 🔥", en: "Most Popular 🔥", zh: "最受欢迎 🔥" },
+    badge: { ar: "الأكثر طلباً", en: "Most Popular", zh: "最受欢迎" },
     badgeType: "popular",
     features: [
       { ar: "12 تصميم + 1 تصميم مجاني", en: "12 Designs + 1 Free", zh: "12 个设计 + 1 个免费" },
@@ -129,7 +147,7 @@ const packagesData: PackageData[] = [
   {
     id: "design-ultimate",
     category: "design",
-    icon: "👑",
+    icon: Crown,
     name: {
       ar: "الباقة النهائية (Ultimate)",
       en: "Ultimate Package",
@@ -159,7 +177,7 @@ const packagesData: PackageData[] = [
   {
     id: "web-start",
     category: "web",
-    icon: "🚀",
+    icon: Compass,
     name: {
       ar: "انطلاقة الويب (Start)",
       en: "Start Web",
@@ -171,7 +189,7 @@ const packagesData: PackageData[] = [
       zh: "初创公司和小微企业的理想之选。"
     },
     price: "149",
-    currency: { ar: "$", en: "$", zh: "$" },
+    currency: { ar: "USD", en: "USD", zh: "USD" },
     features: [
       { ar: "صفحة هبوط احترافية (Landing Page)", en: "Professional Landing Page", zh: "专业落地页" },
       { ar: "ربط وتكامل مع واتساب", en: "WhatsApp Integration", zh: "整合 WhatsApp" },
@@ -186,7 +204,7 @@ const packagesData: PackageData[] = [
   {
     id: "web-pro",
     category: "web",
-    icon: "⚡",
+    icon: Zap,
     name: {
       ar: "الويب الاحترافي (Pro)",
       en: "Pro Web",
@@ -195,11 +213,11 @@ const packagesData: PackageData[] = [
     desc: {
       ar: "حل احترافي متوازن للشركات والمشاريع المتنامية.",
       en: "Balanced professional solution for companies and growing businesses.",
-      zh: "针对公司 and 成长型企业的平衡专业解决方案。"
+      zh: "针对公司和成长型企业的平衡专业解决方案。"
     },
     price: "249",
-    currency: { ar: "$", en: "$", zh: "$" },
-    badge: { ar: "الأكثر طلباً 🔥", en: "Most Popular 🔥", zh: "最受欢迎 🔥" },
+    currency: { ar: "USD", en: "USD", zh: "USD" },
+    badge: { ar: "الأكثر طلباً", en: "Most Popular", zh: "最受欢迎" },
     badgeType: "popular",
     features: [
       { ar: "جميع ميزات باقة انطلاقة الويب", en: "Everything in Start Web", zh: "包含 Web 基础版的所有内容" },
@@ -216,7 +234,7 @@ const packagesData: PackageData[] = [
   {
     id: "web-elite",
     category: "web",
-    icon: "👑",
+    icon: ShieldCheck,
     name: {
       ar: "الويب الممتاز (Elite)",
       en: "Elite Web",
@@ -228,7 +246,7 @@ const packagesData: PackageData[] = [
       zh: "为品牌和先进企业量身打造的顶级网页体验。"
     },
     price: "399",
-    currency: { ar: "$", en: "$", zh: "$" },
+    currency: { ar: "USD", en: "USD", zh: "USD" },
     features: [
       { ar: "جميع ميزات باقة الويب الاحترافي", en: "Everything in Pro Web", zh: "包含 Web 专业版的所有内容" },
       { ar: "تصميم واجهات UI/UX احترافي ومبتكر", en: "Professional UI/UX", zh: "专业且深度的 UI/UX 设计" },
@@ -247,7 +265,7 @@ const packagesData: PackageData[] = [
   {
     id: "store-start",
     category: "store",
-    icon: "🛍️",
+    icon: ShoppingBag,
     name: {
       ar: "انطلاقة المتجر (Start)",
       en: "Store Start",
@@ -259,7 +277,7 @@ const packagesData: PackageData[] = [
       zh: "开启电子商务的理想起点。"
     },
     price: "299",
-    currency: { ar: "$", en: "$", zh: "$" },
+    currency: { ar: "USD", en: "USD", zh: "USD" },
     features: [
       { ar: "متجر إلكتروني متكامل", en: "Full Online Store", zh: "完整独立的电子商务网站" },
       { ar: "لوحة تحكم لإدارة المنتجات والطلبات", en: "Product Management", zh: "商品与品类轻松管理" },
@@ -275,7 +293,7 @@ const packagesData: PackageData[] = [
   {
     id: "store-pro",
     category: "store",
-    icon: "⭐",
+    icon: Award,
     name: {
       ar: "المتجر الاحترافي (Pro)",
       en: "Store Pro",
@@ -287,8 +305,8 @@ const packagesData: PackageData[] = [
       zh: "助力在线商店规模化增长的优化方案。"
     },
     price: "499",
-    currency: { ar: "$", en: "$", zh: "$" },
-    badge: { ar: "الأكثر مبيعاً ⭐", en: "Best Seller ⭐", zh: "畅销热卖 ⭐" },
+    currency: { ar: "USD", en: "USD", zh: "USD" },
+    badge: { ar: "الأكثر مبيعاً", en: "Best Seller", zh: "畅销热卖" },
     badgeType: "bestseller",
     features: [
       { ar: "جميع ميزات باقة انطلاقة المتجر", en: "Everything in Store Start", zh: "包含商城 Entry的所有功能" },
@@ -305,7 +323,7 @@ const packagesData: PackageData[] = [
   {
     id: "store-elite",
     category: "store",
-    icon: "💎",
+    icon: Building2,
     name: {
       ar: "المتجر الممتاز (Elite)",
       en: "Store Elite",
@@ -317,7 +335,7 @@ const packagesData: PackageData[] = [
       zh: "为品牌打造的高级全渠道电商生态系统。"
     },
     price: "799",
-    currency: { ar: "$", en: "$", zh: "$" },
+    currency: { ar: "USD", en: "USD", zh: "USD" },
     features: [
       { ar: "جميع ميزات باقة المتجر الاحترافي", en: "Everything in Store Pro", zh: "包含商城 Pro的所有功能" },
       { ar: "تصميم متجر إلكتروني راقي ومخصص بالكامل", en: "Premium Store Design", zh: "品牌定制的高端视觉独立站设计" },
@@ -337,36 +355,26 @@ const packagesData: PackageData[] = [
 // ================= SUB-COMPONENTS =================
 
 // 1. Badge Component
-const Badge = ({ text, type }: { text: string; type?: "popular" | "bestseller" }) => {
-  const gradientClass = type === "bestseller" 
-    ? "bg-gradient-to-r from-amber-500 to-orange-500" 
-    : "gradient-purple";
-
+const Badge = ({ text }: { text: string; type?: "popular" | "bestseller" }) => {
   return (
-    <motion.span
-      initial={{ scale: 0.9, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-white shadow-lg ${gradientClass} border border-white/10`}
-    >
-      <Star className="w-3.5 h-3.5 fill-current text-white text-2xs" />
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-[#39218B] text-white border border-[#B52BD2]/25">
+      <Star className="w-3.5 h-3.5" strokeWidth={1.5} />
       <span>{text}</span>
-    </motion.span>
+    </span>
   );
 };
 
 // 2. FeatureList Component
 const FeatureList = ({ features, lang }: { features: { ar: string; en: string; zh: string }[]; lang: LangKey }) => {
   return (
-    <ul className="space-y-3 my-5 flex-1">
+    <ul className="space-y-2.5 my-5 flex-1">
       {features.map((feature, i) => (
         <li
           key={i}
-          className="flex items-start gap-2.5 text-sm text-foreground/80 dark:text-foreground/90 font-medium"
+          className="flex items-start gap-2.5 text-sm text-foreground/90"
         >
-          <div className="rounded-full p-0.5 bg-primary/10 dark:bg-primary/20 shrink-0 mt-0.5">
-            <Check className="w-3.5 h-3.5 text-primary" />
-          </div>
-          <span className="leading-tight text-start">{feature[lang]}</span>
+          <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
+          <span className="leading-snug text-start">{feature[lang]}</span>
         </li>
       ))}
     </ul>
@@ -376,38 +384,31 @@ const FeatureList = ({ features, lang }: { features: { ar: string; en: string; z
 // 3. PricingHeader Component
 const PricingHeader = ({ lang, isDedicatedPage }: { lang: LangKey; isDedicatedPage: boolean }) => {
   const title = lang === "ar" ? "باقاتنا والأسعار" : lang === "zh" ? "我们的套餐与价格" : "Our Packages & Pricing";
-  const subtitle = lang === "ar" 
-    ? "حلول رقمية احترافية مصممة لتنمية علامتك التجارية وأعمالك." 
-    : lang === "zh" 
-    ? "专为您的品牌和业务增长而设计的专业数字解决方案。" 
+  const subtitle = lang === "ar"
+    ? "حلول رقمية احترافية مصممة لتنمية علامتك التجارية وأعمالك."
+    : lang === "zh"
+    ? "专为您的品牌和业务增长而设计的专业数字解决方案。"
     : "Professional digital solutions designed to grow your brand and business.";
-  
+
   const badgeLabel = lang === "ar" ? "خطط الأسعار" : lang === "zh" ? "价格方案" : "Pricing Plans";
 
   return (
     <ScrollReveal>
       <div className="text-center mb-12 relative px-4">
-        <div className="absolute left-1/2 -top-12 -translate-x-1/2 w-64 h-64 bg-primary/10 blur-[90px] rounded-full pointer-events-none" />
-
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-flex items-center justify-center px-4 py-2 rounded-full glass border border-primary/20 text-xs font-bold text-primary mb-5"
-        >
+        <span className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg border border-border bg-card text-xs font-medium text-primary mb-4">
           {badgeLabel}
-        </motion.span>
+        </span>
 
         {isDedicatedPage ? (
-          <h1 className="text-2xl md:text-5.5xl font-black gradient-text mb-4 leading-tight tracking-tight">
+          <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
             {title}
           </h1>
         ) : (
-          <h2 className="text-2xl md:text-5.5xl font-black gradient-text mb-4 leading-tight tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
             {title}
           </h2>
         )}
-        <p className="text-muted-foreground text-sm md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+        <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
           {subtitle}
         </p>
       </div>
@@ -433,26 +434,20 @@ const FilterTabs = ({
   ];
 
   return (
-    <div className="w-full overflow-x-auto scrollbar-none mb-12 px-4">
-      <div className="flex justify-start md:justify-center items-center gap-2 p-1 py-1.5 min-w-max md:min-w-0 md:max-w-max mx-auto rounded-2xl glass border border-border/40">
+    <div className="w-full overflow-x-auto scrollbar-none mb-10 px-4">
+      <div className="flex justify-start md:justify-center items-center gap-1.5 p-1.5 min-w-max md:min-w-0 md:max-w-max mx-auto rounded-xl bg-card border border-border">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`relative px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition-colors duration-300 whitespace-nowrap shrink-0 ${
-                isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+              className={`relative h-9 px-4 rounded-lg text-xs md:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                isActive ? "bg-[#39218B] text-white" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {isActive && (
-                <motion.div
-                  layoutId="activeTabIndicator"
-                  className="absolute inset-0 rounded-xl gradient-purple shadow-[0_0_20px_hsl(var(--neon-purple)/0.35)]"
-                  transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                />
-              )}
-              <span className="relative z-10">{tab.label[lang]}</span>
+              {tab.label[lang]}
             </button>
           );
         })}
@@ -463,6 +458,7 @@ const FilterTabs = ({
 
 // 5. PackageCard Component
 const PackageCard = ({ pkg, lang }: { pkg: PackageData; lang: LangKey }) => {
+  const Icon = pkg.icon;
 
   const sendWhatsApp = () => {
     const currencyName = pkg.currency[lang];
@@ -476,114 +472,70 @@ const PackageCard = ({ pkg, lang }: { pkg: PackageData; lang: LangKey }) => {
   };
 
   const ctaLabel = lang === "ar" ? "اطلب هذه الباقة الآن" : lang === "zh" ? "立即订购此套餐" : "Order This Package Now";
-
-  const isAdvanced = pkg.cardStyle === "advanced";
-  const isProWeb = pkg.cardStyle === "proweb";
-  const isStorePro = pkg.cardStyle === "storepro";
-  const isFeatured = isAdvanced || isProWeb || isStorePro;
-
-  // Outer container border classes for uniform layout matching
-  let borderBgClass = "bg-border/30 dark:bg-border/20";
-  if (isAdvanced) {
-    borderBgClass = "bg-transparent";
-  } else if (isProWeb) {
-    borderBgClass = "bg-gradient-to-b from-primary/50 via-accent/30 to-transparent";
-  } else if (isStorePro) {
-    borderBgClass = "bg-gradient-to-b from-accent/50 via-primary/30 to-transparent";
-  }
-
-  // Inner background styles
-  let innerBgClass = "bg-card/75 dark:bg-card/45";
-  if (isFeatured) {
-    innerBgClass = "bg-card/90 dark:bg-[#070b1a]/90 backdrop-blur-xl shadow-lg";
-  }
-
-  // Pure CSS pulsing neon glow for Store Pro to prevent state re-renders
-  const glowShadow = isStorePro
-    ? "shadow-[0_0_30px_hsl(var(--neon-purple)/0.25)] border border-primary/40"
-    : "";
+  const isFeatured = pkg.cardStyle !== "default";
+  const isUsd = pkg.currency.en === "USD";
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.4 }}
-      whileHover={{
-        scale: isAdvanced ? 1.03 : 1.02,
-        y: isFeatured ? -12 : -6,
-        boxShadow: isFeatured
-          ? "0 20px 40px rgba(168, 85, 247, 0.25)"
-          : "0 10px 25px rgba(0, 0, 0, 0.2)",
-      }}
-      className={`relative rounded-2xl flex flex-col justify-between overflow-hidden cursor-default transition-all duration-300 p-[1.5px] h-full ${
-        isAdvanced ? "lg:scale-[1.03] z-10" : ""
-      } ${borderBgClass} ${glowShadow}`}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.25 }}
+      className={`relative rounded-2xl border bg-card overflow-hidden flex flex-col justify-between h-full transition-colors ${
+        isFeatured
+          ? "border-[#39218B]/60 dark:border-[#B52BD2]/45"
+          : "border-border hover:border-[#39218B]/40 dark:hover:border-[#2878D5]/50"
+      }`}
     >
-      {/* 1. Rotating Conic border gradient animation for Advanced Design Package */}
-      {isAdvanced && (
-        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
-          <motion.div
-            className="absolute inset-[-120%] bg-[conic-gradient(from_0deg,transparent_30%,hsl(var(--primary))_50%,hsl(var(--accent))_70%,transparent_100%)]"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-          />
-        </div>
+      {/* Clean top highlight strip for featured packages */}
+      {isFeatured && (
+        <div className="h-1 w-full bg-[#39218B] dark:bg-[#B52BD2]" />
       )}
 
-      {/* Actual inner card content container */}
-      <div className={`relative z-10 rounded-[15px] p-5 md:p-6 h-full w-full flex flex-col justify-between transition-colors duration-300 ${innerBgClass}`}>
-        
-        {/* Floating wrapper for Pro Web. Separating continuous y-axis float from hover lifts prevents animation fight lag */}
-        <motion.div
-          className="flex-1 flex flex-col justify-between"
-          animate={isProWeb ? { y: [0, -6, 0] } : {}}
-          transition={isProWeb ? { duration: 5, repeat: Infinity, ease: "easeInOut" } : {}}
-        >
+      <div className="p-6 h-full w-full flex flex-col justify-between">
+        <div className="flex-1 flex flex-col justify-between">
           <div>
             {/* Top Row: Icon and Badge */}
-            <div className="flex justify-between items-start mb-5">
-              <div className="text-4xl bg-primary/10 rounded-xl w-14 h-14 flex items-center justify-center border border-primary/20">
-                {pkg.icon}
+            <div className="flex justify-between items-start gap-3 mb-5">
+              <div className="w-11 h-11 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center shrink-0">
+                <Icon className="w-5 h-5" strokeWidth={1.5} />
               </div>
-              {pkg.badge && (
-                <Badge text={pkg.badge[lang]} type={pkg.badgeType} />
-              )}
+              {pkg.badge && <Badge text={pkg.badge[lang]} type={pkg.badgeType} />}
             </div>
 
             {/* Name & Description */}
-            <h3 className="text-xl md:text-2xl font-black text-foreground mb-2 text-start">
+            <h3 className="text-xl font-bold text-foreground mb-2 text-start">
               {pkg.name[lang]}
             </h3>
-            <p className="text-xs md:text-sm text-muted-foreground mb-6 text-start leading-relaxed h-12 line-clamp-2">
+            <p className="text-sm text-muted-foreground mb-5 text-start leading-relaxed min-h-[2.75rem] line-clamp-2">
               {pkg.desc[lang]}
             </p>
 
             {/* Price Container */}
-            <div className="pt-5 border-t border-border/30 mb-6 flex flex-col items-start">
+            <div className="pt-4 border-t border-border mb-5 flex flex-col items-start">
               {pkg.oldPrice && (
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs md:text-sm line-through text-muted-foreground/60 decoration-destructive/70 decoration-2">
+                  <span className="text-xs font-mono tabular-nums line-through text-muted-foreground" dir="ltr">
                     {pkg.oldPrice} {pkg.currency[lang]}
                   </span>
-                  <span className="text-2xs font-bold text-destructive px-1.5 py-0.5 rounded bg-destructive/10">
+                  <span className="text-[11px] font-medium text-destructive px-1.5 py-0.5 rounded bg-destructive/10">
                     {lang === "ar" ? "خصم" : lang === "zh" ? "特惠" : "SAVE"}
                   </span>
                 </div>
               )}
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-3xl md:text-4.5xl font-black text-foreground tracking-tight">
-                  {pkg.price}
+              <div className="flex items-baseline gap-2" dir="ltr">
+                <span className="text-3xl font-bold font-mono tabular-nums text-foreground">
+                  {isUsd ? `$${pkg.price}` : pkg.price}
                 </span>
-                <span className="text-xs md:text-sm font-bold text-primary">
+                <span className="text-xs font-medium text-primary">
                   {pkg.currency[lang]}
                 </span>
               </div>
             </div>
 
             {/* Features Header */}
-            <div className="text-2xs font-bold uppercase tracking-wider text-muted-foreground/80 mb-3 text-start">
+            <div className="text-xs font-semibold text-muted-foreground mb-3 text-start">
               {lang === "ar" ? "ماذا تشمل هذه الباقة؟" : lang === "zh" ? "套餐包含内容" : "What's included"}
             </div>
 
@@ -592,20 +544,18 @@ const PackageCard = ({ pkg, lang }: { pkg: PackageData; lang: LangKey }) => {
           </div>
 
           {/* Action Button */}
-          <div className="mt-6 pt-5 border-t border-border/30">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+          <div className="mt-6 pt-5 border-t border-border">
+            <button
+              type="button"
               onClick={sendWhatsApp}
-              className="w-full py-3 md:py-3.5 rounded-xl gradient-purple text-primary-foreground font-bold flex items-center justify-center gap-2.5 neon-glow hover:shadow-[0_0_35px_hsl(var(--neon-purple)/0.45)] transition-all duration-300 text-sm border border-white/10"
+              className="w-full h-11 rounded-xl bg-[#39218B] hover:bg-[#492BA8] text-white border border-[#2878D5]/25 font-medium flex items-center justify-center gap-2 transition-colors text-sm cursor-pointer"
             >
-              <MessageCircle className="w-4.5 h-4.5 fill-current" />
+              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
               <span>{ctaLabel}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </motion.button>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" strokeWidth={1.5} />
+            </button>
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </motion.div>
   );
@@ -623,9 +573,8 @@ const PackagesSection = ({ isHome = false }: PackagesSectionProps) => {
   const isDedicatedPage = location.pathname === "/packages" || !isHome;
   const [activeTab, setActiveTab] = useState("all");
 
-  // On home page, we only show 2 high-converting featured packages to optimize load times and DOM size.
   const featuredIds = ["web-pro", "store-pro"];
-  const displayPackages = isHome 
+  const displayPackages = isHome
     ? packagesData.filter((pkg) => featuredIds.includes(pkg.id))
     : packagesData.filter((pkg) => {
         if (activeTab === "all") return true;
@@ -639,24 +588,7 @@ const PackagesSection = ({ isHome = false }: PackagesSectionProps) => {
     : "All packages are fully customizable according to your project requirements. Contact us to design the perfect solution for you.";
 
   return (
-    <section id="packages" className="py-14 md:py-32 px-4 sm:px-6 md:px-12 relative overflow-hidden bg-transparent">
-      {/* Decorative Particle Grid Background */}
-      <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
-
-      {/* Decorative Glow Orbs (Static radial-gradient for zero paint overhead) */}
-      <div 
-        className="absolute top-1/4 start-0 w-[450px] h-[450px] rounded-full pointer-events-none" 
-        style={{
-          background: "radial-gradient(circle, hsl(var(--primary) / 0.05) 0%, transparent 70%)"
-        }}
-      />
-      <div 
-        className="absolute bottom-1/4 end-0 w-[350px] h-[350px] rounded-full pointer-events-none" 
-        style={{
-          background: "radial-gradient(circle, hsl(var(--accent) / 0.05) 0%, transparent 70%)"
-        }}
-      />
-
+    <section id="packages" className="section-padding relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto relative z-10">
         <PricingHeader lang={lang as LangKey} isDedicatedPage={isDedicatedPage} />
 
@@ -664,12 +596,11 @@ const PackagesSection = ({ isHome = false }: PackagesSectionProps) => {
           <FilterTabs activeTab={activeTab} setActiveTab={setActiveTab} lang={lang as LangKey} />
         )}
 
-        {/* Dynamic Grid list of package cards with items-stretch to align card heights */}
-        <motion.div 
+        <motion.div
           layout
-          className={`grid gap-6 md:gap-8 items-stretch ${
-            isHome 
-              ? "grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto" 
+          className={`grid gap-6 items-stretch ${
+            isHome
+              ? "grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto"
               : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           }`}
         >
@@ -682,28 +613,29 @@ const PackagesSection = ({ isHome = false }: PackagesSectionProps) => {
 
         {isHome && (
           <ScrollReveal delay={0.1}>
-            <div className="flex justify-center mt-12">
+            <div className="flex justify-center mt-10">
               <Link
                 to="/packages"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-primary to-accent hover:shadow-[0_12px_24px_rgba(139,92,246,0.3)] hover:opacity-98 transition-all scale-100 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg border border-white/10"
+                className="inline-flex items-center gap-2.5 h-11 px-6 rounded-xl font-medium text-sm text-white bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors cursor-pointer"
               >
                 <span>
-                  {lang === "ar" 
-                    ? "عرض جميع الباقات والأسعار" 
-                    : lang === "zh" 
-                    ? "查看所有套餐与价格" 
+                  {lang === "ar"
+                    ? "عرض جميع الباقات والأسعار"
+                    : lang === "zh"
+                    ? "查看所有套餐与价格"
                     : "View All Packages & Pricing"}
                 </span>
-                <ArrowRight className="w-5 h-5 rtl:rotate-180" />
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" strokeWidth={1.5} />
               </Link>
             </div>
           </ScrollReveal>
         )}
 
-        <ScrollReveal delay={0.2}>
-          <p className="text-center text-xs md:text-sm font-semibold text-foreground/80 mt-14 max-w-2xl mx-auto p-4 md:p-5 rounded-2xl glass border border-primary/25 shadow-md">
-            ✨ {noteText}
-          </p>
+        <ScrollReveal delay={0.15}>
+          <div className="flex items-center justify-center gap-2.5 text-center text-xs md:text-sm font-medium text-muted-foreground mt-12 max-w-2xl mx-auto p-4 rounded-xl bg-card border border-border">
+            <Info className="w-4 h-4 text-primary shrink-0" strokeWidth={1.5} />
+            <p>{noteText}</p>
+          </div>
         </ScrollReveal>
       </div>
     </section>

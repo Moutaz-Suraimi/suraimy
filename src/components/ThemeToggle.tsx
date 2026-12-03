@@ -66,18 +66,18 @@ const ThemeToggle = () => {
   return (
     <motion.button
       onClick={toggle}
-      whileTap={{ scale: 0.9 }}
-      className="p-1.5 md:p-2.5 rounded-full md:rounded-lg glass neon-border text-foreground hover:text-primary transition-colors flex items-center justify-center shrink-0 w-8 h-8 md:w-auto md:h-auto"
+      whileTap={{ scale: 0.96 }}
+      className="h-9 w-9 rounded-xl bg-secondary/70 hover:bg-secondary border border-border text-foreground hover:text-primary transition-colors flex items-center justify-center shrink-0"
       aria-label="Toggle theme"
     >
       <motion.div
         key={isDark ? "moon" : "sun"}
-        initial={{ rotate: -90, opacity: 0 }}
+        initial={{ rotate: -45, opacity: 0 }}
         animate={{ rotate: 0, opacity: 1 }}
-        exit={{ rotate: 90, opacity: 0 }}
-        transition={{ duration: 0.3 }}
+        exit={{ rotate: 45, opacity: 0 }}
+        transition={{ duration: 0.2 }}
       >
-        {isDark ? <Moon className="w-4 h-4 md:w-4 md:h-4" /> : <Sun className="w-4 h-4 md:w-4 md:h-4" />}
+        {isDark ? <Moon className="w-4 h-4" strokeWidth={1.5} /> : <Sun className="w-4 h-4" strokeWidth={1.5} />}
       </motion.div>
     </motion.button>
   );

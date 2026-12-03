@@ -108,13 +108,13 @@ export default function InstallPWA() {
     return null;
   }
 
-  // Localized texts
+  // Localized texts (zero emoji slop)
   const titleText =
     lang === "ar"
-      ? "ثبّت Suriix كتطبيق ✨"
+      ? "ثبّت Suriix كتطبيق"
       : lang === "zh"
-      ? "安装 Suriix 应用 ✨"
-      : "Install Suriix App ✨";
+      ? "安装 Suriix 应用"
+      : "Install Suriix App";
 
   const subtitleText =
     lang === "ar"
@@ -202,35 +202,19 @@ export default function InstallPWA() {
           )}
         </AnimatePresence>
 
-        {/* --- Single Subtle Glow Pulse Ring (Runs once after entry) --- */}
-        <AnimatePresence>
-          {!hasPulsed && (
-            <motion.span
-              initial={{ scale: 1, opacity: 0.6 }}
-              animate={{ scale: 1.6, opacity: 0 }}
-              transition={{ duration: 1.4, ease: "easeOut" }}
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 blur-sm pointer-events-none"
-            />
-          )}
-        </AnimatePresence>
-
         {/* --- Main Floating Suriix Logo Trigger Icon --- */}
         <button
           onClick={handleInstallClick}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           aria-label={titleText}
-          className="relative group p-[2px] rounded-full cursor-pointer overflow-hidden shadow-lg transition-all duration-300
-            bg-gradient-to-tr from-purple-600 via-indigo-500 to-purple-400
-            hover:shadow-purple-500/30 hover:shadow-xl active:scale-95"
+          className="relative group p-1.5 rounded-xl cursor-pointer overflow-hidden border border-border bg-card shadow-lg transition-colors duration-200 hover:border-primary/40 active:scale-95"
         >
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-1.5 flex items-center justify-center transition-colors
-            bg-white/90 backdrop-blur-md dark:bg-[#0d0d1a]/90"
-          >
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden flex items-center justify-center bg-secondary">
             <img
               src="/favicon-192x192.png"
               alt="Suriix App Icon"
-              className="w-full h-full object-cover rounded-full group-hover:rotate-6 transition-transform duration-300 pointer-events-none"
+              className="w-full h-full object-cover pointer-events-none"
             />
           </div>
         </button>

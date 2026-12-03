@@ -109,9 +109,9 @@ const ChatbotWidget = () => {
       lower.includes("作品")
     ) {
       if (currentLang === "ar") {
-        return `سعيد باهتمامك برؤية أعمالنا! 🎨\nفي Suriix، قمنا بتنفيذ هويات رقمية ومواقع استثنائية لشركات في هولندا والسعودية واليمن والخليج، وحققنا لعملائنا معدلات تحويل مبيعات مرتفعة (تصل إلى +340%).\n\nتفضل بتصفح قسم 'أعمالنا' بالصفحة، أو أخبرني عن نشاطك التجاري لأرسل لك نماذج مشاريع مشابهة لمجالك عبر واتساب فوراً 📲`;
+        return `سعيد باهتمامك برؤية أعمالنا.\nفي Suriix، قمنا بتنفيذ هويات رقمية ومواقع ومتاجر إلكترونية لعملاء في هولندا والسعودية واليمن والخليج.\n\nتفضل بتصفح قسم 'أعمالنا' في الموقع، أو أخبرني عن نشاطك التجاري لأرسل لك نماذج مشاريع مشابهة لمجالك عبر واتساب.`;
       }
-      return `Delighted by your interest in our portfolio! 🎨\nAt Suriix, we have crafted custom digital platforms for clients in Europe & the Middle East with exceptional growth rates (up to 340% sales increase).\n\nBrowse our Portfolio section on the site, or tell me your industry and I'll send relevant live samples to your WhatsApp!`;
+      return `Delighted by your interest in our portfolio.\nAt Suriix, we have built custom digital platforms, brand identities, and e-commerce stores for clients in Europe and the Middle East.\n\nBrowse our Portfolio section on the site, or tell me your industry and I'll share relevant samples via WhatsApp.`;
     }
 
     if (
@@ -252,16 +252,15 @@ const ChatbotWidget = () => {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
             onClick={handleOpen}
-            className="fixed bottom-6 z-50 w-14 h-14 rounded-full gradient-purple text-primary-foreground flex items-center justify-center neon-glow-strong cursor-pointer"
+            aria-label="Open Suriix Assistant"
+            className="fixed bottom-6 z-50 w-12 h-12 rounded-2xl bg-[#39218B] text-white border border-border/40 shadow-lg hover:bg-[#492BA8] flex items-center justify-center cursor-pointer transition-colors"
             style={{ [isRtl ? "left" : "right"]: "1.5rem" }}
           >
-            <MessageCircle className="w-6 h-6" />
-            {/* Pulse indicator */}
-            <span className={`absolute -top-1 ${isRtl ? "-left-1" : "-right-1"} w-4 h-4 rounded-full bg-accent animate-ping`} />
-            <span className={`absolute -top-1 ${isRtl ? "-left-1" : "-right-1"} w-4 h-4 rounded-full bg-accent`} />
+            <MessageCircle className="w-6 h-6" strokeWidth={1.5} />
+            <span className={`absolute -top-1 ${isRtl ? "-left-1" : "-right-1"} w-3 h-3 rounded-full bg-accent border-2 border-background`} />
           </motion.button>
         )}
       </AnimatePresence>
@@ -270,34 +269,35 @@ const ChatbotWidget = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.9 }}
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.9 }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed bottom-6 z-50 w-[340px] max-h-[500px] flex flex-col glass-strong rounded-2xl neon-border overflow-hidden shadow-2xl"
+            exit={{ opacity: 0, y: 20, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-6 z-50 w-[340px] max-h-[500px] flex flex-col bg-card border border-border rounded-2xl overflow-hidden shadow-2xl"
             style={{ [isRtl ? "left" : "right"]: "1.5rem" }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-border/30 gradient-purple">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-primary-foreground/20 flex items-center justify-center">
-                  <Headset className="w-4 h-4 text-primary-foreground" />
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border/30 bg-[#39218B] text-white">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
+                  <Headset className="w-4 h-4 text-white" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-primary-foreground">
+                  <p className="text-sm font-semibold text-white">
                     {lang === 'ar' ? 'مستشار المبيعات | Suriix' : lang === 'zh' ? '销售经理 | Suriix' : 'Sales Manager | Suriix'}
                   </p>
-                  <p className="text-[10px] text-primary-foreground/70 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
+                  <p className="text-[11px] text-white/75 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
                     {t("chatbot.online")}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-primary-foreground/10 transition-colors text-primary-foreground"
+                className="p-1.5 rounded-xl hover:bg-white/15 transition-colors text-white cursor-pointer"
+                aria-label="Close assistant"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
@@ -308,14 +308,14 @@ const ChatbotWidget = () => {
                   key={i}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 }}
+                  transition={{ delay: 0.03 }}
                   className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[85%] px-3 py-2 rounded-xl text-sm whitespace-pre-line ${
+                    className={`max-w-[85%] px-3.5 py-2.5 rounded-xl text-sm whitespace-pre-line ${
                       msg.role === "user"
-                        ? "bg-primary text-primary-foreground rounded-br-sm shadow-md"
-                        : "glass neon-border text-foreground rounded-bl-sm"
+                        ? "bg-[#39218B] text-white"
+                        : "bg-secondary border border-border text-foreground"
                     }`}
                   >
                     {msg.text}
@@ -328,8 +328,8 @@ const ChatbotWidget = () => {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex justify-start"
                 >
-                  <div className="px-3 py-2 rounded-xl glass neon-border text-foreground rounded-bl-sm">
-                    <Loader2 className="w-4 h-4 text-primary animate-spin" />
+                  <div className="px-3.5 py-2.5 rounded-xl bg-secondary border border-border text-foreground">
+                    <Loader2 className="w-4 h-4 text-primary animate-spin" strokeWidth={1.5} />
                   </div>
                 </motion.div>
               )}
@@ -337,12 +337,12 @@ const ChatbotWidget = () => {
             </div>
 
             {/* Quick action: Talk to Human */}
-            <div className="px-4 py-2 border-t border-border/20">
+            <div className="px-4 py-2 border-t border-border">
                <button 
                  onClick={() => window.open(`https://wa.me/${WHATSAPP_NUMBER}`, '_blank')}
-                 className="w-full py-2 text-xs font-semibold rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground flex items-center justify-center gap-2"
+                 className="w-full py-2 text-xs font-semibold rounded-xl bg-secondary hover:bg-secondary/80 border border-border transition-colors text-foreground flex items-center justify-center gap-2 cursor-pointer"
                >
-                 <MessageCircle className="w-3.5 h-3.5" />
+                 <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
                  {lang === 'ar' ? 'تحدث مع خبير حقيقي (واتساب)' : 'Talk to a human (WhatsApp)'}
                </button>
             </div>
@@ -355,7 +355,7 @@ const ChatbotWidget = () => {
                     <button
                       key={qr.key}
                       onClick={() => handleQuickReply(qr.key)}
-                      className="px-3 py-1.5 rounded-full text-xs glass neon-border text-primary hover:bg-primary/10 transition-colors"
+                      className="px-3 py-1.5 rounded-xl text-xs bg-secondary border border-border text-primary hover:border-primary/40 transition-colors cursor-pointer"
                     >
                       {t(qr.key)}
                     </button>
@@ -373,14 +373,15 @@ const ChatbotWidget = () => {
                   onKeyDown={(e) => e.key === "Enter" && handleSend()}
                   placeholder={t("chatbot.placeholder")}
                   disabled={isLoading}
-                  className="flex-1 px-3 py-2 rounded-xl bg-secondary/50 border border-border/50 text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/50 disabled:opacity-50"
+                  className="flex-1 px-3 py-2 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary disabled:opacity-50"
                 />
                 <button
                   onClick={handleSend}
                   disabled={isLoading}
-                  className="p-2 rounded-xl gradient-purple text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="p-2.5 rounded-xl bg-[#39218B] text-white hover:bg-[#492BA8] transition-colors disabled:opacity-50 cursor-pointer"
+                  aria-label="Send message"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4 rtl:-scale-x-100" strokeWidth={1.5} />
                 </button>
               </div>
             </div>

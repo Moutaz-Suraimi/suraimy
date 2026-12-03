@@ -1,20 +1,18 @@
 import React, { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { 
-  ArrowLeft, Globe, ShoppingCart, Bot, Palette, 
-  Megaphone, Search, ArrowUpRight, CheckCircle2 
+import {
+  Globe, ShoppingCart, Bot, Palette,
+  Megaphone, Search, ArrowUpRight, CheckCircle2
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import FooterSection from "@/components/FooterSection";
-import ThemeToggle from "@/components/ThemeToggle";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";
 
 const WHATSAPP_URL = "https://wa.me/967780930635";
 
 const Solutions = () => {
-  const { t, lang, setLang, langLabels, langOrder } = useLanguage();
-  const navigate = useNavigate();
+  const { lang } = useLanguage();
   const isRtl = lang === "ar";
 
   useEffect(() => {
@@ -332,43 +330,34 @@ const Solutions = () => {
   return (
     <div className="min-h-screen bg-transparent flex flex-col">
       <SEO />
-      {/* Floating Dark Pill Navbar */}
       <Navbar />
 
       {/* Main Container */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-6 pt-24 pb-12">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          {t("privacy.back")}
-        </Link>
-
+      <main className="flex-1 w-full max-w-5xl mx-auto px-6 pt-28 pb-16">
         {/* Hero Section */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold border border-primary/30 bg-primary/10 text-primary mb-4 uppercase tracking-widest">
-            {isRtl ? "خدمات ووكالة رقمية" : "PREMIUM AGENCY SOLUTIONS"}
+        <div className="text-center mb-14 max-w-3xl mx-auto">
+          <span className="inline-block px-3.5 py-1.5 rounded-lg text-xs font-medium border border-border bg-card text-primary mb-4">
+            {isRtl ? "حلول برمجية ورقمية" : "Software & Digital Solutions"}
           </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold gradient-text tracking-tight mb-6">
+          <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-5">
             {currentTexts.heroTitle}
           </h1>
-          <p className="text-muted-foreground text-base md:text-lg font-medium leading-relaxed">
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
             {currentTexts.heroSubtitle}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-primary to-accent hover:opacity-95 shadow-[0_8px_20px_rgba(139,92,246,0.25)] hover:shadow-primary/35 transition-all hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl font-medium text-sm text-white bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors cursor-pointer"
             >
-              {currentTexts.ctaStart}
-              <ArrowUpRight className="w-4 h-4" />
+              <span>{currentTexts.ctaStart}</span>
+              <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" strokeWidth={1.5} />
             </a>
             <Link
               to="/contact"
-              className="px-6 py-3.5 rounded-2xl font-bold text-sm border border-border/80 bg-secondary/50 text-foreground hover:bg-secondary/80 transition-all"
+              className="inline-flex items-center h-11 px-6 rounded-xl font-medium text-sm border border-border bg-card hover:bg-secondary text-foreground transition-colors"
             >
               {isRtl ? "احجز استشارة برمجية" : "Book Technical Consultation"}
             </Link>
@@ -376,67 +365,62 @@ const Solutions = () => {
         </div>
 
         {/* Detailed Solutions Section Showcase */}
-        <div className="space-y-12">
+        <div className="space-y-8">
           {solutionsList.map((sol, index) => {
             const IconComponent = sol.icon;
             return (
-              <div 
+              <div
                 key={index}
-                className="glass-strong rounded-[2.5rem] p-8 md:p-10 lg:p-12 shadow-xl neon-border relative overflow-hidden flex flex-col gap-8"
+                className="rounded-2xl border border-border bg-card p-6 md:p-10 flex flex-col gap-7"
               >
-                {/* Background ambient lighting per card */}
-                <div className={`absolute -top-24 -right-24 w-80 h-80 bg-gradient-to-br ${sol.color} opacity-[0.03] dark:opacity-[0.05] rounded-full blur-3xl pointer-events-none -z-10`} />
-
                 {/* Header of Service */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-border/30">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-border">
                   <div className="flex items-center gap-4 text-start">
-                    {/* Glowing rounded Icon box */}
-                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-tr ${sol.color} flex items-center justify-center text-white shrink-0 shadow-lg ${sol.shadow} shadow-purple-500/20`}>
-                      <IconComponent className="w-7 h-7" />
+                    <div className="w-11 h-11 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center shrink-0">
+                      <IconComponent className="w-5 h-5" strokeWidth={1.5} />
                     </div>
                     <div>
-                      <h2 className="text-2xl md:text-3xl font-extrabold text-foreground">
+                      <h2 className="text-xl md:text-2xl font-bold text-foreground">
                         {sol.title}
                       </h2>
-                      <span className="inline-block mt-1 px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-primary/10 text-primary border border-primary/20">
-                        {isRtl ? "حل احترافي" : "PROFESSIONAL SOLUTION"}
+                      <span className="inline-block mt-1 px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-secondary text-primary border border-border">
+                        {isRtl ? "حل احترافي" : "Professional Solution"}
                       </span>
                     </div>
                   </div>
-                  
+
                   {/* Whatsapp Quick Order CTA */}
                   <a
                     href={`${WHATSAPP_URL}?text=${encodeURIComponent(isRtl ? `مرحباً، أود الاستفسار عن خدمة: ${sol.title}` : `Hello, I'm interested in the service: ${sol.title}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-3 rounded-xl border border-border/60 hover:border-emerald-500/40 bg-secondary/30 hover:bg-emerald-500/5 text-sm font-semibold text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-all duration-300 cursor-pointer self-start md:self-auto"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-border bg-secondary/50 hover:bg-secondary text-sm font-medium text-foreground transition-colors cursor-pointer self-start md:self-auto"
                   >
-                    {currentTexts.ctaContact}
-                    <ArrowUpRight className="w-4 h-4" />
+                    <span>{currentTexts.ctaContact}</span>
+                    <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" strokeWidth={1.5} />
                   </a>
                 </div>
 
                 {/* Service structured detailed paragraphs */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Detailed descriptions */}
                   <div className="lg:col-span-7 space-y-4 text-start">
-                    <p className="text-muted-foreground leading-relaxed text-base md:text-lg font-medium">
+                    <p className="text-foreground leading-relaxed text-base font-medium">
                       {sol.desc1}
                     </p>
-                    <p className="text-muted-foreground/80 leading-relaxed text-sm md:text-base font-normal">
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
                       {sol.desc2}
                     </p>
 
                     {/* Bullet list of features */}
-                    <div className="pt-4 space-y-3">
-                      <h3 className="text-sm font-bold text-foreground uppercase tracking-wide">
+                    <div className="pt-3 space-y-2.5">
+                      <h3 className="text-sm font-semibold text-foreground">
                         {currentTexts.featuresTitle}
                       </h3>
-                      <ul className="space-y-2 text-sm text-muted-foreground font-medium">
+                      <ul className="space-y-2 text-sm text-muted-foreground">
                         {sol.features.map((feat: string, idx: number) => (
                           <li key={idx} className="flex items-start gap-2.5">
-                            <CheckCircle2 className="w-4.5 h-4.5 text-primary shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -445,16 +429,16 @@ const Solutions = () => {
                   </div>
 
                   {/* Sidebar of the solution: Tech Stack & Tools used */}
-                  <div className="lg:col-span-5 bg-secondary/15 dark:bg-secondary/40 border border-border/30 rounded-3xl p-6 flex flex-col gap-4 text-start self-stretch justify-between">
+                  <div className="lg:col-span-5 bg-secondary/40 border border-border rounded-xl p-5 flex flex-col gap-4 text-start self-stretch justify-between">
                     <div>
-                      <h3 className="text-sm font-bold text-foreground mb-3 tracking-wide">
+                      <h3 className="text-sm font-semibold text-foreground mb-3">
                         {currentTexts.techUsed}
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {sol.tech.map((tItem: string, idx: number) => (
-                          <span 
+                          <span
                             key={idx}
-                            className="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-border/60 bg-background/50 text-foreground"
+                            className="px-3 py-1 rounded-lg text-xs font-mono border border-border bg-card text-foreground"
                           >
                             {tItem}
                           </span>
@@ -462,53 +446,50 @@ const Solutions = () => {
                       </div>
                     </div>
 
-                    {/* Decorative trust badge */}
-                    <div className="border-t border-border/30 pt-4 flex items-center gap-3 mt-4 text-xs text-muted-foreground/80 font-semibold">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                    {/* Technical standard note */}
+                    <div className="border-t border-border pt-4 flex items-center gap-2.5 text-xs text-muted-foreground">
+                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0" strokeWidth={1.5} />
                       <span>
-                        {isRtl 
-                          ? "ضمان أداء عالي وسرعة فائقة متطابقة مع شروط جوجل." 
-                          : "Guaranteed high performance and dynamic SEO compliance."}
+                        {isRtl
+                          ? "بنية برمجية متوافقة مع معايير الأداء ومحركات البحث."
+                          : "Built to modern performance and technical SEO standards."}
                       </span>
                     </div>
                   </div>
-
                 </div>
-
               </div>
             );
           })}
         </div>
 
         {/* Global CTA at footer of solutions */}
-        <div className="mt-16 text-center glass-strong rounded-[2.5rem] p-8 md:p-12 shadow-xl neon-border relative overflow-hidden">
-          <h2 className="text-3xl font-extrabold gradient-text mb-4">
+        <div className="mt-12 text-center rounded-2xl border border-border bg-card p-8 md:p-10">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
             {isRtl ? "هل لديك مشروع رقمي جاهز للبدء؟" : "Do you have a project ready to build?"}
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto mb-8 text-sm md:text-base font-medium">
-            {isRtl 
-              ? "تواصل معنا الآن للحصول على استشارة برمجية مجانية متكاملة وبدء رحلتك الرقمية معنا لبناء منصة استثنائية." 
-              : "Contact us today for a free technology consultation and start your digital growth journey with Suriix."}
+          <p className="text-muted-foreground max-w-xl mx-auto mb-7 text-sm md:text-base">
+            {isRtl
+              ? "تواصل معنا الآن للحصول على استشارة برمجية مجانية وبدء رحلتك الرقمية لبناء منصة موثوقة."
+              : "Contact us today for a free technology consultation and start building your digital platform with Suriix."}
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a 
+          <div className="flex flex-wrap justify-center gap-3">
+            <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-7 py-4 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-primary to-accent hover:opacity-95 shadow-lg shadow-purple-500/20 cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl font-medium text-sm text-white bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors cursor-pointer"
             >
-              {isRtl ? "ابدأ مشروعك الآن" : "Start Your Project Now"}
-              <ArrowLeft className="w-4 h-4 rtl:rotate-0 rotate-180" />
+              <span>{isRtl ? "ابدأ مشروعك الآن" : "Start Your Project Now"}</span>
+              <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" strokeWidth={1.5} />
             </a>
-            <Link 
+            <Link
               to="/contact"
-              className="px-7 py-4 rounded-2xl font-bold text-sm border border-border/80 bg-secondary/50 text-foreground hover:bg-secondary/80 transition-all"
+              className="inline-flex items-center h-11 px-6 rounded-xl font-medium text-sm border border-border bg-secondary hover:bg-secondary/80 text-foreground transition-colors"
             >
               {isRtl ? "تواصل معنا" : "Contact Us Page"}
             </Link>
           </div>
         </div>
-
       </main>
 
       <FooterSection />

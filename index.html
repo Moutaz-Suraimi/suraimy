@@ -15,7 +15,7 @@
          Using visibility:hidden instead of opacity:0 lets Lighthouse measure LCP
          correctly (element is in DOM and sized, just not visible). -->
     <style>
-      html.dark  { background-color: #090714; color-scheme: dark;  }
+      html.dark  { background-color: #000000; color-scheme: dark;  }
       html.light { background-color: #ffffff; color-scheme: light; }
       body {
         margin: 0;
@@ -45,15 +45,15 @@
     <link rel="preload" as="image" href="/favicon-192x192.png" fetchpriority="high" />
 
     <!-- ⑤ Fonts: load async via media="print" trick, swap in on load.
-         Only the 4 weights actually used in the design are requested. -->
+         IBM Plex Sans Arabic, IBM Plex Sans, and IBM Plex Mono (400, 500, 600, 700). -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     </noscript>
 
     <!-- Primary Fallback SEO (will be replaced by react-helmet-async) -->
@@ -70,7 +70,7 @@
 
     <!-- ⑪ PWA -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#090714" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff"  media="(prefers-color-scheme: light)" />
   </head>
 

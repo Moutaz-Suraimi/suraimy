@@ -84,11 +84,12 @@ export const PaginationControls: React.FC<PaginationControlsProps> = ({
           return (
             <button
               key={`page-${pageNum}`}
+              type="button"
               onClick={() => onPageChange(pageNum)}
-              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center justify-center ${
+              className={`w-9 h-9 rounded-xl text-xs sm:text-sm font-mono font-semibold transition-colors flex items-center justify-center cursor-pointer ${
                 isActive
-                  ? "gradient-purple text-primary-foreground shadow-md shadow-primary/20 scale-105"
-                  : "glass border border-border/40 text-muted-foreground hover:text-foreground hover:border-primary/40"
+                  ? "bg-[#39218B] text-white border border-[#B52BD2]/25"
+                  : "bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
               }`}
             >
               {pageNum}

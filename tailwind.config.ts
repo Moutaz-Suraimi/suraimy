@@ -15,9 +15,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        body: ["Inter", "sans-serif"],
-        arabic: ["Cairo", "sans-serif"],
+        display: ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"],
+        body: ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"],
+        arabic: ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"],
+        mono: ["IBM Plex Mono", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -25,6 +26,15 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        brand: {
+          black: "#000000",
+          graphite: "#111114",
+          purple: "#39218B",
+          blue: "#2878D5",
+          pink: "#B52BD2",
+          lavender: "#B52BD2",
+          white: "#FFFFFF",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -54,9 +64,9 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         neon: {
-          purple: "hsl(var(--neon-purple))",
-          violet: "hsl(var(--neon-violet))",
-          blue: "hsl(var(--neon-blue))",
+          purple: "hsl(var(--brand-purple))",
+          violet: "hsl(var(--brand-pink))",
+          blue: "hsl(var(--brand-blue))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

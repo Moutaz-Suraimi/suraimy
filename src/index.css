@@ -1,100 +1,112 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
   :root {
-    --background: 255 100% 99%; /* #FAF9FF - Soft white with tiny purple tint */
-    --foreground: 224 71% 4%; /* White text */
+    /* Official Suriix Brand Tokens (#39218B, #2878D5, #B52BD2, #000000, #111114, #FFFFFF) */
+    --brand-black: 0 0% 0%;        /* #000000 */
+    --brand-graphite: 240 8% 7%;   /* #111114 */
+    --brand-purple: 254 62% 34%;   /* #39218B Deep Purple */
+    --brand-blue: 212 68% 50%;     /* #2878D5 Tech Blue */
+    --brand-pink: 290 66% 50%;     /* #B52BD2 Violet Pink */
+    --brand-lavender: 290 66% 50%; /* #B52BD2 */
+    --brand-white: 0 0% 100%;      /* #FFFFFF */
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71% 4%;
+    /* Light Mode Surface & Text Ramp */
+    --background: 0 0% 100%;       /* #FFFFFF */
+    --foreground: 0 0% 0%;         /* #000000 */
+
+    --card: 0 0% 100%;             /* #FFFFFF */
+    --card-foreground: 0 0% 0%;    /* #000000 */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71% 4%;
+    --popover-foreground: 0 0% 0%;
 
-    --primary: 270 100% 65%; /* Neon purple */
-    --primary-foreground: 210 20% 98%;
+    --primary: 254 62% 34%;        /* #39218B Deep Purple */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 260 50% 96%;
-    --secondary-foreground: 224 71% 4%;
+    --secondary: 240 5% 96%;       /* #F4F4F5 */
+    --secondary-foreground: 240 8% 7%;
 
-    --muted: 260 30% 96%;
-    --muted-foreground: 220 10% 40%; /* Soft gray secondary text */
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 38%;
 
-    --accent: 210 100% 65%; /* Neon blue */
-    --accent-foreground: 210 20% 98%;
+    --accent: 212 68% 50%;         /* #2878D5 Tech Blue */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 260 30% 90%;
-    --input: 260 30% 90%;
-    --ring: 270 100% 65%;
+    --border: 240 6% 90%;          /* Quiet hairline */
+    --input: 240 6% 90%;
+    --ring: 254 62% 34%;
 
     --radius: 0.75rem;
 
-    /* Custom brand tokens */
-    --neon-purple: 270 100% 65%;
-    --neon-violet: 285 100% 65%;
-    --neon-blue: 210 100% 65%;
-    --glow-purple: 270 100% 75%;
+    /* Legacy token aliases mapped cleanly to Suriix brand */
+    --neon-purple: 254 62% 34%;
+    --neon-violet: 290 66% 50%;
+    --neon-blue: 212 68% 50%;
+    --glow-purple: 290 66% 50%;
     --glass-bg: 0 0% 100%;
-    --glass-border: 260 30% 90%;
+    --glass-border: 240 6% 90%;
 
-    --sidebar-background: 255 100% 99%;
-    --sidebar-foreground: 224 71% 4%;
-    --sidebar-primary: 270 100% 65%;
-    --sidebar-primary-foreground: 210 20% 98%;
-    --sidebar-accent: 260 50% 96%;
-    --sidebar-accent-foreground: 224 71% 4%;
-    --sidebar-border: 260 30% 90%;
-    --sidebar-ring: 270 100% 65%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 254 62% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 8% 7%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-ring: 254 62% 34%;
   }
 
   .dark {
-    --background: 240 43% 5%; /* #070711 - Deep futuristic tech dark */
-    --foreground: 210 20% 98%;
+    /* Dark Mode Surface & Text Ramp (#000000 + #111114 + #FFFFFF + #39218B + #2878D5 + #B52BD2) */
+    --background: 0 0% 0%;         /* #000000 Primary Black */
+    --foreground: 0 0% 100%;       /* #FFFFFF White */
 
-    --card: 240 40% 7%;
-    --card-foreground: 210 20% 98%;
+    --card: 240 8% 7%;             /* #111114 Dark Graphite */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 240 40% 7%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 240 8% 7%;          /* #111114 */
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 270 100% 65%;
-    --primary-foreground: 210 20% 98%;
+    --primary: 290 68% 62%;        /* Accessible Violet Pink (#B52BD2 tint) for dark-mode links/icons */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 30% 12%;
-    --secondary-foreground: 210 20% 98%;
+    --secondary: 240 7% 11%;       /* Raised graphite */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 240 30% 12%;
-    --muted-foreground: 217 10% 65%;
+    --muted: 240 7% 11%;
+    --muted-foreground: 240 5% 65%;
 
-    --accent: 210 100% 65%;
-    --accent-foreground: 210 20% 98%;
+    --accent: 212 68% 50%;         /* #2878D5 Tech Blue */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 240 30% 14%;
-    --input: 240 30% 14%;
-    --ring: 270 100% 65%;
+    --border: 240 6% 16%;          /* Quiet dark hairline */
+    --input: 240 6% 16%;
+    --ring: 212 68% 50%;
 
-    --neon-purple: 270 100% 65%;
-    --neon-violet: 285 100% 65%;
-    --neon-blue: 210 100% 65%;
-    --glow-purple: 270 100% 75%;
-    --glass-bg: 240 40% 7%;
-    --glass-border: 240 30% 16%;
+    --neon-purple: 254 62% 34%;
+    --neon-violet: 290 66% 50%;
+    --neon-blue: 212 68% 50%;
+    --glow-purple: 290 66% 50%;
+    --glass-bg: 240 8% 7%;
+    --glass-border: 240 6% 16%;
 
-    --sidebar-background: 240 43% 5%;
-    --sidebar-foreground: 210 20% 98%;
-    --sidebar-primary: 270 100% 65%;
-    --sidebar-primary-foreground: 210 20% 98%;
-    --sidebar-accent: 240 30% 12%;
-    --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 240 30% 14%;
-    --sidebar-ring: 270 100% 65%;
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 290 68% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 7% 11%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 6% 16%;
+    --sidebar-ring: 212 68% 50%;
   }
 }
 
@@ -104,74 +116,92 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    /* Removed transition: removing bg/color transition eliminates an extra
-       compositing layer promotion on first paint, improving FCP by ~30ms. */
+    @apply bg-background text-foreground antialiased;
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
   }
 
+  /* Arabic RTL Typography: IBM Plex Sans Arabic, zero letter spacing, comfortable line height */
   [dir="rtl"] body,
   .rtl {
-    font-family: 'Cairo', 'Space Grotesk', sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+    line-height: 1.7;
   }
 
-  html {
-    /* scroll-behavior: smooth intentionally REMOVED.
-       Browser-native smooth scroll adds ~50-80ms TBT in Lighthouse because
-       every anchor jump is forced through the browser scroll animation queue.
-       All smooth scrolling is handled explicitly via scrollIntoView({ behavior:"smooth" })
-       in JS event handlers where we control it precisely. */
+  [dir="rtl"] :where(h1, h2, h3, h4, h5, h6, p, span, a, button, li, label, input, textarea) {
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] :where(h1, h2, h3, h4) {
+    line-height: 1.35;
+  }
+
+  /* Respect user motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
+  /* Architectural Surfaces (replacing murky blur + neon glows) */
   .glass {
-    @apply bg-card/40 border border-border/30;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    contain: layout style;
+    @apply bg-card/95 border border-border;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   }
 
-  /* backdrop-blur reduced to 10px to minimize GPU composition time */
+  .dark .glass {
+    @apply bg-card border border-border;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
   .glass-strong {
-    @apply bg-card/60 border border-border/40;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    contain: layout style;
+    @apply bg-card border border-border;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .glass-strong {
+    @apply bg-card border border-border;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.5);
   }
 
   /* Pill Navbar Container & Component Classes */
   .pill-navbar-container {
     width: 100%;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 9999px;
     padding: 0.625rem 1.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    background-color: rgba(255, 255, 255, 0.92);
-    color: #1e293b;
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 20px rgba(124, 58, 237, 0.1);
+    transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   }
 
   .dark .pill-navbar-container {
-    background-color: rgba(11, 12, 22, 0.95);
+    background-color: rgba(17, 17, 20, 0.94);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(124, 58, 237, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
   }
 
   .pill-navbar-container.scrolled {
-    border-color: rgba(168, 85, 247, 0.4);
-    box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
+    border-color: rgba(58, 1, 94, 0.28);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
   }
 
   .dark .pill-navbar-container.scrolled {
-    border-color: rgba(168, 85, 247, 0.3);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(139, 92, 246, 0.3);
+    border-color: rgba(192, 132, 252, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   }
 
   /* Reset browser default button styling for nav links */
@@ -188,196 +218,226 @@
     box-shadow: none !important;
   }
 
-  /* Neon glow effects */
+  /* Restrained surface elevation (replaces neon glows) */
   .neon-glow {
-    box-shadow:
-      0 0 15px hsl(var(--neon-purple) / 0.3),
-      0 0 45px hsl(var(--neon-purple) / 0.15),
-      0 0 80px hsl(var(--neon-purple) / 0.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .neon-glow {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
   .neon-glow-strong {
-    box-shadow:
-      0 0 20px hsl(var(--neon-purple) / 0.5),
-      0 0 60px hsl(var(--neon-purple) / 0.25),
-      0 0 120px hsl(var(--neon-purple) / 0.1);
+    box-shadow: 0 4px 14px rgba(58, 1, 94, 0.18);
   }
 
-  /* Performance optimizations for mobile devices */
+  .dark .neon-glow-strong {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(192, 132, 252, 0.2);
+  }
+
   @media (max-width: 768px) {
     .glass, .glass-strong {
-      /* Remove backdrop-filter entirely on mobile — use opaque bg instead */
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      @apply bg-card/95 border-border/20;
-    }
-    .neon-glow, .neon-glow-strong {
-      box-shadow: none !important;
     }
     .pulse-glow {
       animation: none !important;
-      box-shadow: none !important;
     }
   }
 
-  /* Removed content-visibility to stop mobile flickering/glitching */
   .section-padding {
-    @apply py-20 md:py-32 px-6 md:px-12;
+    @apply py-20 md:py-28 px-6 md:px-12;
   }
 
   .neon-text {
-    text-shadow:
-      0 0 10px hsl(var(--neon-purple) / 0.5),
-      0 0 30px hsl(var(--neon-purple) / 0.3),
-      0 0 60px hsl(var(--neon-purple) / 0.15);
+    text-shadow: none;
   }
 
   .neon-border {
-    @apply border border-primary/30;
-    box-shadow:
-      inset 0 0 15px hsl(var(--neon-purple) / 0.05),
-      0 0 15px hsl(var(--neon-purple) / 0.15);
+    @apply border border-border;
   }
 
-  /* Gradient text */
+  /* Solid high-contrast headings (eliminates rainbow gradient text slop) */
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      135deg,
-      hsl(var(--neon-purple)),
-      hsl(var(--neon-violet)),
-      hsl(var(--neon-blue))
-    );
-    padding-bottom: 0.2em;   /* prevent descender clipping */
-    overflow: visible !important;
+    color: hsl(var(--foreground));
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
   }
 
   [dir="rtl"] .gradient-text {
-    background-image: linear-gradient(
-      -135deg,
-      hsl(var(--neon-purple)),
-      hsl(var(--neon-violet)),
-      hsl(var(--neon-blue))
-    );
+    background: none;
   }
 
-  /* Gradient icon box — replaces single-color icon wrappers */
-  .gradient-icon-box {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--neon-purple)),
-      hsl(var(--neon-blue))
-    );
-    color: white;
+  /* Official Solid Suriix Brand utilities (#39218B, #2878D5, #B52BD2 — Zero Gradients) */
+  .suriix-btn {
+    background-color: #39218B;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(40, 120, 213, 0.28);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .suriix-btn:hover {
+    background-color: #492BA8;
+    border-color: rgba(181, 43, 210, 0.45);
+  }
+
+  .suriix-icon {
+    background-color: #39218B;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(40, 120, 213, 0.25);
     flex-shrink: 0;
   }
 
-  /* Gradient color for standalone icons (uses currentColor trick) */
+  .suriix-accent-bar {
+    background-color: #39218B;
+  }
+
+  .dark .suriix-accent-bar {
+    background-color: #2878D5;
+  }
+
+  .suriix-accent-text {
+    color: #39218B;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .dark .suriix-accent-text {
+    color: #B52BD2;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  /* Solid Deep Purple icon containers */
+  .gradient-icon-box {
+    background-color: #39218B;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(40, 120, 213, 0.25);
+    flex-shrink: 0;
+  }
+
+  /* Standalone icon color */
   .gradient-icon-text {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--neon-purple)),
-      hsl(var(--neon-blue))
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: hsl(var(--primary));
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
   }
 
-  /* Gradient background */
+  /* Official Solid Deep Purple button surface (#39218B) */
   .gradient-purple {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--neon-purple)),
-      hsl(var(--neon-violet)),
-      hsl(var(--neon-blue))
-    );
+    background-color: #39218B;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(40, 120, 213, 0.28);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
-  /* Social icon hover gradient */
+  .gradient-purple *,
+  .gradient-purple ~ span {
+    color: #FFFFFF !important;
+  }
+
+  .gradient-purple:hover {
+    background-color: #492BA8;
+    border-color: rgba(181, 43, 210, 0.45);
+  }
+
+  /* Social icon hover */
   .social-icon-btn {
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
   .social-icon-btn:hover {
-    background: linear-gradient(135deg, hsl(var(--neon-purple)), hsl(var(--neon-blue))) !important;
-    color: white !important;
-    border-color: transparent !important;
+    background-color: #39218B !important;
+    color: #FFFFFF !important;
+    border-color: #2878D5 !important;
   }
 
-  /* 2D optimized card hover to prevent layout paint stutters on desktop and mobile */
+  /* Restrained card hover */
   .card-3d {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
   }
 
   .card-3d:hover {
-    transform: translateY(-4px) scale(1.015);
+    transform: translateY(-2px);
   }
 
-  /* Floating animation */
+  /* Minimal architectural grid */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .dark .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Legacy keyframes kept safe until Phase 5 motion cleanup */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
   .float {
     animation: float 6s ease-in-out infinite;
   }
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-15px); }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; }
   }
-
-  /* Pulse glow */
   .pulse-glow {
     animation: pulseGlow 3s ease-in-out infinite;
   }
 
-  @keyframes pulseGlow {
-    0%, 100% {
-      box-shadow: 0 0 15px hsl(var(--neon-purple) / 0.3),
-                  0 0 45px hsl(var(--neon-purple) / 0.1);
-    }
-    50% {
-      box-shadow: 0 0 25px hsl(var(--neon-purple) / 0.5),
-                  0 0 75px hsl(var(--neon-purple) / 0.2);
-    }
-  }
-
-  /* Particle grid background */
-  .grid-bg {
-    background-image:
-      linear-gradient(hsl(var(--neon-purple) / 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--neon-purple) / 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-
-
-  /* Global background ambient orb animation */
   @keyframes glowPulse {
-    0%, 100% { opacity: 0.5; transform: scale(1); }
-    50%       { opacity: 0.85; transform: scale(1.08); }
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.85; }
   }
-
   .animate-glow-pulse {
-    animation: glowPulse 7s ease-in-out infinite;
-  }
-
-  /* Hero Dashboard floating 3D animation (GPU-accelerated, zero JS runtime overhead on mobile/idle) */
-  .animate-hero-float {
-    animation: heroFloat 8s ease-in-out infinite;
+    animation: glowPulse 6s ease-in-out infinite;
   }
 
   @keyframes heroFloat {
     0%, 100% {
-      transform: rotateY(-15deg) rotateX(10deg) rotateZ(-2deg) translateY(0px) scale(1);
+      transform: rotateY(-12deg) rotateX(8deg) rotateZ(-1deg) translateY(0px);
     }
     50% {
-      transform: rotateY(-10deg) rotateX(13deg) rotateZ(-2deg) translateY(-12px) scale(1.015);
+      transform: rotateY(-10deg) rotateX(10deg) rotateZ(-1deg) translateY(-6px);
     }
   }
-  /* CinematicIntro spin — CSS-only, GPU-composited, zero JS runtime overhead */
+  .animate-hero-float {
+    animation: heroFloat 8s ease-in-out infinite;
+  }
+
   @keyframes introSpin {
     from { transform: rotate(0deg); }
     to   { transform: rotate(360deg); }
   }
 }
 
+@layer utilities {
+  /* Phase 1 brand uniformity for legacy primary-to-accent gradient buttons */
+  .bg-gradient-to-r.from-primary.to-accent {
+    background-image: none;
+    background-color: #39218B;
+    color: #FFFFFF;
+  }
+  .bg-gradient-to-r.from-primary.to-accent:hover {
+    background-color: #492BA8;
+  }
 
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

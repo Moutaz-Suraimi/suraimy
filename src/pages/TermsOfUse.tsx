@@ -1,16 +1,13 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
-import { ArrowLeft, FileText, Scale, Ban, Copyright, AlertOctagon } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { FileText, Scale, Ban, Copyright, AlertOctagon } from "lucide-react";
 import FooterSection from "@/components/FooterSection";
-import { useEffect } from "react";
-import ThemeToggle from "@/components/ThemeToggle";
+import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";
 
 const TermsOfUse = () => {
-  const { t, lang, setLang, langLabels, langOrder } = useLanguage();
-  const navigate = useNavigate();
+  const { lang } = useLanguage();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -105,93 +102,56 @@ const TermsOfUse = () => {
   return (
     <div className="min-h-screen bg-transparent flex flex-col">
       <SEO />
-      <nav className="sticky top-0 z-50 glass-strong px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => navigate("/")}>
-          <img
-            src="/favicon-192x192.png"
-            alt="Suriix Logo"
-            width="36"
-            height="36"
-            loading="lazy"
-            decoding="async"
-            className="w-9 h-9 rounded-full object-cover border border-primary/20 shadow-sm"
-          />
-          <span className="font-bold text-xl gradient-text tracking-wide hidden sm:block">Suriix</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <div className="flex bg-secondary/50 p-1 rounded-xl border border-border/50">
-            {langOrder.map((code) => (
-              <button
-                key={code}
-                onClick={() => setLang(code)}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                  lang === code ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {langLabels[code]}
-              </button>
-            ))}
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
-      <main className="flex-1 max-w-4xl mx-auto px-6 py-16 w-full">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          {t("privacy.back")}
-        </Link>
-
+      <main className="flex-1 max-w-4xl mx-auto px-6 pt-28 pb-16 w-full">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
-          <div className="inline-flex items-center justify-center p-4 rounded-2xl gradient-icon-box mb-6 shadow-lg">
-            <FileText className="w-10 h-10" />
+          <div className="w-12 h-12 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center mx-auto mb-5">
+            <FileText className="w-6 h-6" strokeWidth={1.5} />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-4 tracking-tight">
+          <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
             {currentTexts.title}
           </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
             {currentTexts.subtitle}
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="glass-strong rounded-3xl neon-border p-8 md:p-12 mb-12 shadow-2xl relative overflow-hidden"
+          transition={{ delay: 0.08 }}
+          className="rounded-2xl border border-border bg-card p-6 md:p-10 mb-12"
         >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/20 rounded-full blur-3xl -z-10" />
-          
-          <p className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-10">
+          <p className="inline-block px-3.5 py-1.5 rounded-lg bg-secondary border border-border text-muted-foreground text-xs font-mono mb-8">
             {currentTexts.lastUpdated}
           </p>
-          
-          <div className="space-y-12">
+
+          <div className="space-y-10">
             {currentTexts.sections.map((section, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: lang === 'ar' ? 20 : -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group flex flex-col md:flex-row gap-6 items-start"
+                transition={{ delay: i * 0.06 }}
+                className="flex flex-col sm:flex-row gap-5 items-start"
               >
-                <div className="p-4 rounded-2xl gradient-icon-box group-hover:scale-105 transition-all duration-300 shrink-0 shadow-sm">
-                  {React.cloneElement(section.icon as React.ReactElement, { className: 'w-6 h-6 text-white' })}
+                <div className="w-11 h-11 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center shrink-0">
+                  {React.cloneElement(section.icon as React.ReactElement, {
+                    className: "w-5 h-5 text-white",
+                    strokeWidth: 1.5,
+                  })}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold gradient-text mb-3">
+                  <h2 className="text-lg font-semibold text-foreground mb-2">
                     {section.title}
                   </h2>
-                  <p className="text-muted-foreground leading-relaxed text-base">
+                  <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                     {section.content}
                   </p>
                 </div>
@@ -200,7 +160,7 @@ const TermsOfUse = () => {
           </div>
         </motion.div>
       </main>
-      
+
       <FooterSection />
     </div>
   );

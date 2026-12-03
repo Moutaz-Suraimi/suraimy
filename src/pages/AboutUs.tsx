@@ -1,18 +1,15 @@
 import React, { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { 
-  ArrowLeft, Users, Eye, Target, CheckCircle2, 
-  Award, ShieldCheck, HeartHandshake, Zap, Compass 
+import {
+  Users, Eye, Target, CheckCircle2,
+  Award, ShieldCheck, HeartHandshake, Zap, Compass
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
 import FooterSection from "@/components/FooterSection";
-import ThemeToggle from "@/components/ThemeToggle";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";
 
 const AboutUs = () => {
-  const { t, lang, setLang, langLabels, langOrder } = useLanguage();
-  const navigate = useNavigate();
+  const { lang } = useLanguage();
   const isRtl = lang === "ar";
 
   useEffect(() => {
@@ -150,132 +147,115 @@ const AboutUs = () => {
   return (
     <div className="min-h-screen bg-transparent flex flex-col">
       <SEO />
-      {/* Floating Dark Pill Navbar */}
       <Navbar />
 
       {/* Main Container */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-6 pt-24 pb-12">
-        
-        {/* Back Link */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          {t("privacy.back")}
-        </Link>
-
+      <main className="flex-1 w-full max-w-5xl mx-auto px-6 pt-28 pb-16">
         {/* Hero Section */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <div className="inline-flex items-center justify-center p-4 rounded-3xl bg-gradient-to-tr from-primary to-accent shadow-xl shadow-purple-500/20 mb-6 animate-glow-pulse">
-            <Users className="w-10 h-10 text-white" />
+        <div className="text-center mb-14 max-w-3xl mx-auto">
+          <div className="w-12 h-12 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center mx-auto mb-5">
+            <Users className="w-6 h-6" strokeWidth={1.5} />
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold gradient-text tracking-tight mb-6">
+          <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-5">
             {currentTexts.heroTitle}
           </h1>
-          <p className="text-muted-foreground text-base md:text-lg font-medium leading-relaxed">
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
             {currentTexts.heroSubtitle}
           </p>
         </div>
 
-        {/* Introduction Paragraphs (Highly detailed & professional layout) */}
-        <div className="glass-strong rounded-[2.5rem] p-8 md:p-12 shadow-xl neon-border relative overflow-hidden mb-12">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-          
+        {/* Introduction Card */}
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-10 mb-8">
           <div className="max-w-4xl mx-auto text-start">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mb-6 flex items-center gap-3">
-              <Compass className="w-8 h-8 text-primary shrink-0" />
+            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3">
+              <Compass className="w-6 h-6 text-primary shrink-0" strokeWidth={1.5} />
               {currentTexts.introHeading}
             </h2>
-            <div className="space-y-6 text-muted-foreground leading-relaxed text-base md:text-lg">
-              <p className="font-semibold text-foreground/90">
+            <div className="space-y-4 text-muted-foreground leading-relaxed text-base">
+              <p className="font-medium text-foreground">
                 {currentTexts.introPara1}
               </p>
-              <p className="font-normal text-muted-foreground/80">
+              <p>
                 {currentTexts.introPara2}
               </p>
             </div>
 
-            {/* Micro details grid inside about us */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10 pt-8 border-t border-border/30">
+            {/* Micro details grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 pt-6 border-t border-border">
               <div className="flex items-start gap-3">
-                <Award className="w-5 h-5 text-primary shrink-0 mt-1" />
+                <Award className="w-5 h-5 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div className="text-start">
-                  <p className="font-bold text-foreground text-sm">{isRtl ? "جودة غير مساومة" : "Premium Standards"}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{isRtl ? "كود نظيف وأداء خارق" : "Clean robust architectures"}</p>
+                  <p className="font-semibold text-foreground text-sm">{isRtl ? "جودة هندسية عالية" : "Engineering Standards"}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{isRtl ? "كود نظيف وأداء موثوق" : "Clean, scalable architectures"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <HeartHandshake className="w-5 h-5 text-primary shrink-0 mt-1" />
+                <HeartHandshake className="w-5 h-5 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div className="text-start">
-                  <p className="font-bold text-foreground text-sm">{isRtl ? "شراكة ممتدة" : "Client-centric Support"}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{isRtl ? "استشارات وحلول مستمرة" : "Consultations & ongoing support"}</p>
+                  <p className="font-semibold text-foreground text-sm">{isRtl ? "شراكة ممتدة" : "Client-Centric Support"}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{isRtl ? "استشارات ودعم تقني مستمر" : "Consultations & ongoing support"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-primary shrink-0 mt-1" />
+                <ShieldCheck className="w-5 h-5 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
                 <div className="text-start">
-                  <p className="font-bold text-foreground text-sm">{isRtl ? "أمان وحماية تامة" : "High Security Protocols"}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{isRtl ? "تشفير وحلول سحابية آمنة" : "Encrypted databases & clouds"}</p>
+                  <p className="font-semibold text-foreground text-sm">{isRtl ? "أمان وحماية تامة" : "Security Protocols"}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{isRtl ? "تشفير وحلول سحابية آمنة" : "Encrypted data & cloud security"}</p>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
         {/* Founder Leadership Section */}
-        <div className="glass-strong rounded-[2.5rem] p-8 md:p-12 shadow-xl neon-border relative overflow-hidden mb-12 text-start">
-          <div className="absolute top-0 left-0 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
-          
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-10 mb-8 text-start">
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-            
             {/* Founder Photo */}
-            <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0">
-              <div className="w-full h-full rounded-full p-1 bg-gradient-to-tr from-primary via-purple-500 to-accent shadow-xl shadow-purple-500/30 border border-primary/30 overflow-hidden group">
+            <div className="relative w-32 h-32 md:w-36 md:h-36 shrink-0">
+              <div className="w-full h-full rounded-full p-0.5 border-2 border-[#39218B] dark:border-[#2878D5]/50 overflow-hidden bg-secondary">
                 <img
                   src="/moutaz-al-suraimi.webp"
-                  alt="Eng. Moutaz Wael Nabeel Al-Suraimi — Founder & CEO of SURIix"
+                  alt="Eng. Moutaz Wael Nabeel Al-Suraimi — Founder & CEO of Suriix"
                   loading="lazy"
                   decoding="async"
-                  width="160"
-                  height="160"
-                  className="w-full h-full rounded-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  width="144"
+                  height="144"
+                  className="w-full h-full rounded-full object-cover"
                 />
               </div>
-              <div className="absolute bottom-1 right-1 bg-emerald-500 text-white p-1.5 rounded-full shadow-lg border-2 border-background flex items-center justify-center">
-                <CheckCircle2 className="w-4 h-4" />
+              <div className="absolute bottom-1 end-1 bg-[#39218B] text-white p-1 rounded-full border-2 border-card flex items-center justify-center">
+                <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
               </div>
             </div>
 
-            <div className="flex-1 text-center md:text-start space-y-3">
-              <div className="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
+            <div className="flex-1 text-center md:text-start space-y-2.5">
+              <div className="inline-block px-3 py-1 rounded-lg text-xs font-medium bg-secondary border border-border text-primary">
                 {currentTexts.founderSectionTitle}
               </div>
 
-              <h2 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                 {currentTexts.founderName}
               </h2>
-              
+
               <p className="text-sm font-medium text-primary">
                 {currentTexts.founderRole}
               </p>
 
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed pt-2">
+              <p className="text-muted-foreground text-sm md:text-base leading-relaxed pt-1">
                 {currentTexts.founderBio}
               </p>
 
-              <div className="pt-4 flex flex-wrap items-center justify-center md:justify-start gap-4">
+              <div className="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
                 <a
                   href="https://www.linkedin.com/in/eng-moutaz-wael-9566962bb/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#0A66C2] text-white font-medium text-sm hover:bg-[#084e96] transition-all shadow-md shadow-blue-500/20"
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#39218B] hover:bg-[#492BA8] text-white border border-[#2878D5]/25 font-medium text-sm transition-colors"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                   </svg>
-                  {currentTexts.founderLinkedIn}
+                  <span>{currentTexts.founderLinkedIn}</span>
                 </a>
               </div>
             </div>
@@ -283,14 +263,12 @@ const AboutUs = () => {
         </div>
 
         {/* Vision & Mission Double Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          {/* Vision card */}
-          <div className="glass-strong rounded-[2.5rem] p-8 lg:p-10 shadow-xl neon-border relative overflow-hidden text-start">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/10">
-              <Eye className="w-6 h-6" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div className="rounded-2xl border border-border bg-card p-6 md:p-8 text-start">
+            <div className="w-11 h-11 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center mb-5">
+              <Eye className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-2xl font-extrabold text-foreground mb-4">
+            <h3 className="text-xl font-bold text-foreground mb-3">
               {currentTexts.visionTitle}
             </h3>
             <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
@@ -298,13 +276,11 @@ const AboutUs = () => {
             </p>
           </div>
 
-          {/* Mission card */}
-          <div className="glass-strong rounded-[2.5rem] p-8 lg:p-10 shadow-xl neon-border relative overflow-hidden text-start">
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-600 flex items-center justify-center text-white mb-6 shadow-lg shadow-purple-500/10">
-              <Target className="w-6 h-6" />
+          <div className="rounded-2xl border border-border bg-card p-6 md:p-8 text-start">
+            <div className="w-11 h-11 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center mb-5">
+              <Target className="w-5 h-5" strokeWidth={1.5} />
             </div>
-            <h3 className="text-2xl font-extrabold text-foreground mb-4">
+            <h3 className="text-xl font-bold text-foreground mb-3">
               {currentTexts.missionTitle}
             </h3>
             <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
@@ -313,124 +289,65 @@ const AboutUs = () => {
           </div>
         </div>
 
-        {/* Core Values Paragraph Blocks */}
-        <div className="glass-strong rounded-[2.5rem] p-8 md:p-12 shadow-xl neon-border relative overflow-hidden mb-12">
-          <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
-          
-          <h2 className="text-3xl font-extrabold gradient-text mb-10 text-center">
+        {/* Core Values */}
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-10 mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
             {currentTexts.valuesTitle}
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Value 1 */}
-            <div className="flex flex-col items-start text-start gap-4 p-5 rounded-2xl hover:bg-primary/5 transition-all duration-300">
-              <div className="w-10 h-10 rounded-xl gradient-purple flex items-center justify-center text-white shrink-0 shadow-sm">
-                <Zap className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.val1Title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {currentTexts.val1Text}
-              </p>
-            </div>
-
-            {/* Value 2 */}
-            <div className="flex flex-col items-start text-start gap-4 p-5 rounded-2xl hover:bg-primary/5 transition-all duration-300">
-              <div className="w-10 h-10 rounded-xl gradient-purple flex items-center justify-center text-white shrink-0 shadow-sm">
-                <Award className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.val2Title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {currentTexts.val2Text}
-              </p>
-            </div>
-
-            {/* Value 3 */}
-            <div className="flex flex-col items-start text-start gap-4 p-5 rounded-2xl hover:bg-primary/5 transition-all duration-300">
-              <div className="w-10 h-10 rounded-xl gradient-purple flex items-center justify-center text-white shrink-0 shadow-sm">
-                <HeartHandshake className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.val3Title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {currentTexts.val3Text}
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { icon: Zap, title: currentTexts.val1Title, text: currentTexts.val1Text },
+              { icon: Award, title: currentTexts.val2Title, text: currentTexts.val2Text },
+              { icon: HeartHandshake, title: currentTexts.val3Title, text: currentTexts.val3Text },
+            ].map((val, idx) => {
+              const Icon = val.icon;
+              return (
+                <div
+                  key={idx}
+                  className="flex flex-col items-start text-start gap-3 p-5 rounded-xl bg-secondary/40 border border-border"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#39218B] text-white border border-[#2878D5]/25 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-base font-semibold text-foreground">
+                    {val.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {val.text}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Work Methodology Timeline (Highly professional) */}
-        <div className="glass-strong rounded-[2.5rem] p-8 md:p-12 shadow-xl neon-border relative overflow-hidden text-start">
-          <div className="absolute top-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
-          <h2 className="text-3xl font-extrabold gradient-text mb-10 text-center">
+        {/* Work Methodology Timeline */}
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-10 text-start">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
             {currentTexts.processTitle}
           </h2>
 
-          <div className="flex flex-col gap-8 md:pl-6 rtl:md:pr-6 border-l-2 rtl:border-l-0 rtl:border-r border-dashed border-primary/30 relative">
-            
-            {/* Step 1 */}
-            <div className="relative pl-6 rtl:pl-0 rtl:pr-6">
-              <div className="absolute -left-[31px] rtl:-left-auto rtl:-right-[31px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 shadow-md shrink-0" />
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.proc1Title}
-              </h3>
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-2 max-w-3xl">
-                {currentTexts.proc1Text}
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="relative pl-6 rtl:pl-0 rtl:pr-6">
-              <div className="absolute -left-[31px] rtl:-left-auto rtl:-right-[31px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 shadow-md shrink-0" />
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.proc2Title}
-              </h3>
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-2 max-w-3xl">
-                {currentTexts.proc2Text}
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="relative pl-6 rtl:pl-0 rtl:pr-6">
-              <div className="absolute -left-[31px] rtl:-left-auto rtl:-right-[31px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 shadow-md shrink-0" />
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.proc3Title}
-              </h3>
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-2 max-w-3xl">
-                {currentTexts.proc3Text}
-              </p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="relative pl-6 rtl:pl-0 rtl:pr-6">
-              <div className="absolute -left-[31px] rtl:-left-auto rtl:-right-[31px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 shadow-md shrink-0" />
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.proc4Title}
-              </h3>
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-2 max-w-3xl">
-                {currentTexts.proc4Text}
-              </p>
-            </div>
-
-            {/* Step 5 */}
-            <div className="relative pl-6 rtl:pl-0 rtl:pr-6">
-              <div className="absolute -left-[31px] rtl:-left-auto rtl:-right-[31px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 shadow-md shrink-0" />
-              <h3 className="text-lg font-bold text-foreground">
-                {currentTexts.proc5Title}
-              </h3>
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-2 max-w-3xl">
-                {currentTexts.proc5Text}
-              </p>
-            </div>
-
+          <div className="flex flex-col gap-7 md:ps-6 border-s-2 border-border relative">
+            {[
+              { title: currentTexts.proc1Title, text: currentTexts.proc1Text },
+              { title: currentTexts.proc2Title, text: currentTexts.proc2Text },
+              { title: currentTexts.proc3Title, text: currentTexts.proc3Text },
+              { title: currentTexts.proc4Title, text: currentTexts.proc4Text },
+              { title: currentTexts.proc5Title, text: currentTexts.proc5Text },
+            ].map((step, idx) => (
+              <div key={idx} className="relative ps-6">
+                <div className="absolute -start-[31px] top-1 w-3.5 h-3.5 rounded-full bg-[#39218B] dark:bg-[#B52BD2] ring-4 ring-background shrink-0" />
+                <h3 className="text-base font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="text-muted-foreground text-sm md:text-base leading-relaxed mt-1.5 max-w-3xl">
+                  {step.text}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
-
       </main>
 
       <FooterSection />

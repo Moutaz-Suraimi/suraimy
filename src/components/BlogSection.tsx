@@ -111,45 +111,40 @@ const BlogSection = ({ isHome = false }: { isHome?: boolean }) => {
 
         <div className={`grid gap-6 ${isHome ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}>
           {displayPosts.map((post, i) => (
-            <ScrollReveal
-              key={i}
-              delay={i * 0.1}
-              direction={i % 2 === 0 ? "left" : "right"}
-            >
-              <motion.div
-                className="card-3d glass rounded-2xl neon-border overflow-hidden cursor-pointer group"
-                whileHover={{ y: -5 }}
+            <ScrollReveal key={i} delay={i * 0.06}>
+              <div
+                className="rounded-2xl border border-border bg-card hover:border-[#39218B]/40 dark:hover:border-[#2878D5]/50 overflow-hidden cursor-pointer group transition-colors h-full flex flex-col"
                 onClick={() => handleOpenPost(i)}
               >
-                {/* Gradient header */}
-                <div className={`h-2 bg-gradient-to-r ${post.gradient}`} />
+                {/* Brand top accent line */}
+                <div className="h-1 bg-[#39218B] dark:bg-[#B52BD2]/70" />
 
-                <div className="p-6">
-                  <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
+                <div className="p-6 flex flex-col flex-1 text-start">
+                  <span className="self-start text-xs font-medium text-primary bg-secondary border border-border px-3 py-1 rounded-lg">
                     {t(post.category)}
                   </span>
 
-                  <h3 className="text-xl font-bold text-foreground mt-4 mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="text-lg font-bold text-foreground mt-4 mb-2 group-hover:text-primary transition-colors">
                     {t(post.titleKey)}
                   </h3>
 
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                  <p className="text-muted-foreground text-sm mb-5 line-clamp-2 flex-1">
                     {t(post.excerptKey)}
                   </p>
 
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 border-t border-border">
+                    <div className="flex items-center gap-3 font-mono tabular-nums">
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> {post.date}
+                        <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} /> {post.date}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {post.readTime} min
+                        <Clock className="w-3.5 h-3.5" strokeWidth={1.5} /> {post.readTime} min
                       </span>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-primary rtl:rotate-180" strokeWidth={1.5} />
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </ScrollReveal>
           ))}
         </div>
@@ -168,26 +163,21 @@ const BlogSection = ({ isHome = false }: { isHome?: boolean }) => {
         )}
 
         {isHome && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex justify-center mt-12"
-          >
+          <div className="flex justify-center mt-10">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-primary to-accent hover:shadow-[0_12px_24px_rgba(139,92,246,0.3)] hover:opacity-98 transition-all scale-100 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg border border-white/10"
+              className="inline-flex items-center gap-2.5 h-11 px-6 rounded-xl font-medium text-sm text-white bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors cursor-pointer"
             >
               <span>
-                {lang === "ar" 
-                  ? "عرض جميع المقالات" 
-                  : lang === "zh" 
-                  ? "查看所有文章" 
+                {lang === "ar"
+                  ? "عرض جميع المقالات"
+                  : lang === "zh"
+                  ? "查看所有文章"
                   : "View All Blog Posts"}
               </span>
-              <ArrowRight className="w-5 h-5 rtl:rotate-180" />
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" strokeWidth={1.5} />
             </Link>
-          </motion.div>
+          </div>
         )}
       </div>
 
@@ -198,28 +188,28 @@ const BlogSection = ({ isHome = false }: { isHome?: boolean }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setExpandedPost(null)}
           >
             <motion.div
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 40, scale: 0.95 }}
-              className="glass-strong rounded-2xl neon-border max-w-2xl w-full max-h-[80vh] overflow-y-auto p-8 relative"
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              className="rounded-2xl border border-border bg-card max-w-2xl w-full max-h-[82vh] overflow-y-auto p-6 sm:p-8 relative text-start"
               onClick={(e) => e.stopPropagation()}
             >
               <button
+                type="button"
                 onClick={() => setExpandedPost(null)}
-                className="absolute top-4 end-4 p-2 rounded-lg hover:bg-secondary/50 transition-colors text-muted-foreground hover:text-foreground"
+                aria-label="Close"
+                className="absolute top-4 end-4 p-2 rounded-xl hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
 
-              <div
-                className={`h-1 w-20 rounded-full bg-gradient-to-r ${blogPosts[expandedPost].gradient} mb-6`}
-              />
+              <div className="h-1 w-16 rounded-full bg-[#39218B] dark:bg-[#B52BD2] mb-5" />
 
-              <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
+              <span className="text-xs font-medium text-primary bg-secondary border border-border px-3 py-1 rounded-lg">
                 {t(blogPosts[expandedPost].category)}
               </span>
 
@@ -227,13 +217,13 @@ const BlogSection = ({ isHome = false }: { isHome?: boolean }) => {
                 {t(blogPosts[expandedPost].titleKey)}
               </h2>
 
-              <div className="flex items-center gap-3 text-xs text-muted-foreground mb-6">
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />{" "}
+              <div className="flex items-center gap-4 text-xs font-mono tabular-nums text-muted-foreground mb-6">
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />{" "}
                   {blogPosts[expandedPost].date}
                 </span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3 h-3" />{" "}
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />{" "}
                   {blogPosts[expandedPost].readTime} min
                 </span>
               </div>
@@ -243,58 +233,59 @@ const BlogSection = ({ isHome = false }: { isHome?: boolean }) => {
               </div>
 
               {/* Comments Section */}
-              <div className="mt-8 pt-8 border-t border-border/30">
-                <h3 className="text-xl font-bold text-foreground mb-4">{t("blog.comments") || (lang === "ar" ? "التعليقات" : "Comments")}</h3>
-                
+              <div className="mt-8 pt-6 border-t border-border">
+                <h3 className="text-lg font-bold text-foreground mb-4">{t("blog.comments") || (lang === "ar" ? "التعليقات" : "Comments")}</h3>
+
                 {/* Add Comment */}
                 <div className="mb-6 flex flex-col gap-3">
-                  <textarea 
+                  <textarea
                     value={newComment}
                     onChange={(e) => setNewComment(e.target.value)}
                     placeholder={lang === "ar" ? "أضف رأيك هنا..." : "Write your opinion here..."}
-                    className="w-full bg-background/50 border border-border/50 rounded-xl p-3 text-sm text-foreground focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none h-24"
+                    className="w-full bg-secondary/50 border border-border rounded-xl p-3 text-sm text-foreground focus:ring-2 focus:ring-ring focus:border-primary outline-none transition-colors resize-none h-24"
                   />
-                  <button 
+                  <button
+                    type="button"
                     onClick={handleAddComment}
                     disabled={!newComment.trim()}
-                    className="self-end px-5 py-2 rounded-xl bg-primary/20 text-primary hover:bg-primary/30 disabled:opacity-50 transition-colors text-sm font-bold"
+                    className="self-end h-10 px-5 rounded-xl bg-[#39218B] hover:bg-[#492BA8] text-white disabled:opacity-50 transition-colors text-sm font-medium cursor-pointer"
                   >
                     {lang === "ar" ? "إرسال التعليق" : "Post Comment"}
                   </button>
                 </div>
 
                 {/* Display Comments */}
-                <div className="space-y-4 max-h-48 overflow-y-auto custom-scrollbar pr-2">
+                <div className="space-y-3 max-h-48 overflow-y-auto custom-scrollbar pe-2">
                   {comments.length === 0 ? (
-                    <p className="text-muted-foreground text-sm text-center py-4 italic">
-                      {lang === "ar" ? "لا توجد تعليقات بعد. كن أول من يشارك برأيه!" : "No comments yet. Be the first to share your opinion!"}
+                    <p className="text-muted-foreground text-sm text-center py-4">
+                      {lang === "ar" ? "لا توجد تعليقات بعد. كن أول من يشارك برأيه." : "No comments yet. Be the first to share your opinion."}
                     </p>
                   ) : (
                     comments.map((comment, idx) => (
-                      <div key={idx} className="bg-background/40 border border-border/30 rounded-xl p-4 flex flex-col gap-2">
+                      <div key={idx} className="bg-secondary/40 border border-border rounded-xl p-4 flex flex-col gap-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">
+                          <div className="w-6 h-6 rounded-full bg-[#39218B] text-white flex items-center justify-center text-xs font-semibold">
                             {comment.name.charAt(0)}
                           </div>
                           <span className="text-sm font-semibold text-foreground">{comment.name}</span>
-                          <span className="text-xs text-muted-foreground ml-auto">{comment.date}</span>
+                          <span className="text-xs font-mono text-muted-foreground ms-auto">{comment.date}</span>
                         </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed pl-8">{comment.text}</p>
+                        <p className="text-sm text-muted-foreground leading-relaxed ps-8">{comment.text}</p>
                       </div>
                     ))
                   )}
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 flex items-center justify-center border-t border-border/10">
+              <div className="mt-8 pt-6 flex items-center justify-center border-t border-border">
                 <a
                   href={`${WHATSAPP}?text=${encodeURIComponent(t("blog.cta.message"))}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl gradient-purple text-primary-foreground font-medium neon-glow-strong hover:shadow-[0_0_40px_hsl(265_90%_60%/0.4)] transition-shadow"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#39218B] hover:bg-[#492BA8] text-white border border-[#2878D5]/25 font-medium text-sm transition-colors"
                 >
-                  <BookOpen className="w-4 h-4" />
-                  {t("blog.cta")}
+                  <BookOpen className="w-4 h-4" strokeWidth={1.5} />
+                  <span>{t("blog.cta")}</span>
                 </a>
               </div>
             </motion.div>

@@ -263,16 +263,16 @@ const LOGOS: Record<string, JSX.Element> = {
     <img src="/img/grok.svg" alt="Grok" loading="lazy" decoding="async" className="w-10 h-10 object-contain select-none" />
   ),
   wps: (
-    <img src="/img/wps.webp" alt="WPS Office" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-lg shadow-xs select-none" />
+    <img src="/img/wps.webp" alt="WPS Office" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-lg shadow-sm select-none" />
   ),
   steam: (
     <img src="/img/steam.svg" alt="Steam" loading="lazy" decoding="async" className="w-10 h-10 object-contain select-none" />
   ),
   seedance: (
-    <img src="/img/seedance_logo.webp" alt="SeeDance 2.0 AI" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-xl shadow-xs select-none" />
+    <img src="/img/seedance_logo.webp" alt="SeeDance 2.0 AI" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-xl shadow-sm select-none" />
   ),
   higgsfield: (
-    <img src="/img/higgsfield.svg" alt="Higgsfield AI" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-xl shadow-xs select-none" />
+    <img src="/img/higgsfield.svg" alt="Higgsfield AI" loading="lazy" decoding="async" className="w-10 h-10 object-contain rounded-xl shadow-sm select-none" />
   ),
   microsoft: (
     <svg viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg" className="w-10 h-10">
@@ -1277,76 +1277,64 @@ const SubscriptionDetailModal = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md overflow-y-auto"
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.92, y: 20 }}
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.92, y: 20 }}
-        transition={{ type: "spring", stiffness: 360, damping: 28 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl rounded-3xl border border-border/60 bg-card/95 dark:bg-slate-900/95 backdrop-blur-2xl shadow-2xl overflow-hidden my-8"
+        className="relative w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl overflow-hidden my-8"
         dir={t.dir}
       >
-        {/* Top brand ambient gradient */}
-        <div
-          className="h-2 w-full"
-          style={{
-            background: `linear-gradient(90deg, ${sub.color}, hsl(var(--primary)), ${sub.color})`,
-          }}
-        />
+        <div className="h-1 w-full bg-[#39218B] dark:bg-[#B52BD2]" />
 
         {/* Close button */}
         <button
+          type="button"
           onClick={onClose}
           aria-label={t.modalClose}
-          className={`absolute top-4 ${
-            t.dir === "rtl" ? "left-4" : "right-4"
-          } p-2 rounded-full bg-secondary/80 hover:bg-secondary border border-border/40 text-muted-foreground hover:text-foreground transition-all cursor-pointer z-20`}
+          className="absolute top-4 end-4 w-9 h-9 rounded-xl bg-secondary hover:bg-secondary/80 border border-border text-muted-foreground hover:text-foreground transition-colors cursor-pointer z-20 flex items-center justify-center"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" strokeWidth={1.5} />
         </button>
 
         <div className="p-6 sm:p-8">
           {/* Header */}
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-5 text-center sm:text-start">
-            <div
-              className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center p-3 shadow-lg border border-border/40 shrink-0"
-              style={{
-                background: "linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,240,250,0.85))",
-              }}
-            >
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center p-3 border border-border bg-white shrink-0">
               <LogoImg id={sub.id} name={sub.name} color={sub.color} />
             </div>
 
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
-                <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                <span className="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-secondary text-primary border border-border">
                   {t.cats[sub.category] ?? sub.category}
                 </span>
                 {sub.popular && (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-500 shadow-xs">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-[#39218B] text-white border border-[#B52BD2]/25">
                     {t.popularBadge}
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
-                  <Check className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+                  <Check className="w-3 h-3" strokeWidth={1.5} />
                   {t.available}
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
                 {sub.name}
               </h2>
             </div>
           </div>
 
           {/* Description */}
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6 p-3.5 rounded-2xl bg-secondary/35 border border-border/30">
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6 p-3.5 rounded-xl bg-secondary/40 border border-border">
             {sub.desc[lang]}
           </p>
 
           {/* Benefits Box */}
           <div className="mb-6">
             <div className="flex items-center mb-3">
-              <h3 className="text-sm sm:text-base font-extrabold text-foreground">
+              <h3 className="text-sm sm:text-base font-semibold text-foreground">
                 {t.toolBenefitsTitle}
               </h3>
             </div>
@@ -1355,12 +1343,10 @@ const SubscriptionDetailModal = ({
               {sub.benefits[lang].map((benefit, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-2.5 p-3 rounded-xl bg-card border border-border/40 hover:border-primary/30 transition-colors"
+                  className="flex items-start gap-2.5 p-3 rounded-xl bg-secondary/30 border border-border"
                 >
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-xs sm:text-sm text-foreground/90 font-medium leading-relaxed">
+                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
+                  <span className="text-xs sm:text-sm text-foreground font-medium leading-relaxed">
                     {benefit}
                   </span>
                 </div>
@@ -1370,51 +1356,51 @@ const SubscriptionDetailModal = ({
 
           {/* Specs grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6 text-xs">
-            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border/30 flex flex-col gap-0.5 text-center sm:text-start">
+            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border flex flex-col gap-0.5 text-center sm:text-start">
               <span className="text-muted-foreground text-[11px] flex items-center justify-center sm:justify-start gap-1">
-                <Calendar className="w-3 h-3 text-primary" /> {t.duration}
+                <Calendar className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} /> {t.duration}
               </span>
-              <span className="font-bold text-foreground truncate">{sub.duration}</span>
+              <span className="font-semibold text-foreground truncate">{sub.duration}</span>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border/30 flex flex-col gap-0.5 text-center sm:text-start">
+            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border flex flex-col gap-0.5 text-center sm:text-start">
               <span className="text-muted-foreground text-[11px] flex items-center justify-center sm:justify-start gap-1">
-                <ShieldCheck className="w-3 h-3 text-primary" /> {t.accountType}
+                <ShieldCheck className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} /> {t.accountType}
               </span>
-              <span className="font-bold text-foreground truncate">{sub.accountType}</span>
+              <span className="font-semibold text-foreground truncate">{sub.accountType}</span>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border/30 flex flex-col gap-0.5 text-center sm:text-start">
+            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border flex flex-col gap-0.5 text-center sm:text-start">
               <span className="text-muted-foreground text-[11px] flex items-center justify-center sm:justify-start gap-1">
-                <Zap className="w-3 h-3 text-amber-500" /> {t.instantDelivery}
+                <Zap className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} /> {t.instantDelivery}
               </span>
-              <span className="font-bold text-foreground truncate">{t.instantDeliveryText}</span>
+              <span className="font-semibold text-foreground truncate">{t.instantDeliveryText}</span>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border/30 flex flex-col gap-0.5 text-center sm:text-start">
+            <div className="p-2.5 rounded-xl bg-secondary/40 border border-border flex flex-col gap-0.5 text-center sm:text-start">
               <span className="text-muted-foreground text-[11px] flex items-center justify-center sm:justify-start">
                 {t.guaranteeTitle}
               </span>
-              <span className="font-bold text-foreground truncate">{t.guaranteeDesc}</span>
+              <span className="font-semibold text-foreground truncate">{t.guaranteeDesc}</span>
             </div>
           </div>
 
           {/* Action Row */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 pt-3 border-t border-border/40">
+          <div className="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-border">
             <a
               href={waMsg}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:flex-1 flex items-center justify-center gap-2.5 py-3 px-6 rounded-2xl font-bold text-sm text-white transition-all duration-200 hover:opacity-95 hover:shadow-xl hover:shadow-emerald-500/20 active:scale-[0.98]"
-              style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)" }}
+              className="w-full sm:flex-1 h-11 flex items-center justify-center gap-2 px-6 rounded-xl font-medium text-sm text-white bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors"
             >
               <WaIcon />
               <span>{t.orderViaWhatsApp}</span>
             </a>
 
             <button
+              type="button"
               onClick={onClose}
-              className="w-full sm:w-auto px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm text-muted-foreground hover:text-foreground bg-secondary/60 hover:bg-secondary transition-all"
+              className="w-full sm:w-auto h-11 px-5 rounded-xl font-medium text-xs sm:text-sm text-foreground bg-secondary hover:bg-secondary/80 border border-border transition-colors cursor-pointer"
             >
               {t.modalClose}
             </button>
@@ -1442,61 +1428,50 @@ const SubCard = ({
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.2 }}
       onClick={() => onOpenDetails(sub)}
-      className="group relative flex flex-col rounded-3xl border border-border/50 bg-card/80 dark:bg-card/40 backdrop-blur-md overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/40 hover:shadow-primary/10 transition-all duration-300 cursor-pointer"
+      className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-[#39218B]/40 dark:hover:border-[#2878D5]/50 transition-colors cursor-pointer"
     >
-      {/* Top subtle color glow bar */}
-      <div
-        className="h-1.5 w-full transition-all duration-300 opacity-80 group-hover:opacity-100"
-        style={{
-          background: `linear-gradient(90deg, ${sub.color}, hsl(var(--primary)))`
-        }}
-      />
+      {/* Clean top highlight strip */}
+      <div className="h-1 w-full bg-[#39218B] dark:bg-[#B52BD2]/70" />
 
       {/* Card Header & Brand Icon */}
       <div className="relative flex flex-col items-center pt-5 pb-3 px-5 text-center">
         {/* Badges container */}
-        <div className="w-full flex items-center justify-between mb-3">
+        <div className="w-full flex items-center justify-between gap-2 mb-3">
           {sub.popular ? (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-500 shadow-sm shadow-purple-500/20">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-white bg-[#39218B] border border-[#B52BD2]/25">
               {t.popularBadge}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
-              <Check className="w-3 h-3" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+              <Check className="w-3 h-3" strokeWidth={1.5} />
               {t.available}
             </span>
           )}
 
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground/80 bg-secondary/50 px-2 py-0.5 rounded-md">
-            <Zap className="w-3 h-3 text-amber-500" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground bg-secondary px-2 py-0.5 rounded-md border border-border">
+            <Zap className="w-3 h-3 text-primary" strokeWidth={1.5} />
             {t.instantDelivery}
           </span>
         </div>
 
         {/* Brand Icon Showcase */}
-        <div
-          className="w-16 h-16 rounded-2xl flex items-center justify-center p-2.5 mb-3 transition-transform duration-300 group-hover:scale-105 shadow-md border border-border/40"
-          style={{
-            background: "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(240,240,250,0.8))",
-          }}
-        >
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center p-2.5 mb-3 border border-border bg-white">
           <LogoImg id={sub.id} name={sub.name} color={sub.color} />
         </div>
 
         {/* Title */}
-        <h3 className="font-extrabold text-base sm:text-lg text-foreground tracking-tight group-hover:text-primary transition-colors">
+        <h3 className="font-bold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors">
           {sub.name}
         </h3>
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-col flex-1 px-5 pb-5 pt-1 gap-3.5">
+      <div className="flex flex-col flex-1 px-5 pb-5 pt-1 gap-3.5 text-start">
         {/* Description */}
         <p className="text-muted-foreground text-xs sm:text-[13px] leading-relaxed line-clamp-2 min-h-[2.5rem]">
           {sub.desc[lang]}
@@ -1504,35 +1479,35 @@ const SubCard = ({
 
         {/* Specs & Chips */}
         <div className="grid grid-cols-2 gap-2 text-[11px] font-medium text-muted-foreground">
-          <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-secondary/40 border border-border/30">
-            <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
+          <div className="flex items-center gap-1.5 p-2 rounded-xl bg-secondary/40 border border-border">
+            <Calendar className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={1.5} />
             <span className="truncate">{sub.duration}</span>
           </div>
-          <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-secondary/40 border border-border/30">
-            <ShieldCheck className="w-3.5 h-3.5 text-primary shrink-0" />
+          <div className="flex items-center gap-1.5 p-2 rounded-xl bg-secondary/40 border border-border">
+            <ShieldCheck className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={1.5} />
             <span className="truncate">{sub.accountType}</span>
           </div>
         </div>
 
         {/* Interactive Benefits trigger button */}
-        <div className="flex items-center justify-between text-xs pt-0.5">
+        <div className="flex items-center justify-between gap-2 text-xs pt-0.5">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               onOpenDetails(sub);
             }}
-            className="inline-flex items-center gap-1 text-xs font-bold text-primary group-hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline cursor-pointer"
           >
-            <Info className="w-3.5 h-3.5 text-primary" />
+            <Info className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
             <span>{t.viewBenefits}</span>
           </button>
-          <span className="font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-lg border border-primary/20 text-[11px]">
+          <span className="font-medium text-primary bg-secondary px-2 py-0.5 rounded-lg border border-border text-[11px]">
             {t.contactPrice}
           </span>
         </div>
 
-        <div className="h-px bg-border/40 my-0.5" />
+        <div className="h-px bg-border my-0.5" />
 
         {/* Order Button */}
         <div className="mt-auto flex flex-col">
@@ -1541,8 +1516,7 @@ const SubCard = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl font-bold text-sm text-white transition-all duration-200 hover:opacity-95 hover:shadow-lg hover:shadow-emerald-500/20 active:scale-[0.98]"
-            style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)" }}
+            className="flex items-center justify-center gap-2 w-full h-10 px-4 rounded-xl font-medium text-sm text-white bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors"
           >
             <WaIcon />
             <span>{t.orderWa}</span>
@@ -1629,13 +1603,8 @@ const SubscriptionsSection: React.FC<Props> = () => {
     <section
       id="subscriptions"
       dir={t.dir}
-      className="relative min-h-screen overflow-hidden bg-background"
+      className="relative min-h-screen overflow-hidden bg-transparent"
     >
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-32 right-1/4 w-[550px] h-[550px] rounded-full blur-[140px] bg-primary/10 dark:bg-primary/20 animate-glow-pulse" />
-        <div className="absolute top-1/2 -left-32 w-[450px] h-[450px] rounded-full blur-[130px] bg-accent/10 dark:bg-accent/15" />
-      </div>
 
       {/* ── HERO SECTION ─────────────────────────────────────────── */}
       <div className="relative px-4 sm:px-8 pt-6 sm:pt-10 pb-12 max-w-7xl mx-auto">
@@ -1714,65 +1683,54 @@ const SubscriptionsSection: React.FC<Props> = () => {
             </div>
           </motion.div>
 
-          {/* Right Column (Hero 3D Interactive Showcase) */}
+          {/* Right Column (Hero Showcase) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="lg:col-span-5 relative hidden sm:flex items-center justify-center select-none"
           >
-            {/* Glowing orb backdrop */}
-            <div className="absolute -inset-4 bg-gradient-to-tr from-purple-500/20 via-indigo-500/15 to-blue-500/10 rounded-3xl blur-2xl pointer-events-none" />
-
-            {/* Floating Cards Container */}
-            <div className="relative w-full max-w-md p-6 rounded-3xl border border-primary/20 bg-card/60 dark:bg-slate-900/40 backdrop-blur-xl shadow-2xl shadow-primary/10">
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-border/40">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                </div>
-                <span className="text-xs font-black tracking-wider uppercase text-primary">
+            {/* Architectural Cards Container */}
+            <div className="relative w-full max-w-md p-5 rounded-2xl border border-border bg-card">
+              <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-border">
+                <span className="text-xs font-semibold text-foreground">
                   Suriix Subscriptions Hub
+                </span>
+                <span className="text-[11px] font-mono text-primary">
+                  {t.foundCount(SUBS.length)}
                 </span>
               </div>
 
               {/* Grid of top apps */}
-              <div className="grid grid-cols-3 gap-3">
-                {heroShowcaseSubs.map((item, idx) => (
-                  <motion.div
+              <div className="grid grid-cols-3 gap-2.5">
+                {heroShowcaseSubs.map((item) => (
+                  <button
                     key={item.id}
-                    whileHover={{ scale: 1.05, y: -4 }}
-                    animate={{ y: [0, idx % 2 === 0 ? -4 : 4, 0] }}
-                    transition={{
-                      duration: 3.5 + idx * 0.4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
+                    type="button"
                     onClick={() => setSelectedSub(item)}
-                    className="flex flex-col items-center justify-center p-3 rounded-2xl border border-border/40 bg-card/80 hover:border-primary/40 hover:shadow-md cursor-pointer transition-all"
+                    className="flex flex-col items-center justify-center p-3 rounded-xl border border-border bg-secondary/40 hover:border-[#39218B]/40 dark:hover:border-[#2878D5]/50 cursor-pointer transition-colors"
                   >
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-1.5 p-1 bg-white shadow-sm border border-border/20">
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-1.5 p-1 bg-white border border-border">
                       <LogoImg id={item.id} name={item.name} color={item.color} />
                     </div>
-                    <span className="text-[11px] font-bold text-foreground text-center truncate max-w-full">
+                    <span className="text-[11px] font-semibold text-foreground text-center truncate max-w-full">
                       {item.name.split(" ")[0]}
                     </span>
-                    <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
                       {t.available}
                     </span>
-                  </motion.div>
+                  </button>
                 ))}
               </div>
 
-              {/* Bottom security assurance pill */}
-              <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground">
+              {/* Bottom security assurance bar */}
+              <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
                   {t.guaranteeDesc}
                 </span>
-                <span className="flex items-center gap-1.5 font-bold text-primary">
-                  <Zap className="w-3.5 h-3.5 text-amber-500" />
+                <span className="flex items-center gap-1.5 font-medium text-primary">
+                  <Zap className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
                   {t.heroDelivery}
                 </span>
               </div>
@@ -1783,9 +1741,9 @@ const SubscriptionsSection: React.FC<Props> = () => {
       </div>
 
       {/* ── STICKY NAVIGATION & CATEGORY BAR ────────────────────────── */}
-      <div className="sticky top-[72px] z-30 border-y border-border/40 bg-background/90 backdrop-blur-xl shadow-sm">
+      <div className="sticky top-[74px] z-30 border-y border-border bg-card/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          
+
           {/* Category Tabs */}
           <div className="py-2.5 overflow-x-auto scrollbar-none flex items-center gap-2">
             {CATS.map((cat) => {
@@ -1793,7 +1751,6 @@ const SubscriptionsSection: React.FC<Props> = () => {
               const active = activeTab === cat.key;
               const catLabel = t.cats[cat.key] ?? cat.key;
 
-              // Calculate count per category
               const catCount =
                 cat.key === "الكل"
                   ? SUBS.length
@@ -1802,18 +1759,19 @@ const SubscriptionsSection: React.FC<Props> = () => {
               return (
                 <button
                   key={cat.key}
+                  type="button"
                   onClick={() => setActiveTab(cat.key)}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border shrink-0 ${
+                  className={`flex items-center gap-2 h-9 px-3.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border shrink-0 cursor-pointer ${
                     active
-                      ? "gradient-purple text-white border-transparent shadow-md shadow-primary/20"
-                      : "text-muted-foreground border-border/40 hover:border-primary/30 hover:text-foreground bg-secondary/30 hover:bg-secondary/60"
+                      ? "bg-[#39218B] text-white border-[#B52BD2]/25"
+                      : "text-muted-foreground border-border hover:text-foreground bg-secondary/40 hover:bg-secondary"
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                   <span>{catLabel}</span>
                   <span
-                    className={`px-1.5 py-0.2 rounded-md text-[10px] font-bold ${
-                      active ? "bg-white/25 text-white" : "bg-muted text-muted-foreground"
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums ${
+                      active ? "bg-white/15 text-white" : "bg-card text-muted-foreground"
                     }`}
                   >
                     {catCount}
@@ -1824,42 +1782,45 @@ const SubscriptionsSection: React.FC<Props> = () => {
           </div>
 
           {/* Unified Filters Toolbar */}
-          <div className="py-2.5 border-t border-border/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-            
+          <div className="py-2.5 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs">
+
             {/* Filter Pills */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="flex items-center gap-1 font-bold text-muted-foreground shrink-0 pe-1">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
+              <span className="flex items-center gap-1 font-medium text-muted-foreground shrink-0 pe-1">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
                 {t.filters}:
               </span>
 
               {/* Duration filter chips */}
-              <div className="inline-flex rounded-xl p-0.5 bg-secondary/50 border border-border/40">
+              <div className="inline-flex rounded-xl p-0.5 bg-secondary/50 border border-border">
                 <button
+                  type="button"
                   onClick={() => setDuration("الكل")}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                     filterDuration === "الكل"
-                      ? "bg-card text-foreground shadow-xs"
+                      ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t.allDurations}
                 </button>
                 <button
+                  type="button"
                   onClick={() => setDuration("شهر")}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                     filterDuration === "شهر"
-                      ? "bg-card text-foreground shadow-xs"
+                      ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t.monthly}
                 </button>
                 <button
+                  type="button"
                   onClick={() => setDuration("سنة")}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                     filterDuration === "سنة"
-                      ? "bg-card text-foreground shadow-xs"
+                      ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -1868,22 +1829,24 @@ const SubscriptionsSection: React.FC<Props> = () => {
               </div>
 
               {/* Account Type filter chips */}
-              <div className="inline-flex rounded-xl p-0.5 bg-secondary/50 border border-border/40">
+              <div className="inline-flex rounded-xl p-0.5 bg-secondary/50 border border-border">
                 <button
+                  type="button"
                   onClick={() => setAccount("الكل")}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                     filterAccount === "الكل"
-                      ? "bg-card text-foreground shadow-xs"
+                      ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t.allAccounts}
                 </button>
                 <button
+                  type="button"
                   onClick={() => setAccount("حساب خاص")}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                     filterAccount === "حساب خاص"
-                      ? "bg-card text-foreground shadow-xs"
+                      ? "bg-card text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -1894,10 +1857,11 @@ const SubscriptionsSection: React.FC<Props> = () => {
               {/* Clear filters button */}
               {hasFilters && (
                 <button
+                  type="button"
                   onClick={resetAllFilters}
-                  className="flex items-center gap-1 text-xs font-bold text-red-500 hover:text-red-600 dark:text-red-400 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 px-2.5 py-1 rounded-xl transition-all"
+                  className="flex items-center gap-1 text-xs font-medium text-destructive bg-destructive/10 hover:bg-destructive/15 border border-destructive/20 px-2.5 py-1 rounded-xl transition-colors cursor-pointer"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>{t.clearFilters}</span>
                 </button>
               )}
@@ -1907,23 +1871,23 @@ const SubscriptionsSection: React.FC<Props> = () => {
             <div className="flex items-center gap-3 ms-auto">
               {/* Sort Selector */}
               <div className="flex items-center gap-1.5 text-muted-foreground">
-                <ArrowUpDown className="w-3.5 h-3.5" />
+                <ArrowUpDown className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>{t.sortBy}</span>
                 <div className="relative">
                   <select
                     value={sortBy}
                     onChange={(e) => setSort(e.target.value as "popular" | "newest")}
-                    className="appearance-none ps-2.5 pe-6 py-1 rounded-lg bg-card border border-border/50 text-foreground font-semibold outline-none cursor-pointer focus:border-primary/50"
+                    className="appearance-none ps-2.5 pe-6 py-1 rounded-lg bg-card border border-border text-foreground font-medium outline-none cursor-pointer focus:border-primary"
                   >
                     <option value="popular">{t.sortPopular}</option>
                     <option value="newest">{t.sortNewest}</option>
                   </select>
-                  <ChevronDown className={`absolute top-1/2 -translate-y-1/2 ${t.dir === "rtl" ? "left-1.5" : "right-1.5"} w-3 h-3 text-muted-foreground pointer-events-none`} />
+                  <ChevronDown className="absolute top-1/2 -translate-y-1/2 end-1.5 w-3 h-3 text-muted-foreground pointer-events-none" strokeWidth={1.5} />
                 </div>
               </div>
 
               {/* Results counter */}
-              <div className="px-3 py-1 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold">
+              <div className="px-3 py-1 rounded-xl bg-secondary border border-border text-primary font-mono font-medium">
                 {t.foundCount(filtered.length)}
               </div>
             </div>
@@ -1953,22 +1917,23 @@ const SubscriptionsSection: React.FC<Props> = () => {
             </motion.div>
           ) : (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-center py-20 px-4 max-w-md mx-auto"
             >
-              <div className="w-16 h-16 rounded-3xl bg-secondary/70 border border-border/50 flex items-center justify-center mx-auto mb-4 text-muted-foreground">
-                <Search className="w-8 h-8 opacity-40" />
+              <div className="w-14 h-14 rounded-2xl bg-secondary border border-border flex items-center justify-center mx-auto mb-4 text-muted-foreground">
+                <Search className="w-6 h-6" strokeWidth={1.5} />
               </div>
-              <h3 className="font-extrabold text-lg text-foreground mb-1">
+              <h3 className="font-bold text-lg text-foreground mb-1">
                 {t.noResults}
               </h3>
               <p className="text-sm text-muted-foreground mb-5">
                 {t.noResultsSub}
               </p>
               <button
+                type="button"
                 onClick={resetAllFilters}
-                className="px-5 py-2.5 rounded-xl font-bold text-xs text-white gradient-purple shadow-md hover:opacity-90 transition-all"
+                className="h-10 px-5 rounded-xl font-medium text-xs text-white bg-[#39218B] hover:bg-[#492BA8] transition-colors cursor-pointer"
               >
                 {t.resetFilters}
               </button>
@@ -1991,20 +1956,12 @@ const SubscriptionsSection: React.FC<Props> = () => {
 
       {/* ── BOTTOM CALL TO ACTION ─────────────────────────────────── */}
       <div className="px-4 sm:px-8 pb-20 max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="neon-border rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-primary/10 via-card to-accent/10 backdrop-blur-md relative overflow-hidden"
-        >
-          {/* Subtle decoration */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 text-start">
-            <div className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
+        <div className="rounded-2xl border border-border p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 bg-card">
+          <div className="text-start">
+            <div className="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-secondary border border-border text-primary text-xs font-medium mb-3">
               {t.customServiceBadge}
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-foreground mb-2">
+            <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
               {t.ctaTitle}
             </h3>
             <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed">
@@ -2016,12 +1973,12 @@ const SubscriptionsSection: React.FC<Props> = () => {
             href={WA_BASE}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 relative z-10 flex items-center gap-2.5 px-8 py-4 rounded-2xl text-white font-bold text-sm gradient-purple shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all duration-300"
+            className="shrink-0 inline-flex items-center gap-2 h-11 px-6 rounded-xl text-white font-medium text-sm bg-[#39218B] hover:bg-[#492BA8] border border-[#2878D5]/25 transition-colors"
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
             <span>{t.ctaBtn}</span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
