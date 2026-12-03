@@ -1,7 +1,8 @@
 import { supabase } from "./supabase";
 
 export const CONTACT_EMAIL = "info@suriix.com";
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const DEFAULT_FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 export type ContactLang = "ar" | "en" | "zh";
 
@@ -93,7 +94,102 @@ export function validateContactFields(
   return errs;
 }
 
-/** Sends a contact form submission directly to info@suriix.com via FormSubmit and logs it in Supabase. */
+async function sendViaServerApi(payload: {
+  name: string;
+  email: string;
+  message: string;
+}): Promise<boolean> {
+  try {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      return false;
+    }
+
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      return true;
+    }
+
+    if (res.status === 404 || (res.status === 503 && data?.fallbackAllowed)) {
+      return false;
+    }
+
+    throw new Error(data?.error || `Server email request failed with status ${res.status}`);
+  } catch (err) {
+    if (err instanceof TypeError) {
+      return false;
+    }
+    throw err;
+  }
+}
+
+async function sendViaWeb3FormsClient(
+  payload: { name: string; email: string; message: string },
+  accessKey: string
+): Promise<void> {
+  const res = await fetch(WEB3FORMS_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      from_name: "Suriix Contact Form",
+      subject: `New Contact Message from ${payload.name} | Suriix`,
+      name: payload.name,
+      email: payload.email,
+      replyto: payload.email,
+      message: payload.message,
+    }),
+  });
+
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data?.success) {
+    throw new Error(data?.message || `Web3Forms request failed with status ${res.status}`);
+  }
+}
+
+async function sendViaFormSubmit(payload: {
+  name: string;
+  email: string;
+  message: string;
+}): Promise<void> {
+  const endpoint = import.meta.env.VITE_FORMSUBMIT_ENDPOINT || DEFAULT_FORMSUBMIT_ENDPOINT;
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      name: payload.name,
+      email: payload.email,
+      message: payload.message,
+      _subject: `New Contact Message from ${payload.name} | Suriix`,
+      _replyto: payload.email,
+      _template: "table",
+      _captcha: "false",
+      _honey: "",
+    }),
+  });
+
+  const data = await res.json().catch(() => null);
+  if (!res.ok || data?.success === false || data?.success === "false") {
+    throw new Error(data?.message || `Email request failed with status ${res.status}`);
+  }
+}
+
+/** Sends a contact form submission via Vercel /api/contact (Resend/Web3Forms) with fallback, and logs to Supabase. */
 export async function submitContactMessage(payload: {
   name: string;
   email: string;
@@ -113,26 +209,18 @@ export async function submitContactMessage(payload: {
       console.error("Failed to save message to Supabase:", err);
     });
 
-  const emailPromise = fetch(FORMSUBMIT_ENDPOINT, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      name,
-      email,
-      message,
-      _subject: `رسالة تواصل جديدة من ${name} | Suriix`,
-      _replyto: email,
-      _template: "table",
-    }),
-  }).then(async (res) => {
-    const data = await res.json().catch(() => null);
-    if (!res.ok || data?.success === false || data?.success === "false") {
-      throw new Error(data?.message || `Email request failed with status ${res.status}`);
+  const emailPromise = (async () => {
+    const sentByServer = await sendViaServerApi({ name, email, message });
+    if (sentByServer) return;
+
+    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (web3FormsKey) {
+      await sendViaWeb3FormsClient({ name, email, message }, web3FormsKey);
+      return;
     }
-  });
+
+    await sendViaFormSubmit({ name, email, message });
+  })();
 
   await Promise.all([emailPromise, dbPromise]);
 }
