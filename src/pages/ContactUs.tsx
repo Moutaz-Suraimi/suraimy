@@ -2,14 +2,15 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MessageSquare, Send, CheckCircle2, Mail,
-  User, Clock, MessageCircle
+  User, Clock, MessageCircle, AlertCircle
 } from "lucide-react";
 import FooterSection from "@/components/FooterSection";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";
 import {
   getContactFormStrings,
+  getLocalizedSubmitError,
   submitContactMessage,
   validateContactFields,
 } from "@/lib/contact";
@@ -24,10 +25,12 @@ const ContactUs = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const startedAtRef = useRef<number>(Date.now());
 
   const isRtl = lang === "ar";
   const l = lang as "ar" | "en" | "zh";
@@ -48,11 +51,21 @@ const ContactUs = () => {
     setIsSending(true);
 
     try {
-      await submitContactMessage({ name, email, message });
+      await submitContactMessage({
+        name,
+        email,
+        message,
+        website,
+        startedAt: startedAtRef.current,
+      });
       setSubmitted(true);
+      setName("");
+      setEmail("");
+      setMessage("");
+      setWebsite("");
     } catch (err) {
       console.error("Failed to send contact email:", err);
-      setSubmitError(f.sendFailed);
+      setSubmitError(getLocalizedSubmitError(err, f));
     } finally {
       setIsSending(false);
     }
@@ -242,12 +255,30 @@ const ContactUs = () => {
                       )}
                     </div>
 
+                    {/* Honeypot anti-spam field */}
+                    <div aria-hidden="true" className="sr-only">
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
+                    </div>
+
                     {/* Submit Button */}
                     <div className="pt-1 space-y-3">
                       {submitError && (
-                        <p role="alert" className="text-destructive text-xs text-center px-2">
-                          {submitError}
-                        </p>
+                        <div
+                          role="alert"
+                          className="flex items-start gap-2.5 p-3 rounded-xl border border-destructive/40 bg-destructive/10 text-destructive text-xs leading-relaxed"
+                        >
+                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
+                          <span>{submitError}</span>
+                        </div>
                       )}
                       <button
                         type="submit"
@@ -268,6 +299,7 @@ const ContactUs = () => {
                 ) : (
                   <motion.div
                     key="success"
+                    role="status"
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="rounded-2xl p-8 border border-border bg-secondary/40 text-center flex flex-col items-center justify-center h-full w-full"
@@ -278,9 +310,20 @@ const ContactUs = () => {
                     <h3 className="text-xl font-bold text-foreground mb-2">
                       {t("contact.success.title")}
                     </h3>
-                    <p className="text-muted-foreground text-sm max-w-sm mx-auto">
+                    <p className="text-muted-foreground text-sm max-w-sm mx-auto mb-6">
                       {t("contact.success.message")}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setSubmitError("");
+                        startedAtRef.current = Date.now();
+                      }}
+                      className="h-10 px-5 rounded-xl border border-border bg-card hover:bg-secondary text-foreground text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      {f.sendAnother}
+                    </button>
                   </motion.div>
                 )}
               </AnimatePresence>

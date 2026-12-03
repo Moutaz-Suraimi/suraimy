@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, User, Mail, MessageSquare, CheckCircle2 } from "lucide-react";
+import { Send, User, Mail, MessageSquare, CheckCircle2, AlertCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
   getContactFormStrings,
+  getLocalizedSubmitError,
   submitContactMessage,
   validateContactFields,
 } from "@/lib/contact";
@@ -18,10 +19,12 @@ const ContactSection = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const startedAtRef = useRef<number>(Date.now());
 
   const f = getContactFormStrings(lang);
 
@@ -39,11 +42,21 @@ const ContactSection = () => {
     setIsSending(true);
 
     try {
-      await submitContactMessage({ name, email, message });
+      await submitContactMessage({
+        name,
+        email,
+        message,
+        website,
+        startedAt: startedAtRef.current,
+      });
       setSubmitted(true);
+      setName("");
+      setEmail("");
+      setMessage("");
+      setWebsite("");
     } catch (err) {
       console.error("Failed to send contact email:", err);
-      setSubmitError(f.sendFailed);
+      setSubmitError(getLocalizedSubmitError(err, f));
     } finally {
       setIsSending(false);
     }
@@ -187,12 +200,30 @@ const ContactSection = () => {
                 )}
               </div>
 
+              {/* Honeypot anti-spam field */}
+              <div aria-hidden="true" className="sr-only">
+                <label htmlFor="section-website">Website</label>
+                <input
+                  id="section-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
               {/* Action Buttons */}
               <div className="pt-2 relative z-10 space-y-3">
                 {submitError && (
-                  <p role="alert" className="text-destructive text-xs text-center px-2">
-                    {submitError}
-                  </p>
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 p-3 rounded-xl border border-destructive/40 bg-destructive/10 text-destructive text-xs leading-relaxed"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
+                    <span>{submitError}</span>
+                  </div>
                 )}
                 <motion.button
                   type="submit"

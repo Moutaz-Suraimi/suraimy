@@ -1,10 +1,26 @@
 import { supabase } from "./supabase";
 
 export const CONTACT_EMAIL = "info@suriix.com";
-const DEFAULT_FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const CONTACT_API_ENDPOINT = "/api/contact";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export type ContactLang = "ar" | "en" | "zh";
+
+export type ContactErrorCode =
+  | "VALIDATION_ERROR"
+  | "RATE_LIMITED"
+  | "SPAM_DETECTED"
+  | "EMAIL_FAILED";
+
+export class ContactSubmitError extends Error {
+  code: ContactErrorCode;
+
+  constructor(code: ContactErrorCode, message: string) {
+    super(message);
+    this.name = "ContactSubmitError";
+    this.code = code;
+  }
+}
 
 export interface ContactFormStrings {
   nameLabel: string;
@@ -15,11 +31,16 @@ export interface ContactFormStrings {
   messagePlaceholder: string;
   send: string;
   sending: string;
+  sendAnother: string;
   nameRequired: string;
+  nameTooShort: string;
   emailRequired: string;
   emailInvalid: string;
   messageRequired: string;
+  messageTooShort: string;
   sendFailed: string;
+  rateLimited: string;
+  spamBlocked: string;
 }
 
 const CONTACT_STRINGS: Record<ContactLang, ContactFormStrings> = {
@@ -32,11 +53,16 @@ const CONTACT_STRINGS: Record<ContactLang, ContactFormStrings> = {
     messagePlaceholder: "الرسالة",
     send: "إرسال",
     sending: "جاري الإرسال...",
+    sendAnother: "إرسال رسالة أخرى",
     nameRequired: "يرجى إدخال اسمك الكامل",
+    nameTooShort: "يرجى إدخال اسم لا يقل عن حرفين",
     emailRequired: "يرجى إدخال بريدك الإلكتروني",
     emailInvalid: "يرجى إدخال بريد إلكتروني صحيح",
     messageRequired: "يرجى كتابة رسالتك",
+    messageTooShort: "يرجى كتابة رسالة لا تقل عن 5 أحرف",
     sendFailed: "تعذر إرسال الرسالة حالياً. يرجى المحاولة مرة أخرى أو مراسلتنا مباشرة على info@suriix.com.",
+    rateLimited: "تم إرسال عدة رسائل خلال وقت قصير. يرجى الانتظار بضع دقائق ثم المحاولة مجدداً.",
+    spamBlocked: "تعذر التحقق من الطلب. يرجى التأكد من صحة الحقول والمحاولة مجدداً.",
   },
   en: {
     nameLabel: "Full Name",
@@ -47,11 +73,16 @@ const CONTACT_STRINGS: Record<ContactLang, ContactFormStrings> = {
     messagePlaceholder: "Message",
     send: "Send",
     sending: "Sending...",
+    sendAnother: "Send another message",
     nameRequired: "Full name is required",
+    nameTooShort: "Name must be at least 2 characters",
     emailRequired: "Email address is required",
     emailInvalid: "Please enter a valid email address",
     messageRequired: "Message content is required",
+    messageTooShort: "Message must be at least 5 characters",
     sendFailed: "Could not send your message right now. Please try again or email info@suriix.com directly.",
+    rateLimited: "Too many messages sent recently. Please wait a few minutes and try again.",
+    spamBlocked: "Could not verify your submission. Please review your details and try again.",
   },
   zh: {
     nameLabel: "完整姓名",
@@ -62,11 +93,16 @@ const CONTACT_STRINGS: Record<ContactLang, ContactFormStrings> = {
     messagePlaceholder: "留言",
     send: "发送",
     sending: "发送中...",
+    sendAnother: "发送另一条留言",
     nameRequired: "请输入您的完整姓名",
+    nameTooShort: "姓名至少需要2个字符",
     emailRequired: "请输入您的电子邮件",
     emailInvalid: "请输入有效的电子邮件地址",
     messageRequired: "请输入留言内容",
+    messageTooShort: "留言内容至少需要5个字符",
     sendFailed: "暂时无法发送您的留言，请重试或直接发送邮件至 info@suriix.com。",
+    rateLimited: "发送过于频繁，请稍候几分钟后再试。",
+    spamBlocked: "无法验证请求，请检查填写内容后重试。",
   },
 };
 
@@ -81,123 +117,53 @@ export function validateContactFields(
   strings: ContactFormStrings
 ): Record<string, string> {
   const errs: Record<string, string> = {};
-  if (!fields.name.trim()) errs.name = strings.nameRequired;
+  const trimmedName = fields.name.trim();
+  const trimmedEmail = fields.email.trim();
+  const trimmedMessage = fields.message.trim();
 
-  if (!fields.email.trim()) {
+  if (!trimmedName) {
+    errs.name = strings.nameRequired;
+  } else if (trimmedName.length < 2) {
+    errs.name = strings.nameTooShort;
+  }
+
+  if (!trimmedEmail) {
     errs.email = strings.emailRequired;
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
+  } else if (!EMAIL_REGEX.test(trimmedEmail)) {
     errs.email = strings.emailInvalid;
   }
 
-  if (!fields.message.trim()) errs.message = strings.messageRequired;
+  if (!trimmedMessage) {
+    errs.message = strings.messageRequired;
+  } else if (trimmedMessage.length < 5) {
+    errs.message = strings.messageTooShort;
+  }
 
   return errs;
 }
 
-async function sendViaServerApi(payload: {
-  name: string;
-  email: string;
-  message: string;
-}): Promise<boolean> {
-  try {
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const contentType = res.headers.get("content-type") || "";
-    if (!contentType.includes("application/json")) {
-      return false;
-    }
-
-    const data = await res.json().catch(() => null);
-    if (res.ok && data?.ok) {
-      return true;
-    }
-
-    if (res.status === 404 || (res.status === 503 && data?.fallbackAllowed)) {
-      return false;
-    }
-
-    throw new Error(data?.error || `Server email request failed with status ${res.status}`);
-  } catch (err) {
-    if (err instanceof TypeError) {
-      return false;
-    }
-    throw err;
+/** Maps a submission error to the clearest localized user-facing message. */
+export function getLocalizedSubmitError(err: unknown, strings: ContactFormStrings): string {
+  if (err instanceof ContactSubmitError) {
+    if (err.code === "RATE_LIMITED") return strings.rateLimited;
+    if (err.code === "SPAM_DETECTED") return strings.spamBlocked;
   }
+  return strings.sendFailed;
 }
 
-async function sendViaWeb3FormsClient(
-  payload: { name: string; email: string; message: string },
-  accessKey: string
-): Promise<void> {
-  const res = await fetch(WEB3FORMS_ENDPOINT, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      access_key: accessKey,
-      from_name: "Suriix Contact Form",
-      subject: `New Contact Message from ${payload.name} | Suriix`,
-      name: payload.name,
-      email: payload.email,
-      replyto: payload.email,
-      message: payload.message,
-    }),
-  });
-
-  const data = await res.json().catch(() => null);
-  if (!res.ok || !data?.success) {
-    throw new Error(data?.message || `Web3Forms request failed with status ${res.status}`);
-  }
-}
-
-async function sendViaFormSubmit(payload: {
-  name: string;
-  email: string;
-  message: string;
-}): Promise<void> {
-  const endpoint = import.meta.env.VITE_FORMSUBMIT_ENDPOINT || DEFAULT_FORMSUBMIT_ENDPOINT;
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      name: payload.name,
-      email: payload.email,
-      message: payload.message,
-      _subject: `New Contact Message from ${payload.name} | Suriix`,
-      _replyto: payload.email,
-      _template: "table",
-      _captcha: "false",
-      _honey: "",
-    }),
-  });
-
-  const data = await res.json().catch(() => null);
-  if (!res.ok || data?.success === false || data?.success === "false") {
-    throw new Error(data?.message || `Email request failed with status ${res.status}`);
-  }
-}
-
-/** Sends a contact form submission via Vercel /api/contact (Resend/Web3Forms) with fallback, and logs to Supabase. */
+/** Sends a contact form submission through the /api/contact Resend endpoint and logs it in Supabase. */
 export async function submitContactMessage(payload: {
   name: string;
   email: string;
   message: string;
+  website?: string;
+  startedAt?: number;
 }): Promise<void> {
   const name = payload.name.trim();
   const email = payload.email.trim();
   const message = payload.message.trim();
+  const website = payload.website ?? "";
+  const startedAt = payload.startedAt;
 
   const dbPromise = Promise.resolve(
     supabase.from("support_messages").insert({ name, email, message })
@@ -209,18 +175,38 @@ export async function submitContactMessage(payload: {
       console.error("Failed to save message to Supabase:", err);
     });
 
-  const emailPromise = (async () => {
-    const sentByServer = await sendViaServerApi({ name, email, message });
-    if (sentByServer) return;
+  const emailPromise = fetch(CONTACT_API_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      name,
+      email,
+      message,
+      website,
+      startedAt,
+    }),
+  }).then(async (res) => {
+    const contentType = res.headers.get("content-type") || "";
+    const data = contentType.includes("application/json")
+      ? ((await res.json().catch(() => null)) as { ok?: boolean; code?: string; error?: string } | null)
+      : null;
 
-    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-    if (web3FormsKey) {
-      await sendViaWeb3FormsClient({ name, email, message }, web3FormsKey);
-      return;
+    if (!res.ok || !data?.ok) {
+      if (res.status === 429 || data?.code === "RATE_LIMITED") {
+        throw new ContactSubmitError("RATE_LIMITED", data?.error || "Rate limit exceeded");
+      }
+      if (data?.code === "SPAM_DETECTED") {
+        throw new ContactSubmitError("SPAM_DETECTED", data?.error || "Spam check failed");
+      }
+      if (res.status === 400 || data?.code === "VALIDATION_ERROR") {
+        throw new ContactSubmitError("VALIDATION_ERROR", data?.error || "Validation error");
+      }
+      throw new ContactSubmitError("EMAIL_FAILED", data?.error || `Email request failed (${res.status})`);
     }
-
-    await sendViaFormSubmit({ name, email, message });
-  })();
+  });
 
   await Promise.all([emailPromise, dbPromise]);
 }
